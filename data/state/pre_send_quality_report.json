@@ -2,108 +2,100 @@
   "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 9 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair completed with honest unresolved non-factual findings: operations=1, prose=1",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-11-28",
-  "pipeline_run_id": "20261128T080141+0000",
-  "digest_sha256": "facac8aa235b96171304381f72619ad38cb4d465019ec66f93fd62e8f0858336",
-  "duration_seconds": 101.715,
-  "confidence": 0.85,
+  "run_date_london": "2026-11-29",
+  "pipeline_run_id": "20261129T080142+0000",
+  "digest_sha256": "9102ee9122de768449e573a452c681d2bdfbefdf3bbc96aaff7188d1a7ed35a5",
+  "duration_seconds": 84.635,
+  "confidence": 0.9,
   "critical_errors": [
     {
       "line_index": 1,
       "section": "Главная история дня",
-      "problem": "Текст содержит непереведённое слово 'stabbed'.",
-      "risk": "translation",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 8,
-      "section": "Свежие новости",
-      "problem": "Текст не соответствует фактам из источника.",
+      "problem": "Текст неясно указывает, что муж признал вину в суде, что может быть критично для понимания статуса дела.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата указана неверно, 28 и 29 ноября 2026 года - это суббота и воскресенье.",
-      "risk": "date",
+      "line_index": 3,
+      "section": "Свежие новости",
+      "problem": "Не упомянуто, что Стефан Гарнер был осуждён за изнасилование.",
+      "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 16,
+      "line_index": 14,
       "section": "Общественный транспорт сегодня",
-      "problem": "Указанные даты закрытия трамвайных линий уже прошли.",
+      "problem": "Дата закрытия трамвайных линий уже прошла.",
       "risk": "date",
       "suggested_action": "strip"
     },
     {
-      "line_index": 17,
+      "line_index": 16,
       "section": "Футбол",
-      "problem": "Неверное количество клубов, требующих санкции.",
+      "problem": "Отсутствует контекст о том, что Манчестер Юнайтед проиграл 4-0 Брентфорду.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 21,
+      "line_index": 24,
       "section": "Выходные в GM",
-      "problem": "Дата начала события указана неверно.",
+      "problem": "Дата события указана неверно.",
       "risk": "date",
       "suggested_action": "repair"
     },
     {
-      "line_index": 32,
+      "line_index": 27,
       "section": "Выходные в GM",
       "problem": "Дата события указана неверно.",
       "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 30,
+      "section": "Городской радар",
+      "problem": "Текст содержит чувствительную информацию о судебном процессе, включая признание вины и детали преступления.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 33,
+      "section": "IT и бизнес",
+      "problem": "География события не соответствует geo_scope.",
+      "risk": "geo",
       "suggested_action": "repair"
     },
     {
       "line_index": 34,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно.",
-      "risk": "date",
+      "section": "Дальние анонсы",
+      "problem": "Название события и место проведения не соответствуют источнику.",
+      "risk": "factual",
       "suggested_action": "repair"
     },
     {
       "line_index": 36,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 38,
-      "section": "Городской радар",
-      "problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-      "risk": "sensitive",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 41,
-      "section": "Городской радар",
-      "problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-      "risk": "sensitive",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 44,
-      "section": "Еда, открытия и рынки",
-      "problem": "Неверное указание места открытия ресторана.",
+      "section": "Билеты / Ticket Radar",
+      "problem": "Дублирование информации о событии Swae Lee с разными местами проведения.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
       "line_index": 1,
       "section": "Главная история дня",
-      "risk": "translation",
-      "problem": "critical source fact dropped in translation: 'stabbing' (weapon_violence/who/what) has no Russian rendering in the shipped line",
-      "suggested_action": "repair",
-      "completeness_concept": "weapon_violence"
+      "problem": "Дублирование информации о суде в Stockport.",
+      "risk": "factual",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 30,
+      "section": "Городской радар",
+      "problem": "Дублирование информации о суде в Манчестере.",
+      "risk": "factual",
+      "suggested_action": "strip"
     }
   ],
   "actions": [
@@ -111,112 +103,110 @@
       "line_index": 1,
       "section": "Главная история дня",
       "action": "patch",
-      "replacement_text": "• Вынесен приговор — 31-летний Стефан Гарнер был приговорен к пожизненному заключению с минимальным сроком 23 года за убийство своей беременной девушки Эмбер О'Брайен, которую он зарезал более 60 раз. В ходе судебного разбирательства стало известно, что он является осужденным за изнасилование. Убийство произошло 19 апреля 2026 года, приговор вынесен 26 ноября 2026 года.",
-      "reason": "Исправление непереведённого слова 'stabbed'.",
-      "risk": "translation"
-    },
-    {
-      "line_index": 8,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• Женатый мужчина рассказал о смертельной аварии с такси в Болтоне, в которой погибли четыре человека, и о том, как травмы по-прежнему влияют на его жизнь. Он и его супруг были в такси с двумя друзьями, когда произошло столкновение.",
-      "reason": "Добавление контекста о том, что мужчина был в такси с супругом и друзьями, как указано в источнике.",
+      "replacement_text": "• На суде в Stockport муж признал вину по 60 обвинениям, включая наркотизацию и изнасилование своей жены на протяжении 20 лет. Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе.",
+      "reason": "Уточнение статуса признания вины для ясности и точности.",
       "risk": "factual"
     },
     {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
+      "line_index": 3,
+      "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Northern заменяет поезда автобусами между Блэкберном и Клитеро / Колном / Бернли в субботу 28 и воскресенье 29 ноября 2026 года.",
-      "reason": "Уточнение года для корректного восприятия даты.",
-      "risk": "date"
+      "replacement_text": "• В суде рассказали полную, ужасную историю убийства Эмбер О'Брайен, которая была убита своим партнером Стефаном Гарнером, осуждённым за изнасилование. 18 апреля 2026 года, после ночи, проведенной за алкоголем и кокаином, Гарнер нанес Эмбер более 60 ударов ножом в лицо и шею в своей квартире в Блэкли. Эмбер была беременна близнецами, и ее смерть стала шокирующим преступлением, которое потрясло общество.",
+      "reason": "Уточнение статуса обвиняемого для полноты и точности информации.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 14,
+      "section": "Общественный транспорт сегодня",
+      "action": "strip",
+      "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
+      "risk": "date",
+      "replacement_text": ""
     },
     {
       "line_index": 16,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "reason": "Информация о закрытии трамвайных линий устарела.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 17,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Три клуба из Премьер-лиги требуют, чтобы владельцы Манчестер Сити были вынуждены продать клуб, если апелляция клуба по нарушению финансовых правил окажется неуспешной.",
-      "reason": "Указано неверное количество клубов, требующих санкции.",
+      "replacement_text": "• Вратарь Сенне Ламменс, подписанный за 18,2 миллиона фунтов, снова показал неубедительную игру, когда Манчестер Юнайтед проиграл 4-0 Брентфорду.",
+      "reason": "Добавление контекста о проигрыше Манчестер Юнайтед.",
       "risk": "factual"
     },
     {
-      "line_index": 21,
+      "line_index": 24,
       "section": "Выходные в GM",
       "action": "patch",
-      "replacement_text": "• 27 ноября — Makers Market на Great Northern Square в Манчестере. На площадке: рынок, ремесленные товары, еда.",
-      "reason": "Дата начала события должна быть 27 ноября, согласно источнику.",
+      "replacement_text": "• 7 октября в Macron Stadium — автомобильная барахолка Car Boot Directory. Для покупателей с 7:00, вход свободный, ремесленные товары, еда. Проверьте актуальность даты перед поездкой.",
+      "reason": "Дата события указана неверно, должна быть 7 октября 2027 года.",
       "risk": "date"
     },
     {
-      "line_index": 32,
+      "line_index": 27,
       "section": "Выходные в GM",
       "action": "patch",
-      "replacement_text": "• 7 октября в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда.",
-      "reason": "Дата события указана неверно, исправлено на 7 октября.",
+      "replacement_text": "• 10 мая — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи.",
+      "reason": "Дата события указана неверно, должна быть 10 мая 2027 года.",
       "risk": "date"
+    },
+    {
+      "line_index": 30,
+      "section": "Городской радар",
+      "action": "patch",
+      "replacement_text": "• Мужчина, признанный виновным в преступлении, заявил в суде, что его жена 'была бы в ужасе', если бы проснулась во время инцидента. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины.",
+      "reason": "Уменьшение детализации для снижения чувствительности информации.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 33,
+      "section": "IT и бизнес",
+      "action": "patch",
+      "replacement_text": "• 26 ноября 2026 года Manchester PR-агентство Brazen было назначено для поддержки запуска американского ресторанного бренда Houston Hot Chicken в Великобритании. Хотя первые рестораны откроются в Стивенидже и Лондоне, агентство из Манчестера будет играть ключевую роль в продвижении.",
+      "reason": "Уточнение роли Manchester PR-агентства в контексте географии GM.",
+      "risk": "geo"
     },
     {
       "line_index": 34,
-      "section": "Выходные в GM",
-      "action": "strip",
-      "reason": "Событие не актуально, так как дата прошла.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 36,
-      "section": "Выходные в GM",
-      "action": "strip",
-      "reason": "Событие не актуально, так как дата прошла.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 38,
-      "section": "Городской радар",
-      "action": "strip",
-      "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-      "risk": "sensitive",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 41,
-      "section": "Городской радар",
-      "action": "strip",
-      "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-      "risk": "sensitive",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 44,
-      "section": "Еда, открытия и рынки",
+      "section": "Дальние анонсы",
       "action": "patch",
-      "replacement_text": "• Опубликованы новые изображения предстоящего ресторана Nobu в 76-этажном небоскребе в Манчестере; открытие запланировано на 2032 год.",
-      "reason": "Указание места открытия ресторана Nobu в небоскребе Viadux 2 не подтверждено в источнике.",
+      "replacement_text": "• 13 декабря 2026 года с 11:00 до 17:00 в PINK Stockport на Lord Street в Stockport пройдет Рождественский арт-рынок от Local Press Club, где можно будет приобрести независимое искусство, подарки и поучаствовать в мастер-классах.",
+      "reason": "Название и место проведения события должны соответствовать информации из источника.",
       "risk": "factual"
     },
     {
-      "line_index": 49,
+      "line_index": 36,
+      "section": "Билеты / Ticket Radar",
+      "action": "patch",
+      "replacement_text": "• Swae Lee — 29 ноября, Manchester Academy. Событие перенесено из O2 Ritz Manchester.",
+      "reason": "Уточнение информации о переносе события.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 1,
+      "section": "Главная история дня",
+      "action": "patch",
+      "replacement_text": "• На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет. Девять других мужчин также предстанут перед судом.",
+      "reason": "Устранение дублирования информации о показаниях.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 30,
+      "section": "Городской радар",
+      "action": "strip",
+      "replacement_text": "",
+      "reason": "Дублирование информации о суде в Манчестере.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 35,
       "section": "Билеты / Ticket Radar",
       "action": "strip",
-      "reason": "Duplicate listing for Swae Lee event with incorrect venue information.",
-      "risk": "factual",
-      "replacement_text": ""
+      "replacement_text": "",
+      "reason": "Дублирование информации о событии Swae Lee.",
+      "risk": "format"
     }
   ],
   "warnings": [
-    "Некоторые события имеют неверные даты, что может ввести читателей в заблуждение.",
-    "Отсутствует блок 'Что важно сегодня', что может снизить информативность выпуска.",
-    "Секция 'Билеты / Ticket Radar' содержит 12 элементов, что может доминировать над основными новостями.",
-    "Несколько строк в 'Выходные в GM' и 'Городской радар' требуют правки, что может повлиять на качество информации."
+    "Недостаточное количество элементов в секциях 'Что важно сегодня', 'Городской радар' и 'Еда, открытия и рынки'.",
+    "Отсутствие блока 'Business/tech события для тебя'."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -225,186 +215,175 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 5,
+      "Общественный транспорт сегодня": 3,
+      "Что важно сегодня": 1,
       "Футбол": 3,
-      "Выходные в GM": 13,
-      "Городской радар": 7,
-      "Еда, открытия и рынки": 3,
+      "Выходные в GM": 6,
+      "Городской радар": 4,
+      "Еда, открытия и рынки": 1,
       "IT и бизнес": 1,
-      "Билеты / Ticket Radar": 12,
+      "Дальние анонсы": 1,
+      "Билеты / Ticket Radar": 4,
+      "Крупные концерты вне GM": 1,
       "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 0,
+      "Что важно сегодня": 1,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 7,
-      "Выходные в GM": 13,
-      "Билеты / Ticket Radar": 12,
+      "Городской радар": 4,
+      "Выходные в GM": 6,
+      "Билеты / Ticket Radar": 4,
       "Русскоязычные концерты и стендап UK": 1,
-      "Еда, открытия и рынки": 3,
+      "Еда, открытия и рынки": 1,
       "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 13,
-    "core_items": 37,
+    "ticket_items": 6,
+    "core_items": 26,
     "writer_quality_counts": {
-      "included_candidates": 56,
-      "rendered_candidates": 56,
+      "included_candidates": 39,
+      "rendered_candidates": 37,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
       "dropped_low_quality": 0,
-      "replaced_from_plan_backup": 0,
+      "replaced_from_plan_backup": 1,
       "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 99,
+      "ok": 94,
       "partial": 2,
-      "stale": 6,
-      "empty": 14,
-      "failed": 11,
-      "zero_yield": 58,
+      "stale": 12,
+      "empty": 15,
+      "failed": 8,
+      "zero_yield": 67,
       "no_contribution_breakdown": {
-        "fetch_failed": 11,
-        "all_rejected": 58,
-        "idle_no_items": 29
+        "fetch_failed": 8,
+        "all_rejected": 67,
+        "idle_no_items": 32
       },
       "zero_contribution_by_stage": {
-        "selected": 26,
-        "written": 32,
-        "parsed": 29,
-        "fetched": 11
+        "written": 40,
+        "selected": 27,
+        "parsed": 32,
+        "fetched": 8
       },
-      "weekend_source_coverage_incidents": 51
+      "weekend_source_coverage_incidents": 55
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Городской радар: 4 item(s), emergency floor 5",
+      "Еда, открытия и рынки: 1 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 11"
+      "source failures: 8"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 32 has unchecked number/date token(s): 7:00"
+      "patch for line 16 has unchecked number/date token(s): 18,2",
+      "patch for line 24 has unchecked number/date token(s): 7:00",
+      "patch for line 34 has unchecked number/date token(s): 13",
+      "multiple actions target line 1",
+      "multiple actions target line 30"
     ],
     "can_apply_actions": true,
     "action_count": 13
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 56,
-    "matched_lines": 56,
-    "applicable_lines": 6,
-    "unmatched_lines": 4,
-    "critical_omission_count": 1,
-    "critical_omissions": [
-      {
-        "line_index": 1,
-        "source_url_key": "manchestereveningnews.co.uk/news/greater-manchester-news/killers-rapist-past-revealed-hes-34970492",
-        "concept": "weapon_violence",
-        "obligation": "who/what",
-        "source_hit": "stabbing"
-      }
-    ],
+    "checked_lines": 37,
+    "matched_lines": 37,
+    "applicable_lines": 5,
+    "unmatched_lines": 3,
+    "critical_omission_count": 0,
+    "critical_omissions": [],
     "noncritical_omissions": [],
     "recovered": 0,
-    "pulled_for_rework": 1,
+    "pulled_for_rework": 0,
     "still_missing": 0
   },
   "repair_executor": {
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 13,
-    "attempted": 9,
-    "applied": 9,
-    "model_patch_applied": 1,
+    "requested": 12,
+    "attempted": 10,
+    "applied": 8,
+    "model_patch_applied": 5,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 2,
-    "stripped": 6,
-    "unresolved": 0,
+    "reserve_replacement_used": 0,
+    "stripped": 3,
+    "unresolved": 1,
     "blocking_unresolved": 0,
     "resolved": 11,
-    "resolved_in_place": 5,
-    "resolved_by_replacement": 2,
-    "resolved_by_removal": 4,
+    "resolved_in_place": 8,
+    "resolved_by_replacement": 0,
+    "resolved_by_removal": 3,
     "fact_lock_rejected": 0,
-    "enrich_attempted": 13,
+    "enrich_attempted": 12,
     "post_check_errors": [],
-    "geo_contract_rejected": [],
+    "geo_contract_rejected": [
+      {
+        "line_index": 33,
+        "section": "IT и бизнес",
+        "geo_scope": "gm",
+        "reason": "Уточнение роли Manchester PR-агентства в контексте географии GM.",
+        "gm_anchor_present": true
+      }
+    ],
     "source_link_metadata_rejected": [],
     "actions": [
       {
         "line_index": 1,
         "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Исправление непереведённого слова 'stabbed'.",
-        "risk": "translation",
-        "critical_error": true,
-        "critical_problem": "Текст содержит непереведённое слово 'stabbed'.",
-        "completeness_concept": "weapon_violence",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "lead",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-killers-rapist-past-revealed-hes-34970492-fb7d2c000bb0",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/killers-rapist-past-revealed-hes-34970492",
-        "original_html": "<b>Вынесен приговор — 31-летний Стефан Гарнер был приговорен к пожизненному заключению с минимальным сроком 23 года за убийство своей беременной девушки Эмбер О'Брайен, которую он stabbed более 60 раз.</b> В ходе судебного разбирательства стало известно, что он является осужденным за изнасилование. Убийство произошло 19 апреля 2026 года, приговор вынесен 26 ноября 2026 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/killers-rapist-past-revealed-hes-34970492\">MEN</a>",
-        "model_replacement_rejected": "post_check: critical concept still absent: weapon_violence, replacement drops weapon_violence",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-selfless-mum-23-died-suddenly-34976834-d155672b478b",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 8,
-        "section": "Свежие новости",
-        "requested_action": "patch",
-        "reason": "Добавление контекста о том, что мужчина был в такси с супругом и друзьями, как указано в источнике.",
+        "reason": "Уточнение статуса признания вины для ясности и точности.",
         "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Текст не соответствует фактам из источника.",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "last_24h-06",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cm9w9y5xjvdjo-d84e98f5ec78",
-        "original_url_identity": "bbc.com/news/articles/cm9w9y5xjvdjo",
-        "original_html": "• Женатый мужчина рассказал о смертельной аварии с такси в Болтоне, в которой погибли четыре человека, и о том, как травмы по-прежнему влияют на его жизнь. <a href=\"https://bbc.com/news/articles/cm9w9y5xjvdjo\">BBC Manchester</a>",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-husband-wife-give-evidence-34975548-91343b70e7cb",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548",
+        "original_html": "<b>На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет.</b> Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548\">MEN Latest News</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 3,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Уточнение года для корректного восприятия даты.",
-        "risk": "date",
+        "reason": "Уточнение статуса обвиняемого для полноты и точности информации.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Дата указана неверно, 28 и 29 ноября 2026 года - это суббота и воскресенье.",
+        "critical_problem": "Не упомянуто, что Стефан Гарнер был осуждён за изнасилование.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "transport-04",
-        "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc-95c946c24a88",
-        "original_url_identity": "nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc",
-        "original_html": "• Northern заменяет поезда автобусами между Блэкберном и Клитеро / Колном / Бернли в субботу 28 и воскресенье 29 ноября. <a href=\"https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc\">National Rail Enquiries</a>",
-        "verification": "structured fact already rendered correctly",
+        "method": "model_patch",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-full-horrific-story-murder-amber-34976583-912ad7415737",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/full-horrific-story-murder-amber-34976583",
+        "original_html": "• В суде рассказали полную, ужасную историю убийства Эмбер О'Брайен, которая была убита своим партнером Стефаном Гарнером. 18 апреля 2026 года, после ночи, проведенной за алкоголем и кокаином, Гарнер нанес Эмбер более 60 ударов ножом в лицо и шею в своей квартире в Блэкли. Эмбер была беременна близнецами, и ее смерть стала шокирующим преступлением, которое потрясло общество. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/full-horrific-story-murder-amber-34976583\">MEN Latest News</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 16,
+        "line_index": 14,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Информация о закрытии трамвайных линий устарела.",
+        "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Указанные даты закрытия трамвайных линий уже прошли.",
+        "critical_problem": "Дата закрытия трамвайных линий уже прошла.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-05",
+        "plan_slot_id": "transport-03",
         "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
         "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
         "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -413,177 +392,163 @@
         "post_check_passed": true
       },
       {
-        "line_index": 17,
+        "line_index": 16,
         "section": "Футбол",
         "requested_action": "patch",
-        "reason": "Указано неверное количество клубов, требующих санкции.",
+        "reason": "Добавление контекста о проигрыше Манчестер Юнайтед.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Неверное количество клубов, требующих санкции.",
+        "critical_problem": "Отсутствует контекст о том, что Манчестер Юнайтед проиграл 4-0 Брентфорду.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
+        "method": "model_patch",
         "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-premier-league-charges-34973664-94de972a9407",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-premier-league-charges-34973664",
-        "original_html": "• Три соперника из Премьер-лиги требуют, чтобы владельцы Манчестер Сити были вынуждены продать клуб, если апелляция клуба по нарушению финансовых правил окажется неуспешной. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-premier-league-charges-34973664\">MEN Manchester City</a>",
-        "verification": "structured fact already rendered correctly",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-manchester-united-unexpected-problem-182million-34980296-f3895c716177",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/manchester-united-unexpected-problem-182million-34980296",
+        "original_html": "• Вратарь Сенне Ламменс, подписанный за 18,2 миллиона фунтов, снова показал неубедительную игру. <a href=\"https://manchestereveningnews.co.uk/sport/football/manchester-united-unexpected-problem-182million-34980296\">MEN Manchester United</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 21,
+        "line_index": 24,
         "section": "Выходные в GM",
         "requested_action": "patch",
-        "reason": "Дата начала события должна быть 27 ноября, согласно источнику.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата начала события указана неверно.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "weekend_activities-01",
-        "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2026-11-27-great-northern-square-62493134c69c",
-        "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
-        "original_html": "• 28 ноября — Makers Market на Great Northern Square в Манчестере. На площадке: рынок, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
-        "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
-        "reserve_rejections": [
-          {
-            "fingerprint": "event-event-dance-foundations-project-cumbria-2026-11-29-lowry-0e6dee48704f",
-            "errors": [
-              "structured event date is not rendered correctly"
-            ]
-          }
-        ],
-        "backup_outcome": "backup_chain_exhausted",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 32,
-        "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Дата события указана неверно, исправлено на 7 октября.",
+        "reason": "Дата события указана неверно, должна быть 7 октября 2027 года.",
         "risk": "date",
         "critical_error": true,
         "critical_problem": "Дата события указана неверно.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "weekend_activities-07",
+        "plan_slot_id": "weekend_activities-02",
         "candidate_fingerprint": "event-event-car-boot-directory-2027-10-07-6f1a262f41ab",
         "original_url_identity": "carbootdirectory.co.uk/listings/bolton-car-boot",
-        "original_html": "• 29 ноября в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
+        "original_html": "• 29 ноября в Macron Stadium — автомобильная барахолка Car Boot Directory. Для покупателей с 7:00, вход свободный, ремесленные товары, еда. Проверьте актуальность даты перед поездкой. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
+      },
+      {
+        "line_index": 27,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Дата события указана неверно, должна быть 10 мая 2027 года.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события указана неверно.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "weekend_activities-05",
+        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+        "original_html": "• 29 ноября — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Уменьшение детализации для снижения чувствительности информации.",
+        "risk": "sensitive",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "unresolved",
+        "method": "",
+        "plan_slot_id": "city_watch-03",
+        "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
+        "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
+        "original_html": "• Мужчина, признанный виновным в наркотическом изнасиловании жены, заявил в суде, что она 'была бы в ужасе', если бы проснулась во время насилия. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
+        "model_replacement_rejected": "post_check: replacement drops sexual_offence",
+        "backup_outcome": "no_eligible_backup",
+        "post_check_passed": false
       },
       {
         "line_index": 34,
-        "section": "Выходные в GM",
-        "requested_action": "strip",
-        "reason": "Событие не актуально, так как дата прошла.",
-        "risk": "date",
+        "section": "Дальние анонсы",
+        "requested_action": "patch",
+        "reason": "Название и место проведения события должны соответствовать информации из источника.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Дата события указана неверно.",
+        "critical_problem": "Название события и место проведения не соответствуют источнику.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "weekend_activities-09",
-        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-        "original_html": "• 29 ноября — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-        "replacement_fingerprint": "event-event-funnyboyz-manchester-presents-benidorm-bingo-2026-11-28-funnyboyz-manchester-95d658b5dbac",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "future_announcements-01",
+        "candidate_fingerprint": "event-event-christmas-art-market-at-pink-stockport-the-sk-lowdown-2026-12-13-stockport-england-sk1-3na-united-kingdom-436dda7d893b",
+        "original_url_identity": "sklowdown.co.uk/whats-on-stockport/local-press-club-christmas-art-market-at-pink",
+        "original_html": "• 13 декабря 2026 года с 11:00 до 17:00 в Hilton House на Lord Street в Stockport пройдет Рождественский арт-рынок от Local Press Club, где можно будет приобрести независимое искусство, подарки и поучаствовать в мастер-классах. <a href=\"https://sklowdown.co.uk/whats-on-stockport/local-press-club-christmas-art-market-at-pink\">SK Lowdown Markets</a>",
         "post_check_passed": true
       },
       {
         "line_index": 36,
-        "section": "Выходные в GM",
-        "requested_action": "strip",
-        "reason": "Событие не актуально, так как дата прошла.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана неверно.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "removed",
-        "plan_slot_id": "weekend_activities-11",
-        "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
-        "original_html": "• 28 ноября — Barton Aerodrome car boot sale. На площадке: автомобильная барахолка, для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 38,
-        "section": "Городской радар",
-        "requested_action": "strip",
-        "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive",
-        "critical_error": true,
-        "critical_problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "city_watch-02",
-        "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
-        "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
-        "original_html": "• Муж, который признался в том, что подсыпал наркотики и изнасиловал свою жену с незнакомцами, заявил в суде, что она была бы \"в ужасе\", если бы проснулась. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 41,
-        "section": "Городской радар",
-        "requested_action": "strip",
-        "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive",
-        "critical_error": true,
-        "critical_problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "city_watch-05",
-        "candidate_fingerprint": "url-itv-com-news-granada-2026-11-23-court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games-e45d197c037a",
-        "original_url_identity": "itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games",
-        "original_html": "• Мужчина из Стокпорта, который более 20 лет подсыпал наркотики и изнасиловал свою жену, размещал объявления в интернете с предложением 'дополнительных развлечений'. Он признал себя виновным в нескольких преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года. <a href=\"https://itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games\">ITV Granada Greater Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 44,
-        "section": "Еда, открытия и рынки",
+        "section": "Билеты / Ticket Radar",
         "requested_action": "patch",
-        "reason": "Указание места открытия ресторана Nobu в небоскребе Viadux 2 не подтверждено в источнике.",
+        "reason": "Уточнение информации о переносе события.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Неверное указание места открытия ресторана.",
+        "critical_problem": "Дублирование информации о событии Swae Lee с разными местами проведения.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "openings-01",
-        "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released-d8a0eb1b2c06",
-        "original_url_identity": "manchestersfinest.com/eating-and-drinking/new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released",
-        "original_html": "• Опубликованы новые изображения предстоящего ресторана Nobu в 76-этажном небоскребе Viadux 2 в Манчестере; открытие запланировано на 2032 год. <a href=\"https://manchestersfinest.com/eating-and-drinking/new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released\">Manchester&#x27;s Finest</a>",
-        "verification": "structured fact already rendered correctly",
+        "plan_slot_id": "ticket_radar-02",
+        "candidate_fingerprint": "event-event-swae-lee-event-moved-to-manchester-academy-2026-11-29-o2-ritz-manchester-4cd11f828804",
+        "original_url_identity": "ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F",
+        "original_html": "• <b>Swae Lee</b> — 29 ноября, Manchester Academy. Событие перенесено из O2 Ritz Manchester. <a href=\"https://ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F\">Ticketmaster</a>",
+        "verification": "judge correction matches the existing visible facts",
         "post_check_passed": true
       },
       {
-        "line_index": 49,
+        "line_index": 1,
+        "section": "Главная история дня",
+        "requested_action": "patch",
+        "reason": "Устранение дублирования информации о показаниях.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Текст неясно указывает, что муж признал вину в суде, что может быть критично для понимания статуса дела.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-husband-wife-give-evidence-34975548-91343b70e7cb",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548",
+        "original_html": "<b>На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет.</b> Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548\">MEN Latest News</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о суде в Манчестере.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Текст содержит чувствительную информацию о судебном процессе, включая признание вины и детали преступления.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "city_watch-03",
+        "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
+        "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
+        "original_html": "• Мужчина, признанный виновным в наркотическом изнасиловании жены, заявил в суде, что она 'была бы в ужасе', если бы проснулась во время насилия. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 35,
         "section": "Билеты / Ticket Radar",
         "requested_action": "strip",
-        "reason": "Duplicate listing for Swae Lee event with incorrect venue information.",
-        "risk": "factual",
+        "reason": "Дублирование информации о событии Swae Lee.",
+        "risk": "format",
         "critical_error": false,
         "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "ticket_radar-02",
-        "candidate_fingerprint": "event-event-swae-lee-event-moved-to-manchester-academy-2026-11-29-o2-ritz-manchester-4cd11f828804",
-        "original_url_identity": "ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F",
-        "original_html": "• <b>Swae Lee</b> — 29 ноября, O2 Ritz Manchester. Билеты и время указаны на официальной странице. <a href=\"https://ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F\">Ticketmaster</a>",
+        "plan_slot_id": "ticket_radar-01",
+        "candidate_fingerprint": "event-event-swae-lee-2026-11-29-manchester-academy-08f1e2bf19c3",
+        "original_url_identity": "ticketmaster.co.uk/swae-lee-manchester-29-11-2026/event/1F006541DFBA66E6",
+        "original_html": "• <b>Swae Lee</b> — 29 ноября, Manchester Academy. Событие проходит сегодня. <a href=\"https://ticketmaster.co.uk/swae-lee-manchester-29-11-2026/event/1F006541DFBA66E6\">Ticketmaster</a>",
         "backup_outcome": "no_eligible_backup",
         "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
@@ -591,29 +556,27 @@
     ],
     "operations": [
       {
-        "group_key": "главная история дня::исправление непереведённого слова 'stabbed'.",
+        "group_key": "главная история дня::уточнение статуса признания вины для ясности и точности.",
         "actions": [
           {
             "line_index": 1,
             "section": "Главная история дня",
             "requested_action": "patch",
-            "reason": "Исправление непереведённого слова 'stabbed'.",
-            "risk": "translation",
-            "critical_error": true,
-            "critical_problem": "Текст содержит непереведённое слово 'stabbed'.",
-            "completeness_concept": "weapon_violence",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
+            "reason": "Уточнение статуса признания вины для ясности и точности.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
             "plan_slot_id": "lead",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-killers-rapist-past-revealed-hes-34970492-fb7d2c000bb0",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/killers-rapist-past-revealed-hes-34970492",
-            "original_html": "<b>Вынесен приговор — 31-летний Стефан Гарнер был приговорен к пожизненному заключению с минимальным сроком 23 года за убийство своей беременной девушки Эмбер О'Брайен, которую он stabbed более 60 раз.</b> В ходе судебного разбирательства стало известно, что он является осужденным за изнасилование. Убийство произошло 19 апреля 2026 года, приговор вынесен 26 ноября 2026 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/killers-rapist-past-revealed-hes-34970492\">MEN</a>",
-            "model_replacement_rejected": "post_check: critical concept still absent: weapon_violence, replacement drops weapon_violence",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-selfless-mum-23-died-suddenly-34976834-d155672b478b",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-husband-wife-give-evidence-34975548-91343b70e7cb",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548",
+            "original_html": "<b>На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет.</b> Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548\">MEN Latest News</a>",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_replacement",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
             "line_index": 1,
@@ -624,30 +587,30 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::добавление контекста о том, что мужчина был в такси с супругом и друзьями, как указано в источнике.",
+        "group_key": "свежие новости::уточнение статуса обвиняемого для полноты и точности информации.",
         "actions": [
           {
-            "line_index": 8,
+            "line_index": 3,
             "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Добавление контекста о том, что мужчина был в такси с супругом и друзьями, как указано в источнике.",
+            "reason": "Уточнение статуса обвиняемого для полноты и точности информации.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Текст не соответствует фактам из источника.",
+            "critical_problem": "Не упомянуто, что Стефан Гарнер был осуждён за изнасилование.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
-            "plan_slot_id": "last_24h-06",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cm9w9y5xjvdjo-d84e98f5ec78",
-            "original_url_identity": "bbc.com/news/articles/cm9w9y5xjvdjo",
-            "original_html": "• Женатый мужчина рассказал о смертельной аварии с такси в Болтоне, в которой погибли четыре человека, и о том, как травмы по-прежнему влияют на его жизнь. <a href=\"https://bbc.com/news/articles/cm9w9y5xjvdjo\">BBC Manchester</a>",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-full-horrific-story-murder-amber-34976583-912ad7415737",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/full-horrific-story-murder-amber-34976583",
+            "original_html": "• В суде рассказали полную, ужасную историю убийства Эмбер О'Брайен, которая была убита своим партнером Стефаном Гарнером. 18 апреля 2026 года, после ночи, проведенной за алкоголем и кокаином, Гарнер нанес Эмбер более 60 ударов ножом в лицо и шею в своей квартире в Блэкли. Эмбер была беременна близнецами, и ее смерть стала шокирующим преступлением, которое потрясло общество. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/full-horrific-story-murder-amber-34976583\">MEN Latest News</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 8,
+            "line_index": 3,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -655,52 +618,20 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::уточнение года для корректного восприятия даты.",
+        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий уже прошла, информация не актуальна.",
         "actions": [
           {
-            "line_index": 15,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "patch",
-            "reason": "Уточнение года для корректного восприятия даты.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата указана неверно, 28 и 29 ноября 2026 года - это суббота и воскресенье.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "transport-04",
-            "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc-95c946c24a88",
-            "original_url_identity": "nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc",
-            "original_html": "• Northern заменяет поезда автобусами между Блэкберном и Клитеро / Колном / Бернли в субботу 28 и воскресенье 29 ноября. <a href=\"https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc\">National Rail Enquiries</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий устарела.",
-        "actions": [
-          {
-            "line_index": 16,
+            "line_index": 14,
             "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Информация о закрытии трамвайных линий устарела.",
+            "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Указанные даты закрытия трамвайных линий уже прошли.",
+            "critical_problem": "Дата закрытия трамвайных линий уже прошла.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-05",
+            "plan_slot_id": "transport-03",
             "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
             "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
             "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -712,7 +643,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 16,
+            "line_index": 14,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -720,97 +651,54 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::указано неверное количество клубов, требующих санкции.",
+        "group_key": "футбол::добавление контекста о проигрыше манчестер юнайтед.",
         "actions": [
           {
-            "line_index": 17,
+            "line_index": 16,
             "section": "Футбол",
             "requested_action": "patch",
-            "reason": "Указано неверное количество клубов, требующих санкции.",
+            "reason": "Добавление контекста о проигрыше Манчестер Юнайтед.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Неверное количество клубов, требующих санкции.",
+            "critical_problem": "Отсутствует контекст о том, что Манчестер Юнайтед проиграл 4-0 Брентфорду.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
+            "method": "model_patch",
             "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-premier-league-charges-34973664-94de972a9407",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-premier-league-charges-34973664",
-            "original_html": "• Три соперника из Премьер-лиги требуют, чтобы владельцы Манчестер Сити были вынуждены продать клуб, если апелляция клуба по нарушению финансовых правил окажется неуспешной. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-premier-league-charges-34973664\">MEN Manchester City</a>",
-            "verification": "structured fact already rendered correctly",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-manchester-united-unexpected-problem-182million-34980296-f3895c716177",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/manchester-united-unexpected-problem-182million-34980296",
+            "original_html": "• Вратарь Сенне Ламменс, подписанный за 18,2 миллиона фунтов, снова показал неубедительную игру. <a href=\"https://manchestereveningnews.co.uk/sport/football/manchester-united-unexpected-problem-182million-34980296\">MEN Manchester United</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 17,
+            "line_index": 16,
             "passed": true,
-            "detail": "existing fact verified"
+            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::дата начала события должна быть 27 ноября, согласно источнику.",
+        "group_key": "выходные в gm::дата события указана неверно, должна быть 7 октября 2027 года.",
         "actions": [
           {
-            "line_index": 21,
+            "line_index": 24,
             "section": "Выходные в GM",
             "requested_action": "patch",
-            "reason": "Дата начала события должна быть 27 ноября, согласно источнику.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата начала события указана неверно.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "weekend_activities-01",
-            "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2026-11-27-great-northern-square-62493134c69c",
-            "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
-            "original_html": "• 28 ноября — Makers Market на Great Northern Square в Манчестере. На площадке: рынок, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
-            "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
-            "reserve_rejections": [
-              {
-                "fingerprint": "event-event-dance-foundations-project-cumbria-2026-11-29-lowry-0e6dee48704f",
-                "errors": [
-                  "structured event date is not rendered correctly"
-                ]
-              }
-            ],
-            "backup_outcome": "backup_chain_exhausted",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 21,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события указана неверно, исправлено на 7 октября.",
-        "actions": [
-          {
-            "line_index": 32,
-            "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Дата события указана неверно, исправлено на 7 октября.",
+            "reason": "Дата события указана неверно, должна быть 7 октября 2027 года.",
             "risk": "date",
             "critical_error": true,
             "critical_problem": "Дата события указана неверно.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "weekend_activities-07",
+            "plan_slot_id": "weekend_activities-02",
             "candidate_fingerprint": "event-event-car-boot-directory-2027-10-07-6f1a262f41ab",
             "original_url_identity": "carbootdirectory.co.uk/listings/bolton-car-boot",
-            "original_html": "• 29 ноября в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
+            "original_html": "• 29 ноября в Macron Stadium — автомобильная барахолка Car Boot Directory. Для покупателей с 7:00, вход свободный, ремесленные товары, еда. Проверьте актуальность даты перед поездкой. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -818,7 +706,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 32,
+            "line_index": 24,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -826,144 +714,127 @@
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::событие не актуально, так как дата прошла.",
+        "group_key": "выходные в gm::дата события указана неверно, должна быть 10 мая 2027 года.",
+        "actions": [
+          {
+            "line_index": 27,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Дата события указана неверно, должна быть 10 мая 2027 года.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата события указана неверно.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "weekend_activities-05",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+            "original_html": "• 29 ноября — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 27,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::уменьшение детализации для снижения чувствительности информации.",
+        "actions": [
+          {
+            "line_index": 30,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Уменьшение детализации для снижения чувствительности информации.",
+            "risk": "sensitive",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "unresolved",
+            "method": "",
+            "plan_slot_id": "city_watch-03",
+            "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
+            "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
+            "original_html": "• Мужчина, признанный виновным в наркотическом изнасиловании жены, заявил в суде, что она 'была бы в ужасе', если бы проснулась во время насилия. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
+            "model_replacement_rejected": "post_check: replacement drops sexual_offence",
+            "backup_outcome": "no_eligible_backup",
+            "post_check_passed": false
+          }
+        ],
+        "outcome": "unresolved",
+        "post_checks": [
+          {
+            "line_index": 30,
+            "passed": false,
+            "detail": "final line missing"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "дальние анонсы::название и место проведения события должны соответствовать информации из источника.",
         "actions": [
           {
             "line_index": 34,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Событие не актуально, так как дата прошла.",
-            "risk": "date",
+            "section": "Дальние анонсы",
+            "requested_action": "patch",
+            "reason": "Название и место проведения события должны соответствовать информации из источника.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Дата события указана неверно.",
+            "critical_problem": "Название события и место проведения не соответствуют источнику.",
             "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "weekend_activities-09",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-            "original_html": "• 29 ноября — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-            "replacement_fingerprint": "event-event-funnyboyz-manchester-presents-benidorm-bingo-2026-11-28-funnyboyz-manchester-95d658b5dbac",
-            "post_check_passed": true
-          },
-          {
-            "line_index": 36,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Событие не актуально, так как дата прошла.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана неверно.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "removed",
-            "plan_slot_id": "weekend_activities-11",
-            "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
-            "original_html": "• 28 ноября — Barton Aerodrome car boot sale. На площадке: автомобильная барахолка, для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "future_announcements-01",
+            "candidate_fingerprint": "event-event-christmas-art-market-at-pink-stockport-the-sk-lowdown-2026-12-13-stockport-england-sk1-3na-united-kingdom-436dda7d893b",
+            "original_url_identity": "sklowdown.co.uk/whats-on-stockport/local-press-club-christmas-art-market-at-pink",
+            "original_html": "• 13 декабря 2026 года с 11:00 до 17:00 в Hilton House на Lord Street в Stockport пройдет Рождественский арт-рынок от Local Press Club, где можно будет приобрести независимое искусство, подарки и поучаствовать в мастер-классах. <a href=\"https://sklowdown.co.uk/whats-on-stockport/local-press-club-christmas-art-market-at-pink\">SK Lowdown Markets</a>",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_replacement",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
             "line_index": 34,
             "passed": true,
             "detail": "post-check passed"
-          },
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "билеты / ticket radar::уточнение информации о переносе события.",
+        "actions": [
           {
             "line_index": 36,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "actions": [
-          {
-            "line_index": 38,
-            "section": "Городской радар",
-            "requested_action": "strip",
-            "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-            "risk": "sensitive",
-            "critical_error": true,
-            "critical_problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "city_watch-02",
-            "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
-            "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
-            "original_html": "• Муж, который признался в том, что подсыпал наркотики и изнасиловал свою жену с незнакомцами, заявил в суде, что она была бы \"в ужасе\", если бы проснулась. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          },
-          {
-            "line_index": 41,
-            "section": "Городской радар",
-            "requested_action": "strip",
-            "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-            "risk": "sensitive",
-            "critical_error": true,
-            "critical_problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "city_watch-05",
-            "candidate_fingerprint": "url-itv-com-news-granada-2026-11-23-court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games-e45d197c037a",
-            "original_url_identity": "itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games",
-            "original_html": "• Мужчина из Стокпорта, который более 20 лет подсыпал наркотики и изнасиловал свою жену, размещал объявления в интернете с предложением 'дополнительных развлечений'. Он признал себя виновным в нескольких преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года. <a href=\"https://itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games\">ITV Granada Greater Manchester</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 38,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          },
-          {
-            "line_index": 41,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "еда, открытия и рынки::указание места открытия ресторана nobu в небоскребе viadux 2 не подтверждено в источнике.",
-        "actions": [
-          {
-            "line_index": 44,
-            "section": "Еда, открытия и рынки",
+            "section": "Билеты / Ticket Radar",
             "requested_action": "patch",
-            "reason": "Указание места открытия ресторана Nobu в небоскребе Viadux 2 не подтверждено в источнике.",
+            "reason": "Уточнение информации о переносе события.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Неверное указание места открытия ресторана.",
+            "critical_problem": "Дублирование информации о событии Swae Lee с разными местами проведения.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "openings-01",
-            "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released-d8a0eb1b2c06",
-            "original_url_identity": "manchestersfinest.com/eating-and-drinking/new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released",
-            "original_html": "• Опубликованы новые изображения предстоящего ресторана Nobu в 76-этажном небоскребе Viadux 2 в Манчестере; открытие запланировано на 2032 год. <a href=\"https://manchestersfinest.com/eating-and-drinking/new-images-of-nobu-restaurant-opening-in-76-storey-skyscraper-released\">Manchester&#x27;s Finest</a>",
-            "verification": "structured fact already rendered correctly",
+            "plan_slot_id": "ticket_radar-02",
+            "candidate_fingerprint": "event-event-swae-lee-event-moved-to-manchester-academy-2026-11-29-o2-ritz-manchester-4cd11f828804",
+            "original_url_identity": "ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F",
+            "original_html": "• <b>Swae Lee</b> — 29 ноября, Manchester Academy. Событие перенесено из O2 Ritz Manchester. <a href=\"https://ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F\">Ticketmaster</a>",
+            "verification": "judge correction matches the existing visible facts",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 44,
+            "line_index": 36,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -971,23 +842,60 @@
         "known_factual_error": true
       },
       {
-        "group_key": "билеты / ticket radar::duplicate listing for swae lee event with incorrect venue information",
+        "group_key": "главная история дня::устранение дублирования информации о показаниях",
         "actions": [
           {
-            "line_index": 49,
-            "section": "Билеты / Ticket Radar",
-            "requested_action": "strip",
-            "reason": "Duplicate listing for Swae Lee event with incorrect venue information.",
+            "line_index": 1,
+            "section": "Главная история дня",
+            "requested_action": "patch",
+            "reason": "Устранение дублирования информации о показаниях.",
             "risk": "factual",
-            "critical_error": false,
-            "critical_problem": "",
+            "critical_error": true,
+            "critical_problem": "Текст неясно указывает, что муж признал вину в суде, что может быть критично для понимания статуса дела.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-husband-wife-give-evidence-34975548-91343b70e7cb",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548",
+            "original_html": "<b>На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет.</b> Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/stockport-husband-wife-give-evidence-34975548\">MEN Latest News</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 1,
+            "passed": true,
+            "detail": "post-check passed"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:manchester stockport stockport husband and wife give evidence after he drugged and raped her for 20 years everything heard in trial s bombsh|follow up|2026 11 29",
+            "visible_count": 1,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::дублирование информации о суде в манчестере",
+        "actions": [
+          {
+            "line_index": 30,
+            "section": "Городской радар",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о суде в Манчестере.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Текст содержит чувствительную информацию о судебном процессе, включая признание вины и детали преступления.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "ticket_radar-02",
-            "candidate_fingerprint": "event-event-swae-lee-event-moved-to-manchester-academy-2026-11-29-o2-ritz-manchester-4cd11f828804",
-            "original_url_identity": "ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F",
-            "original_html": "• <b>Swae Lee</b> — 29 ноября, O2 Ritz Manchester. Билеты и время указаны на официальной странице. <a href=\"https://ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F\">Ticketmaster</a>",
+            "plan_slot_id": "city_watch-03",
+            "candidate_fingerprint": "url-bbc-com-news-articles-ck053epz2ppmo-7f339616a190",
+            "original_url_identity": "bbc.com/news/articles/ck053epz2ppmo",
+            "original_html": "• Мужчина, признанный виновным в наркотическом изнасиловании жены, заявил в суде, что она 'была бы в ужасе', если бы проснулась во время насилия. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины. <a href=\"https://bbc.com/news/articles/ck053epz2ppmo\">BBC Manchester</a>",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "duplicate_after_plan",
             "post_check_passed": true
@@ -996,34 +904,66 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 49,
+            "line_index": 30,
             "passed": true,
             "detail": "slot removed and source absent"
           },
           {
             "check": "duplicate_identity",
-            "identity": "ticket:swae lee|2026-11-29|o2 ritz manchester",
+            "identity": "topic:incident:manchester drug rape husband says wife would have been terrified court hears|same story rehash|2026 11 26",
             "visible_count": 0,
             "passed": true
           }
         ],
         "known_factual_error": true
+      },
+      {
+        "group_key": "билеты / ticket radar::дублирование информации о событии swae lee",
+        "actions": [
+          {
+            "line_index": 35,
+            "section": "Билеты / Ticket Radar",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о событии Swae Lee.",
+            "risk": "format",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "ticket_radar-01",
+            "candidate_fingerprint": "event-event-swae-lee-2026-11-29-manchester-academy-08f1e2bf19c3",
+            "original_url_identity": "ticketmaster.co.uk/swae-lee-manchester-29-11-2026/event/1F006541DFBA66E6",
+            "original_html": "• <b>Swae Lee</b> — 29 ноября, Manchester Academy. Событие проходит сегодня. <a href=\"https://ticketmaster.co.uk/swae-lee-manchester-29-11-2026/event/1F006541DFBA66E6\">Ticketmaster</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 35,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "ticket:swae lee|2026-11-29|manchester academy",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": false
       }
     ],
     "refetch": {
-      "attempted": 1,
+      "attempted": 0,
       "improved": 0,
-      "failed": 1,
+      "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 1,
+      "skipped": 2,
       "reports": [
-        {
-          "fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc-95c946c24a88",
-          "title": "Northern: Buses replace trains between Blackburn and Clitheroe / Colne / Burnley Manchester Road on Saturday 28 and Sunday 29 November",
-          "status": "failed",
-          "url": "https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-blackburn-and-clitheroe-colne-burnley-manc",
-          "error": "RuntimeError: HTTP 404"
-        },
         {
           "fingerprint": "event-event-swae-lee-event-moved-to-manchester-academy-2026-11-29-o2-ritz-manchester-4cd11f828804",
           "title": "Swae Lee - Event moved to Manchester Academy — event 2026-11-29 — public sale 2026-10-01 10:00",
@@ -1031,23 +971,28 @@
           "reason": "structured_ticket_candidate",
           "url": "https://ticketmaster.co.uk/swae-lee-event-moved-to-manchester-manchester-29-11-2026/event/3E0065390F2C7E1F",
           "candidate_evidence_chars": 381
+        },
+        {
+          "fingerprint": "event-event-swae-lee-2026-11-29-manchester-academy-08f1e2bf19c3",
+          "title": "Swae Lee — event 2026-11-29 — public sale 2026-10-02 11:30",
+          "status": "skipped",
+          "reason": "structured_ticket_candidate",
+          "url": "https://ticketmaster.co.uk/swae-lee-manchester-29-11-2026/event/1F006541DFBA66E6",
+          "candidate_evidence_chars": 375
         }
       ]
     },
-    "enrich_improved": 13,
-    "model_post_check_rejected": 2,
+    "enrich_improved": 12,
+    "no_eligible_backup": 4,
+    "false_positive_existing_fact": 3,
+    "model_post_check_rejected": 1,
     "deterministic_rewrite_rejected": 1,
-    "false_positive_existing_fact": 4,
-    "no_eligible_backup": 5,
-    "deterministic_fact_lock_rejected": 1,
-    "reserve_post_check_rejected": 1,
-    "backup_chain_exhausted": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 50,
-      "matched_lines": 50,
+      "checked_lines": 34,
+      "matched_lines": 34,
       "applicable_lines": 4,
-      "unmatched_lines": 4,
+      "unmatched_lines": 3,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -1058,107 +1003,115 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 54,
-      "resolved_in_place": 54,
-      "unresolved": 0,
-      "findings": []
+      "checked_lines": 37,
+      "resolved_in_place": 36,
+      "unresolved": 1,
+      "findings": [
+        {
+          "line_index": 5,
+          "section": "Свежие новости",
+          "outcome": "unresolved",
+          "code": "language_policy_defect",
+          "severity": "warning"
+        }
+      ]
     },
-    "status": "resolved"
+    "status": "unresolved"
   },
-  "notes": "Исправлено непереведённое слово 'stabbed'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка 8 требует уточнения контекста, чтобы соответствовать источнику.; Исправьте даты в строках 15 и 16 для актуальности информации.; Исправлено количество клубов в строке 17.; Исправлена дата начала события для",
+  "notes": "Уточнение статуса признания вины важно для точности информации.; Прогноз погоды соответствует источнику и географическому охвату.; Требуется уточнение статуса обвиняемого в строке 3 для точности информации.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Строка соответствует требованиям: инцидент в",
   "raw": {
     "decision": "repair_required",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "critical_errors": [
       {
         "line_index": 1,
         "section": "Главная история дня",
-        "problem": "Текст содержит непереведённое слово 'stabbed'.",
-        "risk": "translation",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 8,
-        "section": "Свежие новости",
-        "problem": "Текст не соответствует фактам из источника.",
+        "problem": "Текст неясно указывает, что муж признал вину в суде, что может быть критично для понимания статуса дела.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата указана неверно, 28 и 29 ноября 2026 года - это суббота и воскресенье.",
-        "risk": "date",
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Не упомянуто, что Стефан Гарнер был осуждён за изнасилование.",
+        "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 16,
+        "line_index": 14,
         "section": "Общественный транспорт сегодня",
-        "problem": "Указанные даты закрытия трамвайных линий уже прошли.",
+        "problem": "Дата закрытия трамвайных линий уже прошла.",
         "risk": "date",
         "suggested_action": "strip"
       },
       {
-        "line_index": 17,
+        "line_index": 16,
         "section": "Футбол",
-        "problem": "Неверное количество клубов, требующих санкции.",
+        "problem": "Отсутствует контекст о том, что Манчестер Юнайтед проиграл 4-0 Брентфорду.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 21,
+        "line_index": 24,
         "section": "Выходные в GM",
-        "problem": "Дата начала события указана неверно.",
+        "problem": "Дата события указана неверно.",
         "risk": "date",
         "suggested_action": "repair"
       },
       {
-        "line_index": 32,
+        "line_index": 27,
         "section": "Выходные в GM",
         "problem": "Дата события указана неверно.",
         "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "problem": "Текст содержит чувствительную информацию о судебном процессе, включая признание вины и детали преступления.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 33,
+        "section": "IT и бизнес",
+        "problem": "География события не соответствует geo_scope.",
+        "risk": "geo",
         "suggested_action": "repair"
       },
       {
         "line_index": 34,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно.",
-        "risk": "date",
+        "section": "Дальние анонсы",
+        "problem": "Название события и место проведения не соответствуют источнику.",
+        "risk": "factual",
         "suggested_action": "repair"
       },
       {
         "line_index": 36,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 38,
-        "section": "Городской радар",
-        "problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 41,
-        "section": "Городской радар",
-        "problem": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 44,
-        "section": "Еда, открытия и рынки",
-        "problem": "Неверное указание места открытия ресторана.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 49,
         "section": "Билеты / Ticket Radar",
-        "problem": "Duplicate event listing with incorrect venue.",
+        "problem": "Дублирование информации о событии Swae Lee с разными местами проведения.",
         "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Дублирование информации о суде в Stockport.",
+        "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "problem": "Дублирование информации о суде в Манчестере.",
+        "risk": "factual",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 35,
+        "section": "Билеты / Ticket Radar",
+        "problem": "Дублирование информации о событии Swae Lee.",
+        "risk": "format",
         "suggested_action": "strip"
       }
     ],
@@ -1167,112 +1120,115 @@
         "line_index": 1,
         "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• Вынесен приговор — 31-летний Стефан Гарнер был приговорен к пожизненному заключению с минимальным сроком 23 года за убийство своей беременной девушки Эмбер О'Брайен, которую он зарезал более 60 раз. В ходе судебного разбирательства стало известно, что он является осужденным за изнасилование. Убийство произошло 19 апреля 2026 года, приговор вынесен 26 ноября 2026 года.",
-        "reason": "Исправление непереведённого слова 'stabbed'.",
-        "risk": "translation"
-      },
-      {
-        "line_index": 8,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• Женатый мужчина рассказал о смертельной аварии с такси в Болтоне, в которой погибли четыре человека, и о том, как травмы по-прежнему влияют на его жизнь. Он и его супруг были в такси с двумя друзьями, когда произошло столкновение.",
-        "reason": "Добавление контекста о том, что мужчина был в такси с супругом и друзьями, как указано в источнике.",
+        "replacement_text": "• На суде в Stockport муж признал вину по 60 обвинениям, включая наркотизацию и изнасилование своей жены на протяжении 20 лет. Девять других мужчин также предстанут перед судом; муж и жена дали показания на этой неделе.",
+        "reason": "Уточнение статуса признания вины для ясности и точности.",
         "risk": "factual"
       },
       {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 3,
+        "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Northern заменяет поезда автобусами между Блэкберном и Клитеро / Колном / Бернли в субботу 28 и воскресенье 29 ноября 2026 года.",
-        "reason": "Уточнение года для корректного восприятия даты.",
+        "replacement_text": "• В суде рассказали полную, ужасную историю убийства Эмбер О'Брайен, которая была убита своим партнером Стефаном Гарнером, осуждённым за изнасилование. 18 апреля 2026 года, после ночи, проведенной за алкоголем и кокаином, Гарнер нанес Эмбер более 60 ударов ножом в лицо и шею в своей квартире в Блэкли. Эмбер была беременна близнецами, и ее смерть стала шокирующим преступлением, которое потрясло общество.",
+        "reason": "Уточнение статуса обвиняемого для полноты и точности информации.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
         "risk": "date"
       },
       {
         "line_index": 16,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Информация о закрытии трамвайных линий устарела.",
-        "risk": "date"
-      },
-      {
-        "line_index": 17,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Три клуба из Премьер-лиги требуют, чтобы владельцы Манчестер Сити были вынуждены продать клуб, если апелляция клуба по нарушению финансовых правил окажется неуспешной.",
-        "reason": "Указано неверное количество клубов, требующих санкции.",
+        "replacement_text": "• Вратарь Сенне Ламменс, подписанный за 18,2 миллиона фунтов, снова показал неубедительную игру, когда Манчестер Юнайтед проиграл 4-0 Брентфорду.",
+        "reason": "Добавление контекста о проигрыше Манчестер Юнайтед.",
         "risk": "factual"
       },
       {
-        "line_index": 21,
+        "line_index": 24,
         "section": "Выходные в GM",
         "action": "patch",
-        "replacement_text": "• 27 ноября — Makers Market на Great Northern Square в Манчестере. На площадке: рынок, ремесленные товары, еда.",
-        "reason": "Дата начала события должна быть 27 ноября, согласно источнику.",
+        "replacement_text": "• 7 октября в Macron Stadium — автомобильная барахолка Car Boot Directory. Для покупателей с 7:00, вход свободный, ремесленные товары, еда. Проверьте актуальность даты перед поездкой.",
+        "reason": "Дата события указана неверно, должна быть 7 октября 2027 года.",
         "risk": "date"
       },
       {
-        "line_index": 32,
+        "line_index": 27,
         "section": "Выходные в GM",
         "action": "patch",
-        "replacement_text": "• 7 октября в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда.",
-        "reason": "Дата события указана неверно, исправлено на 7 октября.",
+        "replacement_text": "• 10 мая — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи.",
+        "reason": "Дата события указана неверно, должна быть 10 мая 2027 года.",
         "risk": "date"
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "action": "patch",
+        "replacement_text": "• Мужчина, признанный виновным в преступлении, заявил в суде, что его жена 'была бы в ужасе', если бы проснулась во время инцидента. Суд проходит в Манчестере, где девять других мужчин также предстают перед судом, не признавая своей вины.",
+        "reason": "Уменьшение детализации для снижения чувствительности информации.",
+        "risk": "sensitive"
+      },
+      {
+        "line_index": 33,
+        "section": "IT и бизнес",
+        "action": "patch",
+        "replacement_text": "• 26 ноября 2026 года Manchester PR-агентство Brazen было назначено для поддержки запуска американского ресторанного бренда Houston Hot Chicken в Великобритании. Хотя первые рестораны откроются в Стивенидже и Лондоне, агентство из Манчестера будет играть ключевую роль в продвижении.",
+        "reason": "Уточнение роли Manchester PR-агентства в контексте географии GM.",
+        "risk": "geo"
       },
       {
         "line_index": 34,
-        "section": "Выходные в GM",
-        "action": "strip",
-        "reason": "Событие не актуально, так как дата прошла.",
-        "risk": "date"
+        "section": "Дальние анонсы",
+        "action": "patch",
+        "replacement_text": "• 13 декабря 2026 года с 11:00 до 17:00 в PINK Stockport на Lord Street в Stockport пройдет Рождественский арт-рынок от Local Press Club, где можно будет приобрести независимое искусство, подарки и поучаствовать в мастер-классах.",
+        "reason": "Название и место проведения события должны соответствовать информации из источника.",
+        "risk": "factual"
       },
       {
         "line_index": 36,
-        "section": "Выходные в GM",
-        "action": "strip",
-        "reason": "Событие не актуально, так как дата прошла.",
-        "risk": "date"
-      },
-      {
-        "line_index": 38,
-        "section": "Городской радар",
-        "action": "strip",
-        "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive"
-      },
-      {
-        "line_index": 41,
-        "section": "Городской радар",
-        "action": "strip",
-        "reason": "Содержит чувствительную информацию о преступлении, которая может быть травмирующей.",
-        "risk": "sensitive"
-      },
-      {
-        "line_index": 44,
-        "section": "Еда, открытия и рынки",
+        "section": "Билеты / Ticket Radar",
         "action": "patch",
-        "replacement_text": "• Опубликованы новые изображения предстоящего ресторана Nobu в 76-этажном небоскребе в Манчестере; открытие запланировано на 2032 год.",
-        "reason": "Указание места открытия ресторана Nobu в небоскребе Viadux 2 не подтверждено в источнике.",
+        "replacement_text": "• Swae Lee — 29 ноября, Manchester Academy. Событие перенесено из O2 Ritz Manchester.",
+        "reason": "Уточнение информации о переносе события.",
         "risk": "factual"
       },
       {
-        "line_index": 49,
+        "line_index": 1,
+        "section": "Главная история дня",
+        "action": "patch",
+        "replacement_text": "• На суде в Stockport муж признал 60 обвинений, включая наркотизацию и изнасилование своей жены на протяжении 20 лет. Девять других мужчин также предстанут перед судом.",
+        "reason": "Устранение дублирования информации о показаниях.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 30,
+        "section": "Городской радар",
+        "action": "strip",
+        "replacement_text": "",
+        "reason": "Дублирование информации о суде в Манчестере.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 35,
         "section": "Билеты / Ticket Radar",
         "action": "strip",
-        "reason": "Duplicate listing for Swae Lee event with incorrect venue information.",
-        "risk": "factual"
+        "replacement_text": "",
+        "reason": "Дублирование информации о событии Swae Lee.",
+        "risk": "format"
       }
     ],
     "warnings": [
-      "Некоторые события имеют неверные даты, что может ввести читателей в заблуждение.",
-      "Отсутствует блок 'Что важно сегодня', что может снизить информативность выпуска.",
-      "Секция 'Билеты / Ticket Radar' содержит 12 элементов, что может доминировать над основными новостями.",
-      "Несколько строк в 'Выходные в GM' и 'Городской радар' требуют правки, что может повлиять на качество информации."
+      "Недостаточное количество элементов в секциях 'Что важно сегодня', 'Городской радар' и 'Еда, открытия и рынки'.",
+      "Отсутствие блока 'Business/tech события для тебя'."
     ],
-    "notes": "Исправлено непереведённое слово 'stabbed'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка 8 требует уточнения контекста, чтобы соответствовать источнику.; Исправьте даты в строках 15 и 16 для актуальности информации.; Исправлено количество клубов в строке 17.; Исправлена дата начала события для",
+    "notes": "Уточнение статуса признания вины важно для точности информации.; Прогноз погоды соответствует источнику и географическому охвату.; Требуется уточнение статуса обвиняемого в строке 3 для точности информации.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Строка соответствует требованиям: инцидент в",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "ok",
-      "chunk_count": 12,
+      "chunk_count": 14,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -1290,8 +1246,8 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2758,
-          "duration_seconds": 1.934
+          "estimated_tokens": 2734,
+          "duration_seconds": 1.931
         },
         {
           "chunk_id": "chunk-02",
@@ -1308,8 +1264,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2488,
-          "duration_seconds": 0.866
+          "estimated_tokens": 2471,
+          "duration_seconds": 1.082
         },
         {
           "chunk_id": "chunk-03",
@@ -1326,33 +1282,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6987,
-          "duration_seconds": 2.292
+          "estimated_tokens": 7467,
+          "duration_seconds": 2.21
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            16
+            14
           ],
           "sections": [
             "Общественный транспорт сегодня"
           ],
           "decision": "repair_required",
-          "critical_error_count": 2,
-          "action_count": 2,
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4292,
-          "duration_seconds": 2.336
+          "estimated_tokens": 3633,
+          "duration_seconds": 1.221
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            17,
-            19
+            15,
+            15
+          ],
+          "sections": [
+            "Что важно сегодня"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2649,
+          "duration_seconds": 0.92
+        },
+        {
+          "chunk_id": "chunk-06",
+          "status": "ok",
+          "line_range": [
+            16,
+            18
           ],
           "sections": [
             "Футбол"
@@ -1362,105 +1336,105 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3699,
-          "duration_seconds": 1.745
-        },
-        {
-          "chunk_id": "chunk-06",
-          "status": "ok",
-          "line_range": [
-            20,
-            31
-          ],
-          "sections": [
-            "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 7256,
-          "duration_seconds": 1.491
+          "estimated_tokens": 3619,
+          "duration_seconds": 1.782
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            32,
-            36
+            19,
+            27
           ],
           "sections": [
             "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 3,
-          "action_count": 3,
-          "warning_count": 1,
-          "error": "",
-          "estimated_tokens": 5282,
-          "duration_seconds": 27.167
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            37,
-            43
-          ],
-          "sections": [
-            "Городской радар"
           ],
           "decision": "repair_required",
           "critical_error_count": 2,
           "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 5907,
-          "duration_seconds": 45.166
+          "estimated_tokens": 6297,
+          "duration_seconds": 55.646
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            44,
-            46
+            28,
+            31
           ],
           "sections": [
-            "Еда, открытия и рынки"
+            "Городской радар"
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3954,
-          "duration_seconds": 8.207
+          "estimated_tokens": 4268,
+          "duration_seconds": 1.595
         },
         {
-          "chunk_id": "chunk-10",
+          "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            47,
-            47
+            32,
+            32
           ],
           "sections": [
-            "IT и бизнес"
+            "Еда, открытия и рынки"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2679,
-          "duration_seconds": 4.683
+          "estimated_tokens": 2706,
+          "duration_seconds": 8.071
+        },
+        {
+          "chunk_id": "chunk-10",
+          "status": "ok",
+          "line_range": [
+            33,
+            33
+          ],
+          "sections": [
+            "IT и бизнес"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2600,
+          "duration_seconds": 2.433
         },
         {
           "chunk_id": "chunk-11",
           "status": "ok",
           "line_range": [
-            48,
-            59
+            34,
+            34
+          ],
+          "sections": [
+            "Дальние анонсы"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2814,
+          "duration_seconds": 12.473
+        },
+        {
+          "chunk_id": "chunk-12",
+          "status": "ok",
+          "line_range": [
+            35,
+            38
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1470,15 +1444,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 9273,
-          "duration_seconds": 52.194
+          "estimated_tokens": 4497,
+          "duration_seconds": 29.658
         },
         {
-          "chunk_id": "chunk-12",
+          "chunk_id": "chunk-13",
           "status": "ok",
           "line_range": [
-            60,
-            60
+            39,
+            39
+          ],
+          "sections": [
+            "Крупные концерты вне GM"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2677,
+          "duration_seconds": 5.183
+        },
+        {
+          "chunk_id": "chunk-14",
+          "status": "ok",
+          "line_range": [
+            40,
+            40
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -1489,7 +1481,7 @@
           "warning_count": 0,
           "error": "",
           "estimated_tokens": 2765,
-          "duration_seconds": 4.111
+          "duration_seconds": 6.057
         }
       ],
       "reduce": {
@@ -1497,13 +1489,13 @@
         "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "warn",
-        "critical_error_count": 0,
-        "action_count": 0,
-        "warning_count": 3,
+        "decision": "repair_required",
+        "critical_error_count": 3,
+        "action_count": 3,
+        "warning_count": 2,
         "error": "",
-        "estimated_tokens": 11164,
-        "duration_seconds": 24.99
+        "estimated_tokens": 10600,
+        "duration_seconds": 23.608
       },
       "max_workers": 3,
       "chunk_line_target": 12,

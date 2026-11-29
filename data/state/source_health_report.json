@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "pipeline_run_id": "20261128T080141+0000",
-  "run_date_london": "2026-11-28",
-  "created_at_london": "2026-11-28T08:03:24.321309+00:00",
+  "pipeline_run_id": "20261129T080142+0000",
+  "run_date_london": "2026-11-29",
+  "created_at_london": "2026-11-29T08:03:12.458017+00:00",
   "policy": "A source that fetched OK but extracted 0 items is a parser/filter failure to inspect, not proof that the source is healthy.",
   "counts": {
     "checked": 130,
-    "ok": 101,
-    "empty_parser": 14,
-    "failed_fetch": 11,
+    "ok": 97,
+    "empty_parser": 15,
+    "failed_fetch": 8,
     "dead_url": 1,
-    "timeout": 1,
-    "not_modified": 4,
-    "needs_action": 25
+    "timeout": 0,
+    "not_modified": 10,
+    "needs_action": 23
   },
   "dead_parser_today": [
     {
@@ -36,23 +36,43 @@
       ]
     },
     {
-      "name": "Skiddle Manchester Festivals",
+      "name": "Foodies Festival Tatton Park",
       "category": "culture_weekly",
-      "url": "https://www.skiddle.com/api/v1/events/search/?api_key={SKIDDLE_API_KEY}&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=FEST&order=distance&description=1&limit=100",
+      "url": "https://foodiesfestival.com/events/cheshire-2/",
       "failure_class": "parser_or_filter_empty",
       "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "warnings": [
-        "Skiddle Manchester Festivals: fetched successfully but no candidate links passed filters"
+        "Foodies Festival Tatton Park: fetched successfully but no candidate links passed filters"
       ]
     },
     {
-      "name": "Skiddle Manchester Comedy",
+      "name": "Festwich",
       "category": "culture_weekly",
-      "url": "https://www.skiddle.com/api/v1/events/search/?api_key={SKIDDLE_API_KEY}&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=COMEDY&order=distance&description=1&limit=50",
+      "url": "https://festwich.com/",
       "failure_class": "parser_or_filter_empty",
       "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "warnings": [
-        "Skiddle Manchester Comedy: fetched successfully but no candidate links passed filters"
+        "Festwich: fetched successfully but no candidate links passed filters"
+      ]
+    },
+    {
+      "name": "Great Northern Makers Market",
+      "category": "culture_weekly",
+      "url": "https://www.thegreatnorthern.com/event/makers-market-in-great-northern-square/",
+      "failure_class": "parser_or_filter_empty",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "warnings": [
+        "Great Northern Makers Market: fetched successfully but no candidate links passed filters"
+      ]
+    },
+    {
+      "name": "Levenshulme Artisan Market",
+      "category": "culture_weekly",
+      "url": "https://www.themakersmarket.co.uk/market/levenshulme-2/",
+      "failure_class": "parser_or_filter_empty",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "warnings": [
+        "Levenshulme Artisan Market: fetched successfully but no candidate links passed filters"
       ]
     },
     {
@@ -76,13 +96,13 @@
       ]
     },
     {
-      "name": "The Manc Weekly Things To Do",
+      "name": "Altrincham Market",
       "category": "culture_weekly",
-      "url": "https://themanc.com/whats-on-manchester/the-best-things-to-do-in-greater-manchester-this-week-11-17-may-2026/",
+      "url": "https://visitaltrincham.com/business-directory/altrincham-market/",
       "failure_class": "parser_or_filter_empty",
       "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "warnings": [
-        "The Manc Weekly Things To Do: fetched successfully but no candidate links passed filters"
+        "Altrincham Market: fetched successfully but no candidate links passed filters"
       ]
     },
     {
@@ -96,6 +116,16 @@
       ]
     },
     {
+      "name": "Secret Manchester Gigs",
+      "category": "culture_weekly",
+      "url": "https://secretmanchester.com/wp-json/wp/v2/posts?slug=gigs-in-manchester&_fields=link,title,content,date&_digest_parser=2",
+      "failure_class": "parser_or_filter_empty",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "warnings": [
+        "Secret Manchester Gigs: fetched successfully but no candidate links passed filters"
+      ]
+    },
+    {
       "name": "RNCM",
       "category": "venues_tickets",
       "url": "https://www.rncm.ac.uk/whats-on/",
@@ -103,26 +133,6 @@
       "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "warnings": [
         "RNCM: fetched successfully but no candidate links passed filters"
-      ]
-    },
-    {
-      "name": "Manchester City",
-      "category": "football",
-      "url": "https://www.mancity.com/news?tag=News",
-      "failure_class": "parser_or_filter_empty",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
-      "warnings": [
-        "Manchester City: fetched successfully but no candidate links passed filters"
-      ]
-    },
-    {
-      "name": "Manchester City Men",
-      "category": "football",
-      "url": "https://www.mancity.com/news/mens",
-      "failure_class": "parser_or_filter_empty",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
-      "warnings": [
-        "Manchester City Men: fetched successfully but no candidate links passed filters"
       ]
     },
     {
@@ -158,39 +168,9 @@
   ],
   "failed_sources": [
     {
-      "name": "Visit Manchester",
+      "name": "Palace Theatre",
       "category": "culture_weekly",
-      "url": "https://www.visitmanchester.com/whats-on",
-      "failure_class": "fetch_403_waf",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ]
-    },
-    {
-      "name": "Visit Manchester This Week",
-      "category": "culture_weekly",
-      "url": "https://www.visitmanchester.com/whats-on/whats-on-this-week/",
-      "failure_class": "fetch_403_waf",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ]
-    },
-    {
-      "name": "Visit Manchester Weekend",
-      "category": "culture_weekly",
-      "url": "https://www.visitmanchester.com/whats-on/whats-on-this-weekend/",
-      "failure_class": "fetch_403_waf",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ]
-    },
-    {
-      "name": "Visit Manchester Bank Holiday Guide",
-      "category": "culture_weekly",
-      "url": "https://www.visitmanchester.com/ideas-and-inspiration/blog/post/events-not-to-miss-this-early-may-bank-holiday/",
+      "url": "https://www.atgtickets.com/venues/palace-theatre-manchester/whats-on/",
       "failure_class": "fetch_403_waf",
       "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
       "errors": [
@@ -201,16 +181,6 @@
       "name": "Totally Stockport Events",
       "category": "culture_weekly",
       "url": "https://totallystockport.co.uk/events/",
-      "failure_class": "fetch_403_waf",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ]
-    },
-    {
-      "name": "Manchester Flower Festival",
-      "category": "culture_weekly",
-      "url": "https://www.visitmanchester.com/the-manchester-flower-festival/",
       "failure_class": "fetch_403_waf",
       "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
       "errors": [
@@ -238,13 +208,13 @@
       ]
     },
     {
-      "name": "Didsbury Arts Festival",
+      "name": "Planetarium Go Manchester",
       "category": "culture_weekly",
-      "url": "https://www.didsburyartsfestival.org/",
-      "failure_class": "fetch_timeout",
-      "recommended_next_action": "check timeout, fallback URL, and source availability",
+      "url": "https://manchester.planetariumgo.co.uk/",
+      "failure_class": "fetch_dns",
+      "recommended_next_action": "verify source URL/domain before transport workaround",
       "errors": [
-        "timed out"
+        "[Errno -2] Name or service not known"
       ]
     },
     {
@@ -258,13 +228,23 @@
       ]
     },
     {
-      "name": "Prolific North Manchester",
-      "category": "tech_business",
-      "url": "https://www.prolificnorth.co.uk/location/manchester/feed/",
-      "failure_class": "fetch_403_waf",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
+      "name": "Manchester City",
+      "category": "football",
+      "url": "https://www.mancity.com/news?tag=News",
+      "failure_class": "fetch_error_unknown",
+      "recommended_next_action": "classify the error before adding transport workarounds",
       "errors": [
-        "HTTP 403"
+        "HTTP 500"
+      ]
+    },
+    {
+      "name": "Manchester City Men",
+      "category": "football",
+      "url": "https://www.mancity.com/news/mens",
+      "failure_class": "fetch_error_unknown",
+      "recommended_next_action": "classify the error before adding transport workarounds",
+      "errors": [
+        "HTTP 500"
       ]
     }
   ],
@@ -274,51 +254,6 @@
       "category": "media_layer",
       "url": "https://feeds.bbci.co.uk/news/england/manchester/rss.xml",
       "fetched_url": "https://feeds.bbci.co.uk/news/england/manchester/rss.xml",
-      "source_contract": "hard_news_daily",
-      "status": "ok",
-      "candidate_count": 8,
-      "publishable_count": 8,
-      "dated_candidate_count": 8,
-      "coverage_signal_count": 5,
-      "coverage_signal_label": "fresh published items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
-      "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.275,
-      "extract_duration_seconds": 3.281,
-      "byte_count": 23754,
-      "post_count": 32,
-      "extraction_funnel": {
-        "raw_extracted": 32,
-        "url_gate_passed": 12,
-        "date_gate_passed": 8,
-        "geo_gate_passed": 12,
-        "routing_passed": 8,
-        "candidates": 8,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 20
-          },
-          {
-            "reason": "date_gate_stale_or_undated",
-            "count": 4
-          }
-        ]
-      },
-      "empty_retry_performed": false,
-      "empty_retry_result": "",
-      "duration_seconds": 3.556,
-      "needs_action": false
-    },
-    {
-      "name": "BBC Manchester Web",
-      "category": "media_layer",
-      "url": "https://www.bbc.co.uk/news/england/manchester",
-      "fetched_url": "https://www.bbc.co.uk/news/england/manchester",
       "source_contract": "hard_news_daily",
       "status": "ok",
       "candidate_count": 9,
@@ -331,36 +266,81 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.466,
-      "extract_duration_seconds": 3.131,
-      "byte_count": 706690,
-      "post_count": 64,
+      "fetch_duration_seconds": 0.364,
+      "extract_duration_seconds": 4.749,
+      "byte_count": 14146,
+      "post_count": 19,
       "extraction_funnel": {
-        "raw_extracted": 64,
-        "url_gate_passed": 13,
+        "raw_extracted": 19,
+        "url_gate_passed": 11,
         "date_gate_passed": 9,
-        "geo_gate_passed": 13,
+        "geo_gate_passed": 11,
         "routing_passed": 9,
         "candidates": 9,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 48
+            "count": 8
           },
           {
             "reason": "date_gate_stale_or_undated",
-            "count": 4
-          },
-          {
-            "reason": "duplicate_url",
-            "count": 3
+            "count": 2
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.598,
+      "duration_seconds": 5.113,
+      "needs_action": false
+    },
+    {
+      "name": "BBC Manchester Web",
+      "category": "media_layer",
+      "url": "https://www.bbc.co.uk/news/england/manchester",
+      "fetched_url": "https://www.bbc.co.uk/news/england/manchester",
+      "source_contract": "hard_news_daily",
+      "status": "ok",
+      "candidate_count": 10,
+      "publishable_count": 10,
+      "dated_candidate_count": 10,
+      "coverage_signal_count": 6,
+      "coverage_signal_label": "fresh published items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
+      "warnings": [],
+      "fetch_duration_seconds": 0.55,
+      "extract_duration_seconds": 4.978,
+      "byte_count": 671722,
+      "post_count": 57,
+      "extraction_funnel": {
+        "raw_extracted": 57,
+        "url_gate_passed": 12,
+        "date_gate_passed": 10,
+        "geo_gate_passed": 12,
+        "routing_passed": 10,
+        "candidates": 10,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 42
+          },
+          {
+            "reason": "duplicate_url",
+            "count": 3
+          },
+          {
+            "reason": "date_gate_stale_or_undated",
+            "count": 2
+          }
+        ]
+      },
+      "empty_retry_performed": false,
+      "empty_retry_result": "",
+      "duration_seconds": 5.529,
       "needs_action": false
     },
     {
@@ -370,46 +350,42 @@
       "fetched_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/",
       "source_contract": "hard_news_daily",
       "status": "ok",
-      "candidate_count": 9,
-      "publishable_count": 9,
-      "dated_candidate_count": 9,
-      "coverage_signal_count": 9,
+      "candidate_count": 7,
+      "publishable_count": 7,
+      "dated_candidate_count": 7,
+      "coverage_signal_count": 6,
       "coverage_signal_label": "fresh published items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.236,
-      "extract_duration_seconds": 4.314,
-      "byte_count": 519841,
-      "post_count": 54,
+      "fetch_duration_seconds": 0.34,
+      "extract_duration_seconds": 5.648,
+      "byte_count": 529787,
+      "post_count": 47,
       "extraction_funnel": {
-        "raw_extracted": 54,
-        "url_gate_passed": 10,
-        "date_gate_passed": 9,
-        "geo_gate_passed": 10,
-        "routing_passed": 9,
-        "candidates": 9,
+        "raw_extracted": 47,
+        "url_gate_passed": 8,
+        "date_gate_passed": 7,
+        "geo_gate_passed": 8,
+        "routing_passed": 7,
+        "candidates": 7,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 43
+            "count": 39
           },
           {
             "reason": "date_gate_stale_or_undated",
-            "count": 1
-          },
-          {
-            "reason": "duplicate_url",
             "count": 1
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.551,
+      "duration_seconds": 5.989,
       "needs_action": false
     },
     {
@@ -419,42 +395,42 @@
       "fetched_url": "https://www.manchestereveningnews.co.uk/news/",
       "source_contract": "hard_news_daily",
       "status": "ok",
-      "candidate_count": 27,
-      "publishable_count": 27,
-      "dated_candidate_count": 27,
-      "coverage_signal_count": 27,
+      "candidate_count": 25,
+      "publishable_count": 25,
+      "dated_candidate_count": 25,
+      "coverage_signal_count": 25,
       "coverage_signal_label": "fresh published items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.23,
-      "extract_duration_seconds": 11.929,
-      "byte_count": 846843,
-      "post_count": 190,
+      "fetch_duration_seconds": 0.212,
+      "extract_duration_seconds": 17.288,
+      "byte_count": 844569,
+      "post_count": 182,
       "extraction_funnel": {
-        "raw_extracted": 190,
-        "url_gate_passed": 27,
-        "date_gate_passed": 27,
-        "geo_gate_passed": 27,
-        "routing_passed": 27,
-        "candidates": 27,
+        "raw_extracted": 182,
+        "url_gate_passed": 25,
+        "date_gate_passed": 25,
+        "geo_gate_passed": 25,
+        "routing_passed": 25,
+        "candidates": 25,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
-            "reason": "duplicate_url",
-            "count": 86
+            "reason": "url_or_geo_source_policy",
+            "count": 84
           },
           {
-            "reason": "url_or_geo_source_policy",
-            "count": 77
+            "reason": "duplicate_url",
+            "count": 73
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 12.16,
+      "duration_seconds": 17.501,
       "needs_action": false
     },
     {
@@ -467,35 +443,39 @@
       "candidate_count": 40,
       "publishable_count": 40,
       "dated_candidate_count": 40,
-      "coverage_signal_count": 40,
+      "coverage_signal_count": 30,
       "coverage_signal_label": "fresh published items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.613,
-      "extract_duration_seconds": 18.288,
-      "byte_count": 223541,
-      "post_count": 266,
+      "fetch_duration_seconds": 0.738,
+      "extract_duration_seconds": 30.073,
+      "byte_count": 201031,
+      "post_count": 241,
       "extraction_funnel": {
-        "raw_extracted": 266,
-        "url_gate_passed": 40,
+        "raw_extracted": 241,
+        "url_gate_passed": 44,
         "date_gate_passed": 40,
-        "geo_gate_passed": 40,
+        "geo_gate_passed": 44,
         "routing_passed": 40,
         "candidates": 40,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 120
+            "count": 158
+          },
+          {
+            "reason": "date_gate_stale_or_undated",
+            "count": 4
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 18.901,
+      "duration_seconds": 30.812,
       "needs_action": false
     },
     {
@@ -515,9 +495,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.357,
-      "extract_duration_seconds": 11.712,
-      "byte_count": 103991,
+      "fetch_duration_seconds": 0.542,
+      "extract_duration_seconds": 10.231,
+      "byte_count": 103983,
       "post_count": 15,
       "extraction_funnel": {
         "raw_extracted": 15,
@@ -536,7 +516,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 12.069,
+      "duration_seconds": 10.773,
       "needs_action": false
     },
     {
@@ -556,9 +536,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.146,
-      "extract_duration_seconds": 2.716,
-      "byte_count": 176550,
+      "fetch_duration_seconds": 0.251,
+      "extract_duration_seconds": 4.342,
+      "byte_count": 176534,
       "post_count": 65,
       "extraction_funnel": {
         "raw_extracted": 65,
@@ -585,7 +565,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.862,
+      "duration_seconds": 4.593,
       "needs_action": false
     },
     {
@@ -595,38 +575,38 @@
       "fetched_url": "https://aboutmanchester.co.uk/feed/",
       "source_contract": "hard_news_daily",
       "status": "ok",
-      "candidate_count": 5,
-      "publishable_count": 5,
-      "dated_candidate_count": 5,
-      "coverage_signal_count": 5,
+      "candidate_count": 7,
+      "publishable_count": 7,
+      "dated_candidate_count": 7,
+      "coverage_signal_count": 7,
       "coverage_signal_label": "fresh published items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.562,
-      "extract_duration_seconds": 3.486,
-      "byte_count": 57233,
-      "post_count": 10,
+      "fetch_duration_seconds": 1.957,
+      "extract_duration_seconds": 5.417,
+      "byte_count": 44016,
+      "post_count": 9,
       "extraction_funnel": {
-        "raw_extracted": 10,
-        "url_gate_passed": 5,
-        "date_gate_passed": 5,
-        "geo_gate_passed": 5,
-        "routing_passed": 5,
-        "candidates": 5,
+        "raw_extracted": 9,
+        "url_gate_passed": 7,
+        "date_gate_passed": 7,
+        "geo_gate_passed": 7,
+        "routing_passed": 7,
+        "candidates": 7,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 5
+            "count": 2
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 5.048,
+      "duration_seconds": 7.375,
       "needs_action": false
     },
     {
@@ -646,9 +626,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.101,
-      "extract_duration_seconds": 4.491,
-      "byte_count": 107033,
+      "fetch_duration_seconds": 0.188,
+      "extract_duration_seconds": 6.13,
+      "byte_count": 106329,
       "post_count": 15,
       "extraction_funnel": {
         "raw_extracted": 15,
@@ -667,7 +647,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.592,
+      "duration_seconds": 6.318,
       "needs_action": false
     },
     {
@@ -676,27 +656,43 @@
       "url": "https://altrincham.todaynews.co.uk/feed/",
       "fetched_url": "https://altrincham.todaynews.co.uk/feed/",
       "source_contract": "news_periodic",
-      "status": "not_modified",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "healthy_not_modified",
+      "status": "ok",
+      "candidate_count": 10,
+      "publishable_count": 10,
+      "dated_candidate_count": 10,
+      "coverage_signal_count": 10,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no action; source reached and unchanged",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "304 Not Modified — no new content since last fetch"
-      ],
-      "fetch_duration_seconds": 0.161,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "warnings": [],
+      "fetch_duration_seconds": 0.28,
+      "extract_duration_seconds": 3.443,
+      "byte_count": 87043,
+      "post_count": 15,
+      "extraction_funnel": {
+        "raw_extracted": 15,
+        "url_gate_passed": 13,
+        "date_gate_passed": 10,
+        "geo_gate_passed": 13,
+        "routing_passed": 10,
+        "candidates": 10,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "date_gate_stale_or_undated",
+            "count": 3
+          },
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 2
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.161,
+      "duration_seconds": 3.723,
       "needs_action": false
     },
     {
@@ -716,8 +712,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.541,
-      "extract_duration_seconds": 0.19,
+      "fetch_duration_seconds": 0.71,
+      "extract_duration_seconds": 0.268,
       "byte_count": 37782,
       "post_count": 19,
       "extraction_funnel": {
@@ -737,7 +733,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.732,
+      "duration_seconds": 0.978,
       "needs_action": false
     },
     {
@@ -757,9 +753,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.417,
-      "extract_duration_seconds": 0.65,
-      "byte_count": 75074,
+      "fetch_duration_seconds": 0.498,
+      "extract_duration_seconds": 17.776,
+      "byte_count": 75076,
       "post_count": 20,
       "extraction_funnel": {
         "raw_extracted": 20,
@@ -778,7 +774,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.067,
+      "duration_seconds": 18.274,
       "needs_action": false
     },
     {
@@ -800,8 +796,8 @@
       "warnings": [
         "Stockport Council: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.503,
-      "extract_duration_seconds": 10.257,
+      "fetch_duration_seconds": 1.129,
+      "extract_duration_seconds": 11.675,
       "byte_count": 118613,
       "post_count": 18,
       "extraction_funnel": {
@@ -825,7 +821,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 10.76,
+      "duration_seconds": 12.803,
       "needs_action": true
     },
     {
@@ -845,28 +841,28 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.308,
-      "extract_duration_seconds": 3.988,
+      "fetch_duration_seconds": 0.359,
+      "extract_duration_seconds": 5.564,
       "byte_count": 10448,
       "post_count": 20,
       "extraction_funnel": {
         "raw_extracted": 20,
-        "url_gate_passed": 7,
+        "url_gate_passed": 8,
         "date_gate_passed": 5,
-        "geo_gate_passed": 7,
+        "geo_gate_passed": 8,
         "routing_passed": 5,
         "candidates": 5,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "date_gate_stale_or_undated",
-            "count": 2
+            "count": 3
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.295,
+      "duration_seconds": 5.923,
       "needs_action": false
     },
     {
@@ -886,8 +882,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.423,
-      "extract_duration_seconds": 3.536,
+      "fetch_duration_seconds": 0.412,
+      "extract_duration_seconds": 4.683,
       "byte_count": 10446,
       "post_count": 20,
       "extraction_funnel": {
@@ -902,7 +898,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.96,
+      "duration_seconds": 5.095,
       "needs_action": false
     },
     {
@@ -922,8 +918,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.372,
-      "extract_duration_seconds": 3.005,
+      "fetch_duration_seconds": 0.478,
+      "extract_duration_seconds": 3.841,
       "byte_count": 10286,
       "post_count": 20,
       "extraction_funnel": {
@@ -938,7 +934,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.377,
+      "duration_seconds": 4.319,
       "needs_action": false
     },
     {
@@ -947,43 +943,27 @@
       "url": "https://www.mynewsdesk.com/uk/rss/current_news/49585",
       "fetched_url": "https://www.mynewsdesk.com/uk/rss/current_news/49585",
       "source_contract": "official_background",
-      "status": "ok",
-      "candidate_count": 5,
-      "publishable_count": 5,
-      "dated_candidate_count": 5,
-      "coverage_signal_count": 5,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.408,
-      "extract_duration_seconds": 4.209,
-      "byte_count": 20964,
-      "post_count": 20,
-      "extraction_funnel": {
-        "raw_extracted": 20,
-        "url_gate_passed": 9,
-        "date_gate_passed": 5,
-        "geo_gate_passed": 9,
-        "routing_passed": 5,
-        "candidates": 5,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "date_gate_stale_or_undated",
-            "count": 4
-          },
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 1
-          }
-        ]
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.642,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.617,
+      "duration_seconds": 0.643,
       "needs_action": false
     },
     {
@@ -1003,8 +983,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.722,
-      "extract_duration_seconds": 5.443,
+      "fetch_duration_seconds": 0.701,
+      "extract_duration_seconds": 5.101,
       "byte_count": 33805,
       "post_count": 25,
       "extraction_funnel": {
@@ -1028,7 +1008,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 6.165,
+      "duration_seconds": 5.802,
       "needs_action": false
     },
     {
@@ -1048,9 +1028,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.174,
+      "fetch_duration_seconds": 1.192,
       "extract_duration_seconds": 0.008,
-      "byte_count": 427050,
+      "byte_count": 401212,
       "post_count": 42,
       "extraction_funnel": {
         "raw_extracted": 42,
@@ -1064,7 +1044,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.182,
+      "duration_seconds": 1.2,
       "needs_action": false
     },
     {
@@ -1084,8 +1064,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.051,
-      "extract_duration_seconds": 1.173,
+      "fetch_duration_seconds": 0.124,
+      "extract_duration_seconds": 1.488,
       "byte_count": 185769,
       "post_count": 2,
       "extraction_funnel": {
@@ -1100,7 +1080,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.224,
+      "duration_seconds": 1.612,
       "needs_action": false
     },
     {
@@ -1113,39 +1093,35 @@
       "candidate_count": 3,
       "publishable_count": 3,
       "dated_candidate_count": 3,
-      "coverage_signal_count": 2,
+      "coverage_signal_count": 1,
       "coverage_signal_label": "fresh published items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.421,
-      "extract_duration_seconds": 1.183,
-      "byte_count": 698552,
-      "post_count": 64,
+      "fetch_duration_seconds": 0.636,
+      "extract_duration_seconds": 1.249,
+      "byte_count": 669018,
+      "post_count": 57,
       "extraction_funnel": {
-        "raw_extracted": 64,
-        "url_gate_passed": 4,
+        "raw_extracted": 57,
+        "url_gate_passed": 3,
         "date_gate_passed": 3,
-        "geo_gate_passed": 4,
+        "geo_gate_passed": 3,
         "routing_passed": 3,
         "candidates": 3,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 60
-          },
-          {
-            "reason": "date_gate_stale_or_undated",
-            "count": 1
+            "count": 54
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.605,
+      "duration_seconds": 1.885,
       "needs_action": false
     },
     {
@@ -1165,7 +1141,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.81,
+      "fetch_duration_seconds": 0.997,
       "extract_duration_seconds": 0.002,
       "byte_count": 151876,
       "post_count": 5,
@@ -1181,7 +1157,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.813,
+      "duration_seconds": 0.999,
       "needs_action": false
     },
     {
@@ -1201,12 +1177,12 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 4.0,
-      "extract_duration_seconds": 10.339,
-      "byte_count": 1493243,
-      "post_count": 32,
+      "fetch_duration_seconds": 5.194,
+      "extract_duration_seconds": 11.797,
+      "byte_count": 1396097,
+      "post_count": 27,
       "extraction_funnel": {
-        "raw_extracted": 32,
+        "raw_extracted": 27,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -1226,7 +1202,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 14.34,
+      "duration_seconds": 16.992,
       "needs_action": false
     },
     {
@@ -1246,8 +1222,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.519,
-      "extract_duration_seconds": 7.726,
+      "fetch_duration_seconds": 0.784,
+      "extract_duration_seconds": 9.832,
       "byte_count": 57933,
       "post_count": 16,
       "extraction_funnel": {
@@ -1262,7 +1238,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 8.245,
+      "duration_seconds": 10.617,
       "needs_action": false
     },
     {
@@ -1282,9 +1258,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.511,
-      "extract_duration_seconds": 9.35,
-      "byte_count": 129365,
+      "fetch_duration_seconds": 2.145,
+      "extract_duration_seconds": 8.349,
+      "byte_count": 129364,
       "post_count": 42,
       "extraction_funnel": {
         "raw_extracted": 42,
@@ -1303,7 +1279,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 10.861,
+      "duration_seconds": 10.495,
       "needs_action": false
     },
     {
@@ -1323,9 +1299,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.697,
-      "extract_duration_seconds": 0.06,
-      "byte_count": 539035,
+      "fetch_duration_seconds": 1.19,
+      "extract_duration_seconds": 0.044,
+      "byte_count": 539034,
       "post_count": 1,
       "extraction_funnel": {
         "raw_extracted": 1,
@@ -1339,7 +1315,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.758,
+      "duration_seconds": 1.235,
       "needs_action": false
     },
     {
@@ -1351,20 +1327,20 @@
       "status": "ok",
       "candidate_count": 5,
       "publishable_count": 5,
-      "dated_candidate_count": 5,
-      "coverage_signal_count": 5,
+      "dated_candidate_count": 4,
+      "coverage_signal_count": 4,
       "coverage_signal_label": "upcoming dated items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 2.513,
-      "extract_duration_seconds": 9.727,
-      "byte_count": 157183,
-      "post_count": 40,
+      "fetch_duration_seconds": 2.383,
+      "extract_duration_seconds": 10.743,
+      "byte_count": 158945,
+      "post_count": 39,
       "extraction_funnel": {
-        "raw_extracted": 40,
+        "raw_extracted": 39,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -1384,7 +1360,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 12.241,
+      "duration_seconds": 13.126,
       "needs_action": false
     },
     {
@@ -1404,8 +1380,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.677,
-      "extract_duration_seconds": 5.905,
+      "fetch_duration_seconds": 0.878,
+      "extract_duration_seconds": 8.183,
       "byte_count": 85069,
       "post_count": 5,
       "extraction_funnel": {
@@ -1420,7 +1396,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 6.582,
+      "duration_seconds": 9.062,
       "needs_action": false
     },
     {
@@ -1442,9 +1418,9 @@
       "warnings": [
         "Mottram Show: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.771,
-      "extract_duration_seconds": 0.001,
-      "byte_count": 240053,
+      "fetch_duration_seconds": 0.524,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 167,
       "post_count": 0,
       "extraction_funnel": {
         "raw_extracted": 0,
@@ -1458,7 +1434,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.772,
+      "duration_seconds": 0.524,
       "needs_action": true
     },
     {
@@ -1478,8 +1454,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 2.504,
-      "extract_duration_seconds": 0.003,
+      "fetch_duration_seconds": 1.933,
+      "extract_duration_seconds": 0.002,
       "byte_count": 87564,
       "post_count": 1,
       "extraction_funnel": {
@@ -1494,53 +1470,37 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.507,
+      "duration_seconds": 1.936,
       "needs_action": false
     },
     {
       "name": "Palace Theatre",
       "category": "culture_weekly",
       "url": "https://www.atgtickets.com/venues/palace-theatre-manchester/whats-on/",
-      "fetched_url": "https://www.atgtickets.com/venues/palace-theatre-manchester/whats-on/",
+      "fetched_url": "",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 5,
-      "publishable_count": 5,
-      "dated_candidate_count": 2,
-      "coverage_signal_count": 2,
-      "coverage_signal_label": "upcoming dated items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
-      "errors": [],
+      "status": "failed_fetch",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "fetch_403_waf",
+      "reliability_ladder_step": "curl_cffi_candidate",
+      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
+      "errors": [
+        "HTTP 403"
+      ],
       "warnings": [],
-      "fetch_duration_seconds": 0.983,
-      "extract_duration_seconds": 3.277,
-      "byte_count": 750197,
-      "post_count": 66,
-      "extraction_funnel": {
-        "raw_extracted": 66,
-        "url_gate_passed": 5,
-        "date_gate_passed": 5,
-        "geo_gate_passed": 5,
-        "routing_passed": 5,
-        "candidates": 5,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "duplicate_url",
-            "count": 2
-          },
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 1
-          }
-        ]
-      },
+      "fetch_duration_seconds": 0.0,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.26,
-      "needs_action": false
+      "duration_seconds": 0.092,
+      "needs_action": true
     },
     {
       "name": "Contact Theatre",
@@ -1559,8 +1519,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.679,
-      "extract_duration_seconds": 1.6,
+      "fetch_duration_seconds": 0.677,
+      "extract_duration_seconds": 0.707,
       "byte_count": 231976,
       "post_count": 2,
       "extraction_funnel": {
@@ -1575,7 +1535,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.279,
+      "duration_seconds": 1.384,
       "needs_action": false
     },
     {
@@ -1595,8 +1555,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.866,
-      "extract_duration_seconds": 3.091,
+      "fetch_duration_seconds": 0.985,
+      "extract_duration_seconds": 4.151,
       "byte_count": 51027,
       "post_count": 3,
       "extraction_funnel": {
@@ -1611,7 +1571,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.958,
+      "duration_seconds": 5.136,
       "needs_action": false
     },
     {
@@ -1631,9 +1591,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.135,
-      "extract_duration_seconds": 9.301,
-      "byte_count": 45426,
+      "fetch_duration_seconds": 0.974,
+      "extract_duration_seconds": 10.759,
+      "byte_count": 45373,
       "post_count": 39,
       "extraction_funnel": {
         "raw_extracted": 39,
@@ -1652,124 +1612,152 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 10.436,
+      "duration_seconds": 11.733,
       "needs_action": false
     },
     {
       "name": "Visit Manchester",
       "category": "culture_weekly",
       "url": "https://www.visitmanchester.com/whats-on",
-      "fetched_url": "",
+      "fetched_url": "https://www.visitmanchester.com/whats-on",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.493,
+      "extract_duration_seconds": 0.544,
+      "byte_count": 621443,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.137,
-      "needs_action": true
+      "duration_seconds": 1.037,
+      "needs_action": false
     },
     {
       "name": "Visit Manchester This Week",
       "category": "culture_weekly",
       "url": "https://www.visitmanchester.com/whats-on/whats-on-this-week/",
-      "fetched_url": "",
+      "fetched_url": "https://www.visitmanchester.com/whats-on/whats-on-this-week/",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.141,
+      "extract_duration_seconds": 0.487,
+      "byte_count": 632837,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.04,
-      "needs_action": true
+      "duration_seconds": 0.628,
+      "needs_action": false
     },
     {
       "name": "Visit Manchester Weekend",
       "category": "culture_weekly",
       "url": "https://www.visitmanchester.com/whats-on/whats-on-this-weekend/",
-      "fetched_url": "",
+      "fetched_url": "https://www.visitmanchester.com/whats-on/whats-on-this-weekend/",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.226,
+      "extract_duration_seconds": 30.801,
+      "byte_count": 398805,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.036,
-      "needs_action": true
+      "duration_seconds": 31.028,
+      "needs_action": false
     },
     {
       "name": "Visit Manchester Bank Holiday Guide",
       "category": "culture_weekly",
       "url": "https://www.visitmanchester.com/ideas-and-inspiration/blog/post/events-not-to-miss-this-early-may-bank-holiday/",
-      "fetched_url": "",
+      "fetched_url": "https://www.visitmanchester.com/ideas-and-inspiration/blog/post/events-not-to-miss-this-early-may-bank-holiday/",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.131,
+      "extract_duration_seconds": 0.668,
+      "byte_count": 440521,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.044,
-      "needs_action": true
+      "duration_seconds": 0.799,
+      "needs_action": false
     },
     {
       "name": "Manchester's Finest Events",
@@ -1778,27 +1766,27 @@
       "fetched_url": "https://www.manchestersfinest.com/events/",
       "source_contract": "event_calendar",
       "status": "ok",
-      "candidate_count": 9,
-      "publishable_count": 9,
-      "dated_candidate_count": 8,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "upcoming dated items",
+      "candidate_count": 8,
+      "publishable_count": 8,
+      "dated_candidate_count": 7,
+      "coverage_signal_count": 8,
+      "coverage_signal_label": "items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.101,
-      "extract_duration_seconds": 11.347,
-      "byte_count": 84385,
-      "post_count": 22,
+      "fetch_duration_seconds": 0.61,
+      "extract_duration_seconds": 10.093,
+      "byte_count": 84005,
+      "post_count": 21,
       "extraction_funnel": {
-        "raw_extracted": 22,
-        "url_gate_passed": 9,
-        "date_gate_passed": 9,
-        "geo_gate_passed": 9,
-        "routing_passed": 9,
-        "candidates": 9,
+        "raw_extracted": 21,
+        "url_gate_passed": 8,
+        "date_gate_passed": 8,
+        "geo_gate_passed": 8,
+        "routing_passed": 8,
+        "candidates": 8,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": [
           {
@@ -1809,7 +1797,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 12.448,
+      "duration_seconds": 10.703,
       "needs_action": false
     },
     {
@@ -1823,13 +1811,13 @@
       "publishable_count": 2,
       "dated_candidate_count": 2,
       "coverage_signal_count": 2,
-      "coverage_signal_label": "upcoming dated items",
+      "coverage_signal_label": "items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.07,
+      "fetch_duration_seconds": 0.097,
       "extract_duration_seconds": 0.002,
       "byte_count": 148715,
       "post_count": 5,
@@ -1850,7 +1838,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.072,
+      "duration_seconds": 0.099,
       "needs_action": false
     },
     {
@@ -1870,8 +1858,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.316,
-      "extract_duration_seconds": 2.576,
+      "fetch_duration_seconds": 0.588,
+      "extract_duration_seconds": 1.897,
       "byte_count": 67203,
       "post_count": 16,
       "extraction_funnel": {
@@ -1891,7 +1879,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.892,
+      "duration_seconds": 2.485,
       "needs_action": false
     },
     {
@@ -1900,27 +1888,39 @@
       "url": "https://www.sklowdown.co.uk/whats-on-stockport/",
       "fetched_url": "https://www.sklowdown.co.uk/whats-on-stockport/",
       "source_contract": "event_calendar",
-      "status": "not_modified",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "healthy_not_modified",
+      "status": "ok",
+      "candidate_count": 5,
+      "publishable_count": 5,
+      "dated_candidate_count": 5,
+      "coverage_signal_count": 2,
+      "coverage_signal_label": "upcoming dated items",
+      "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no action; source reached and unchanged",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "304 Not Modified — no new content since last fetch"
-      ],
-      "fetch_duration_seconds": 1.005,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "warnings": [],
+      "fetch_duration_seconds": 0.214,
+      "extract_duration_seconds": 1.706,
+      "byte_count": 2120409,
+      "post_count": 27,
+      "extraction_funnel": {
+        "raw_extracted": 27,
+        "url_gate_passed": 5,
+        "date_gate_passed": 5,
+        "geo_gate_passed": 5,
+        "routing_passed": 5,
+        "candidates": 5,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 17
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.005,
+      "duration_seconds": 1.921,
       "needs_action": false
     },
     {
@@ -1949,7 +1949,7 @@
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.284,
+      "duration_seconds": 0.502,
       "needs_action": true
     },
     {
@@ -1962,19 +1962,19 @@
       "candidate_count": 5,
       "publishable_count": 5,
       "dated_candidate_count": 5,
-      "coverage_signal_count": 2,
-      "coverage_signal_label": "upcoming dated items",
+      "coverage_signal_count": 5,
+      "coverage_signal_label": "items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.603,
-      "extract_duration_seconds": 6.607,
-      "byte_count": 70127,
-      "post_count": 29,
+      "fetch_duration_seconds": 0.585,
+      "extract_duration_seconds": 6.235,
+      "byte_count": 70340,
+      "post_count": 32,
       "extraction_funnel": {
-        "raw_extracted": 29,
+        "raw_extracted": 32,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -1984,13 +1984,13 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 11
+            "count": 14
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 7.21,
+      "duration_seconds": 6.821,
       "needs_action": false
     },
     {
@@ -2010,12 +2010,12 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.556,
-      "extract_duration_seconds": 6.167,
-      "byte_count": 131007,
-      "post_count": 50,
+      "fetch_duration_seconds": 0.72,
+      "extract_duration_seconds": 6.386,
+      "byte_count": 130696,
+      "post_count": 51,
       "extraction_funnel": {
-        "raw_extracted": 50,
+        "raw_extracted": 51,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -2029,13 +2029,13 @@
           },
           {
             "reason": "duplicate_url",
-            "count": 4
+            "count": 3
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 6.723,
+      "duration_seconds": 7.106,
       "needs_action": false
     },
     {
@@ -2055,9 +2055,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.386,
-      "extract_duration_seconds": 0.003,
-      "byte_count": 401329,
+      "fetch_duration_seconds": 0.592,
+      "extract_duration_seconds": 0.002,
+      "byte_count": 387504,
       "post_count": 5,
       "extraction_funnel": {
         "raw_extracted": 5,
@@ -2071,7 +2071,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.39,
+      "duration_seconds": 0.595,
       "needs_action": false
     },
     {
@@ -2091,9 +2091,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.397,
-      "extract_duration_seconds": 0.005,
-      "byte_count": 483648,
+      "fetch_duration_seconds": 0.576,
+      "extract_duration_seconds": 0.003,
+      "byte_count": 460620,
       "post_count": 10,
       "extraction_funnel": {
         "raw_extracted": 10,
@@ -2107,7 +2107,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.402,
+      "duration_seconds": 0.579,
       "needs_action": false
     },
     {
@@ -2129,14 +2129,14 @@
       "warnings": [
         "304 Not Modified — no new content since last fetch"
       ],
-      "fetch_duration_seconds": 0.121,
+      "fetch_duration_seconds": 0.094,
       "extract_duration_seconds": 0.0,
       "byte_count": 0,
       "post_count": 0,
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.121,
+      "duration_seconds": 0.095,
       "needs_action": false
     },
     {
@@ -2145,37 +2145,40 @@
       "url": "https://www.skiddle.com/api/v1/events/search/?api_key={SKIDDLE_API_KEY}&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=FEST&order=distance&description=1&limit=100",
       "fetched_url": "https://www.skiddle.com/api/v1/events/search/?api_key=%2A%2A%2A&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=FEST&order=distance&description=1&limit=100",
       "source_contract": "event_calendar",
-      "status": "empty_parser",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "items",
-      "failure_class": "parser_or_filter_empty",
-      "reliability_ladder_step": "parser_fix",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "status": "ok",
+      "candidate_count": 42,
+      "publishable_count": 42,
+      "dated_candidate_count": 42,
+      "coverage_signal_count": 42,
+      "coverage_signal_label": "upcoming dated items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "Skiddle Manchester Festivals: fetched successfully but no candidate links passed filters"
-      ],
-      "fetch_duration_seconds": 0.031,
-      "extract_duration_seconds": 0.011,
-      "byte_count": 2000,
-      "post_count": 0,
+      "warnings": [],
+      "fetch_duration_seconds": 0.306,
+      "extract_duration_seconds": 0.006,
+      "byte_count": 133129,
+      "post_count": 46,
       "extraction_funnel": {
-        "raw_extracted": 0,
-        "url_gate_passed": 0,
-        "date_gate_passed": 0,
-        "geo_gate_passed": 0,
-        "routing_passed": 0,
-        "candidates": 0,
+        "raw_extracted": 46,
+        "url_gate_passed": 42,
+        "date_gate_passed": 42,
+        "geo_gate_passed": 42,
+        "routing_passed": 42,
+        "candidates": 42,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 4
+          }
+        ]
       },
-      "empty_retry_performed": true,
-      "empty_retry_result": "still_empty",
-      "duration_seconds": 0.043,
-      "needs_action": true
+      "empty_retry_performed": false,
+      "empty_retry_result": "",
+      "duration_seconds": 0.312,
+      "needs_action": false
     },
     {
       "name": "Skiddle Manchester Comedy",
@@ -2183,66 +2186,71 @@
       "url": "https://www.skiddle.com/api/v1/events/search/?api_key={SKIDDLE_API_KEY}&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=COMEDY&order=distance&description=1&limit=50",
       "fetched_url": "https://www.skiddle.com/api/v1/events/search/?api_key=%2A%2A%2A&latitude=53.4839&longitude=-2.2446&radius=15&eventcode=COMEDY&order=distance&description=1&limit=50",
       "source_contract": "event_calendar",
-      "status": "empty_parser",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "items",
-      "failure_class": "parser_or_filter_empty",
-      "reliability_ladder_step": "parser_fix",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "status": "ok",
+      "candidate_count": 50,
+      "publishable_count": 50,
+      "dated_candidate_count": 50,
+      "coverage_signal_count": 50,
+      "coverage_signal_label": "upcoming dated items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "Skiddle Manchester Comedy: fetched successfully but no candidate links passed filters"
-      ],
-      "fetch_duration_seconds": 0.016,
-      "extract_duration_seconds": 0.008,
-      "byte_count": 2000,
-      "post_count": 0,
+      "warnings": [],
+      "fetch_duration_seconds": 0.292,
+      "extract_duration_seconds": 0.005,
+      "byte_count": 95488,
+      "post_count": 50,
       "extraction_funnel": {
-        "raw_extracted": 0,
-        "url_gate_passed": 0,
-        "date_gate_passed": 0,
-        "geo_gate_passed": 0,
-        "routing_passed": 0,
-        "candidates": 0,
+        "raw_extracted": 50,
+        "url_gate_passed": 50,
+        "date_gate_passed": 50,
+        "geo_gate_passed": 50,
+        "routing_passed": 50,
+        "candidates": 50,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
-      "empty_retry_performed": true,
-      "empty_retry_result": "still_empty",
-      "duration_seconds": 0.025,
-      "needs_action": true
+      "empty_retry_performed": false,
+      "empty_retry_result": "",
+      "duration_seconds": 0.297,
+      "needs_action": false
     },
     {
       "name": "Manchester Flower Festival",
       "category": "culture_weekly",
       "url": "https://www.visitmanchester.com/the-manchester-flower-festival/",
-      "fetched_url": "",
+      "fetched_url": "https://www.visitmanchester.com/the-manchester-flower-festival/",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.385,
+      "extract_duration_seconds": 0.011,
+      "byte_count": 490721,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.037,
-      "needs_action": true
+      "duration_seconds": 0.396,
+      "needs_action": false
     },
     {
       "name": "Manchester Flower Festival CityCo",
@@ -2270,7 +2278,7 @@
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.917,
+      "duration_seconds": 1.328,
       "needs_action": true
     },
     {
@@ -2299,7 +2307,7 @@
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.312,
+      "duration_seconds": 1.47,
       "needs_action": true
     },
     {
@@ -2319,8 +2327,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.877,
-      "extract_duration_seconds": 0.006,
+      "fetch_duration_seconds": 0.686,
+      "extract_duration_seconds": 0.005,
       "byte_count": 98229,
       "post_count": 1,
       "extraction_funnel": {
@@ -2335,44 +2343,37 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.884,
+      "duration_seconds": 0.691,
       "needs_action": false
     },
     {
       "name": "Planetarium Go Manchester",
       "category": "culture_weekly",
       "url": "https://manchester.planetariumgo.co.uk/",
-      "fetched_url": "https://manchester.planetariumgo.co.uk/",
+      "fetched_url": "",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
+      "status": "failed_fetch",
+      "candidate_count": 0,
+      "publishable_count": 0,
       "dated_candidate_count": 0,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
-      "errors": [],
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "fetch_dns",
+      "reliability_ladder_step": "source_url_check",
+      "recommended_next_action": "verify source URL/domain before transport workaround",
+      "errors": [
+        "[Errno -2] Name or service not known"
+      ],
       "warnings": [],
-      "fetch_duration_seconds": 3.582,
-      "extract_duration_seconds": 0.015,
-      "byte_count": 374344,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "fetch_duration_seconds": 0.0,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.598,
-      "needs_action": false
+      "duration_seconds": 3.466,
+      "needs_action": true
     },
     {
       "name": "PHM Makers Market",
@@ -2391,8 +2392,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.665,
-      "extract_duration_seconds": 0.004,
+      "fetch_duration_seconds": 0.736,
+      "extract_duration_seconds": 0.003,
       "byte_count": 98159,
       "post_count": 1,
       "extraction_funnel": {
@@ -2407,7 +2408,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.669,
+      "duration_seconds": 0.739,
       "needs_action": false
     },
     {
@@ -2427,7 +2428,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.53,
+      "fetch_duration_seconds": 0.708,
       "extract_duration_seconds": 0.002,
       "byte_count": 45999,
       "post_count": 1,
@@ -2443,7 +2444,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.532,
+      "duration_seconds": 0.71,
       "needs_action": false
     },
     {
@@ -2452,35 +2453,37 @@
       "url": "https://foodiesfestival.com/events/cheshire-2/",
       "fetched_url": "https://foodiesfestival.com/events/cheshire-2/",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.465,
-      "extract_duration_seconds": 0.008,
-      "byte_count": 248282,
-      "post_count": 1,
+      "warnings": [
+        "Foodies Festival Tatton Park: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.395,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 556,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.473,
-      "needs_action": false
+      "duration_seconds": 0.395,
+      "needs_action": true
     },
     {
       "name": "Festwich",
@@ -2488,35 +2491,37 @@
       "url": "https://festwich.com/",
       "fetched_url": "https://festwich.com/",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
       "dated_candidate_count": 0,
-      "coverage_signal_count": 1,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.746,
-      "extract_duration_seconds": 0.014,
-      "byte_count": 461739,
-      "post_count": 1,
+      "warnings": [
+        "Festwich: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.507,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 167,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.76,
-      "needs_action": false
+      "duration_seconds": 0.508,
+      "needs_action": true
     },
     {
       "name": "Campfield Market",
@@ -2537,44 +2542,51 @@
       "warnings": [
         "304 Not Modified — no new content since last fetch"
       ],
-      "fetch_duration_seconds": 0.087,
+      "fetch_duration_seconds": 0.147,
       "extract_duration_seconds": 0.0,
       "byte_count": 0,
       "post_count": 0,
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.088,
+      "duration_seconds": 0.147,
       "needs_action": false
     },
     {
       "name": "Didsbury Arts Festival",
       "category": "culture_weekly",
       "url": "https://www.didsburyartsfestival.org/",
-      "fetched_url": "",
+      "fetched_url": "https://www.didsburyartsfestival.org/",
       "source_contract": "event_calendar",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_timeout",
-      "reliability_ladder_step": "fetch_tuning",
-      "recommended_next_action": "check timeout, fallback URL, and source availability",
-      "errors": [
-        "timed out"
-      ],
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
+      "dated_candidate_count": 1,
+      "coverage_signal_count": 1,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 1.798,
+      "extract_duration_seconds": 0.005,
+      "byte_count": 164278,
+      "post_count": 1,
+      "extraction_funnel": {
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": []
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 62.238,
-      "needs_action": true
+      "duration_seconds": 1.803,
+      "needs_action": false
     },
     {
       "name": "South Manchester Food Festival",
@@ -2593,8 +2605,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.337,
-      "extract_duration_seconds": 0.006,
+      "fetch_duration_seconds": 0.362,
+      "extract_duration_seconds": 0.005,
       "byte_count": 46808,
       "post_count": 1,
       "extraction_funnel": {
@@ -2609,7 +2621,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.343,
+      "duration_seconds": 0.367,
       "needs_action": false
     },
     {
@@ -2618,35 +2630,37 @@
       "url": "https://www.thegreatnorthern.com/event/makers-market-in-great-northern-square/",
       "fetched_url": "https://www.thegreatnorthern.com/event/makers-market-in-great-northern-square/",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 1.385,
-      "extract_duration_seconds": 0.003,
-      "byte_count": 54728,
-      "post_count": 1,
+      "warnings": [
+        "Great Northern Makers Market: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.604,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 216,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.388,
-      "needs_action": false
+      "duration_seconds": 0.604,
+      "needs_action": true
     },
     {
       "name": "Levenshulme Artisan Market",
@@ -2654,35 +2668,37 @@
       "url": "https://www.themakersmarket.co.uk/market/levenshulme-2/",
       "fetched_url": "https://www.themakersmarket.co.uk/market/levenshulme-2/",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 2.106,
-      "extract_duration_seconds": 0.01,
-      "byte_count": 212036,
-      "post_count": 1,
+      "warnings": [
+        "Levenshulme Artisan Market: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.479,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 192,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.117,
-      "needs_action": false
+      "duration_seconds": 0.479,
+      "needs_action": true
     },
     {
       "name": "Sale Makers Market",
@@ -2703,9 +2719,9 @@
       "warnings": [
         "Sale Makers Market: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.717,
-      "extract_duration_seconds": 0.002,
-      "byte_count": 440192,
+      "fetch_duration_seconds": 0.484,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 186,
       "post_count": 0,
       "extraction_funnel": {
         "raw_extracted": 0,
@@ -2719,7 +2735,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.72,
+      "duration_seconds": 0.485,
       "needs_action": true
     },
     {
@@ -2741,9 +2757,9 @@
       "warnings": [
         "Bolton Makers Market: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.666,
-      "extract_duration_seconds": 0.001,
-      "byte_count": 185756,
+      "fetch_duration_seconds": 0.481,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 187,
       "post_count": 0,
       "extraction_funnel": {
         "raw_extracted": 0,
@@ -2757,7 +2773,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.668,
+      "duration_seconds": 0.481,
       "needs_action": true
     },
     {
@@ -2777,7 +2793,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.129,
+      "fetch_duration_seconds": 0.06,
       "extract_duration_seconds": 0.003,
       "byte_count": 137805,
       "post_count": 2,
@@ -2793,7 +2809,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.133,
+      "duration_seconds": 0.063,
       "needs_action": false
     },
     {
@@ -2813,7 +2829,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.135,
+      "fetch_duration_seconds": 0.064,
       "extract_duration_seconds": 0.003,
       "byte_count": 137649,
       "post_count": 2,
@@ -2829,7 +2845,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.138,
+      "duration_seconds": 0.067,
       "needs_action": false
     },
     {
@@ -2838,35 +2854,37 @@
       "url": "https://visitaltrincham.com/business-directory/altrincham-market/",
       "fetched_url": "https://visitaltrincham.com/business-directory/altrincham-market/",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.724,
-      "extract_duration_seconds": 0.011,
-      "byte_count": 406733,
-      "post_count": 1,
+      "warnings": [
+        "Altrincham Market: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.509,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 208,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.737,
-      "needs_action": false
+      "duration_seconds": 0.51,
+      "needs_action": true
     },
     {
       "name": "Stockport Makers Market",
@@ -2885,7 +2903,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.13,
+      "fetch_duration_seconds": 0.069,
       "extract_duration_seconds": 0.003,
       "byte_count": 137106,
       "post_count": 2,
@@ -2901,7 +2919,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.133,
+      "duration_seconds": 0.072,
       "needs_action": false
     },
     {
@@ -2921,7 +2939,7 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.125,
+      "fetch_duration_seconds": 0.05,
       "extract_duration_seconds": 0.003,
       "byte_count": 145871,
       "post_count": 2,
@@ -2937,7 +2955,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.128,
+      "duration_seconds": 0.053,
       "needs_action": false
     },
     {
@@ -2957,9 +2975,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 3.188,
-      "extract_duration_seconds": 0.009,
-      "byte_count": 161483,
+      "fetch_duration_seconds": 14.386,
+      "extract_duration_seconds": 0.007,
+      "byte_count": 161481,
       "post_count": 13,
       "extraction_funnel": {
         "raw_extracted": 13,
@@ -2973,7 +2991,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.197,
+      "duration_seconds": 14.393,
       "needs_action": false
     },
     {
@@ -2982,34 +3000,27 @@
       "url": "https://www.manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
       "fetched_url": "https://www.manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.65,
-      "extract_duration_seconds": 0.006,
-      "byte_count": 160796,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.449,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.657,
+      "duration_seconds": 0.45,
       "needs_action": false
     },
     {
@@ -3018,34 +3029,27 @@
       "url": "https://www.manchester-rocks.co.uk/things-to-do/bowlee-car-boot-sale",
       "fetched_url": "https://www.manchester-rocks.co.uk/things-to-do/bowlee-car-boot-sale",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
       "dated_candidate_count": 0,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.667,
-      "extract_duration_seconds": 0.006,
-      "byte_count": 158299,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.424,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.673,
+      "duration_seconds": 0.425,
       "needs_action": false
     },
     {
@@ -3054,34 +3058,27 @@
       "url": "https://www.manchester-rocks.co.uk/things-to-do/new-smithfield-sunday-market-and-car-boot",
       "fetched_url": "https://www.manchester-rocks.co.uk/things-to-do/new-smithfield-sunday-market-and-car-boot",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "upcoming dated items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.517,
-      "extract_duration_seconds": 0.012,
-      "byte_count": 239512,
-      "post_count": 21,
-      "extraction_funnel": {
-        "raw_extracted": 21,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.135,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.529,
+      "duration_seconds": 0.136,
       "needs_action": false
     },
     {
@@ -3090,34 +3087,27 @@
       "url": "https://www.manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
       "fetched_url": "https://www.manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.558,
-      "extract_duration_seconds": 0.004,
-      "byte_count": 158128,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.054,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.562,
+      "duration_seconds": 0.055,
       "needs_action": false
     },
     {
@@ -3126,34 +3116,27 @@
       "url": "https://www.manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
       "fetched_url": "https://www.manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "upcoming dated items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.691,
-      "extract_duration_seconds": 0.014,
-      "byte_count": 243230,
-      "post_count": 21,
-      "extraction_funnel": {
-        "raw_extracted": 21,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.143,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.705,
+      "duration_seconds": 0.143,
       "needs_action": false
     },
     {
@@ -3173,9 +3156,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.17,
-      "extract_duration_seconds": 0.01,
-      "byte_count": 108045,
+      "fetch_duration_seconds": 0.123,
+      "extract_duration_seconds": 0.009,
+      "byte_count": 108034,
       "post_count": 1,
       "extraction_funnel": {
         "raw_extracted": 1,
@@ -3189,7 +3172,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.181,
+      "duration_seconds": 0.132,
       "needs_action": false
     },
     {
@@ -3198,37 +3181,35 @@
       "url": "https://themanc.com/whats-on-manchester/the-best-things-to-do-in-greater-manchester-this-week-11-17-may-2026/",
       "fetched_url": "https://themanc.com/whats-on-manchester/the-best-things-to-do-in-greater-manchester-this-week-11-17-may-2026/",
       "source_contract": "event_calendar",
-      "status": "empty_parser",
-      "candidate_count": 0,
-      "publishable_count": 0,
+      "status": "ok",
+      "candidate_count": 1,
+      "publishable_count": 1,
       "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
+      "coverage_signal_count": 1,
       "coverage_signal_label": "items",
-      "failure_class": "parser_or_filter_empty",
-      "reliability_ladder_step": "parser_fix",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "The Manc Weekly Things To Do: fetched successfully but no candidate links passed filters"
-      ],
-      "fetch_duration_seconds": 0.153,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 12645,
-      "post_count": 0,
+      "warnings": [],
+      "fetch_duration_seconds": 0.327,
+      "extract_duration_seconds": 0.002,
+      "byte_count": 235868,
+      "post_count": 1,
       "extraction_funnel": {
-        "raw_extracted": 0,
-        "url_gate_passed": 0,
-        "date_gate_passed": 0,
-        "geo_gate_passed": 0,
-        "routing_passed": 0,
-        "candidates": 0,
+        "raw_extracted": 1,
+        "url_gate_passed": 1,
+        "date_gate_passed": 1,
+        "geo_gate_passed": 1,
+        "routing_passed": 1,
+        "candidates": 1,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.153,
-      "needs_action": true
+      "duration_seconds": 0.33,
+      "needs_action": false
     },
     {
       "name": "Time Out Manchester",
@@ -3247,9 +3228,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.822,
-      "extract_duration_seconds": 2.207,
-      "byte_count": 154333,
+      "fetch_duration_seconds": 0.816,
+      "extract_duration_seconds": 2.265,
+      "byte_count": 154335,
       "post_count": 31,
       "extraction_funnel": {
         "raw_extracted": 31,
@@ -3272,7 +3253,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.03,
+      "duration_seconds": 3.081,
       "needs_action": false
     },
     {
@@ -3294,9 +3275,9 @@
       "warnings": [
         "Secret Manchester Monthly Guide: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.248,
-      "extract_duration_seconds": 0.235,
-      "byte_count": 2,
+      "fetch_duration_seconds": 0.1,
+      "extract_duration_seconds": 0.137,
+      "byte_count": 1999,
       "post_count": 0,
       "extraction_funnel": {
         "raw_extracted": 0,
@@ -3310,7 +3291,7 @@
       },
       "empty_retry_performed": true,
       "empty_retry_result": "still_empty",
-      "duration_seconds": 0.483,
+      "duration_seconds": 0.237,
       "needs_action": true
     },
     {
@@ -3319,35 +3300,37 @@
       "url": "https://secretmanchester.com/wp-json/wp/v2/posts?slug=gigs-in-manchester&_fields=link,title,content,date&_digest_parser=2",
       "fetched_url": "https://secretmanchester.com/wp-json/wp/v2/posts?slug=gigs-in-manchester&_fields=link%2Ctitle%2Ccontent%2Cdate&_digest_parser=2",
       "source_contract": "event_calendar",
-      "status": "ok",
-      "candidate_count": 12,
-      "publishable_count": 12,
-      "dated_candidate_count": 9,
-      "coverage_signal_count": 12,
+      "status": "empty_parser",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
       "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
-      "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "failure_class": "parser_or_filter_empty",
+      "reliability_ladder_step": "parser_fix",
+      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.364,
-      "extract_duration_seconds": 0.006,
-      "byte_count": 145614,
-      "post_count": 12,
+      "warnings": [
+        "Secret Manchester Gigs: fetched successfully but no candidate links passed filters"
+      ],
+      "fetch_duration_seconds": 0.132,
+      "extract_duration_seconds": 0.322,
+      "byte_count": 1999,
+      "post_count": 0,
       "extraction_funnel": {
-        "raw_extracted": 12,
-        "url_gate_passed": 12,
-        "date_gate_passed": 12,
-        "geo_gate_passed": 12,
-        "routing_passed": 12,
-        "candidates": 12,
+        "raw_extracted": 0,
+        "url_gate_passed": 0,
+        "date_gate_passed": 0,
+        "geo_gate_passed": 0,
+        "routing_passed": 0,
+        "candidates": 0,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
-      "empty_retry_performed": false,
-      "empty_retry_result": "",
-      "duration_seconds": 0.37,
-      "needs_action": false
+      "empty_retry_performed": true,
+      "empty_retry_result": "still_empty",
+      "duration_seconds": 0.455,
+      "needs_action": true
     },
     {
       "name": "Stockport Events",
@@ -3366,12 +3349,12 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.207,
-      "extract_duration_seconds": 1.832,
-      "byte_count": 2187000,
-      "post_count": 3081,
+      "fetch_duration_seconds": 0.078,
+      "extract_duration_seconds": 1.835,
+      "byte_count": 2174883,
+      "post_count": 3065,
       "extraction_funnel": {
-        "raw_extracted": 3081,
+        "raw_extracted": 3065,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -3382,7 +3365,34 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.041,
+      "duration_seconds": 1.915,
+      "needs_action": false
+    },
+    {
+      "name": "Night Inventory",
+      "category": "culture_weekly",
+      "url": "data/state/inventory",
+      "fetched_url": "",
+      "source_contract": "night_inventory",
+      "status": "ok",
+      "candidate_count": 3,
+      "publishable_count": 3,
+      "dated_candidate_count": 3,
+      "coverage_signal_count": 3,
+      "coverage_signal_label": "night inventory candidates",
+      "failure_class": "",
+      "reliability_ladder_step": "",
+      "recommended_next_action": "",
+      "errors": [],
+      "warnings": [],
+      "fetch_duration_seconds": 0.0,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
+      "empty_retry_performed": false,
+      "empty_retry_result": "",
+      "duration_seconds": 0.0,
       "needs_action": false
     },
     {
@@ -3402,9 +3412,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 1.217,
-      "extract_duration_seconds": 0.011,
-      "byte_count": 103552,
+      "fetch_duration_seconds": 2.44,
+      "extract_duration_seconds": 0.009,
+      "byte_count": 103378,
       "post_count": 49,
       "extraction_funnel": {
         "raw_extracted": 49,
@@ -3423,14 +3433,14 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.228,
+      "duration_seconds": 2.449,
       "needs_action": false
     },
     {
       "name": "Ticketmaster Manchester Onsale",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate,asc&onsaleStartDateTime={NOW_MINUS_1D_UTC}&onsaleEndDateTime={PLUS_30D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-27T08%3A01%3A55Z&onsaleEndDateTime=2026-12-28T08%3A01%3A55Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-28T08%3A02%3A01Z&onsaleEndDateTime=2026-12-29T08%3A02%3A01Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 20,
@@ -3443,9 +3453,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.502,
-      "extract_duration_seconds": 0.009,
-      "byte_count": 659081,
+      "fetch_duration_seconds": 0.662,
+      "extract_duration_seconds": 0.008,
+      "byte_count": 661355,
       "post_count": 50,
       "extraction_funnel": {
         "raw_extracted": 50,
@@ -3464,14 +3474,14 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.511,
+      "duration_seconds": 0.67,
       "needs_action": false
     },
     {
       "name": "Ticketmaster Liverpool Onsale",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate,asc&onsaleStartDateTime={NOW_MINUS_1D_UTC}&onsaleEndDateTime={PLUS_30D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-27T08%3A01%3A55Z&onsaleEndDateTime=2026-12-28T08%3A01%3A55Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=50&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-28T08%3A02%3A01Z&onsaleEndDateTime=2026-12-29T08%3A02%3A01Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 20,
@@ -3484,9 +3494,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.47,
-      "extract_duration_seconds": 0.007,
-      "byte_count": 532801,
+      "fetch_duration_seconds": 0.575,
+      "extract_duration_seconds": 0.006,
+      "byte_count": 524251,
       "post_count": 50,
       "extraction_funnel": {
         "raw_extracted": 50,
@@ -3505,14 +3515,14 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.478,
+      "duration_seconds": 0.581,
       "needs_action": false
     },
     {
       "name": "Ticketmaster Manchester Upcoming",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=100&sort=date,asc&startDateTime={NOW_UTC}&endDateTime={PLUS_540D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-28T08%3A01%3A55Z&endDateTime=2028-05-21T08%3A01%3A55Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Manchester&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-29T08%3A02%3A01Z&endDateTime=2028-05-22T08%3A02%3A01Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 30,
@@ -3525,9 +3535,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.719,
-      "extract_duration_seconds": 0.016,
-      "byte_count": 1313145,
+      "fetch_duration_seconds": 0.814,
+      "extract_duration_seconds": 0.014,
+      "byte_count": 1252529,
       "post_count": 100,
       "extraction_funnel": {
         "raw_extracted": 100,
@@ -3540,20 +3550,20 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 6
+            "count": 8
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.736,
+      "duration_seconds": 0.829,
       "needs_action": false
     },
     {
       "name": "Ticketmaster Liverpool Upcoming",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=100&sort=date,asc&startDateTime={NOW_UTC}&endDateTime={PLUS_540D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-28T08%3A01%3A55Z&endDateTime=2028-05-21T08%3A01%3A55Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=Liverpool&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-29T08%3A02%3A01Z&endDateTime=2028-05-22T08%3A02%3A01Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 30,
@@ -3566,9 +3576,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.649,
-      "extract_duration_seconds": 0.013,
-      "byte_count": 1082098,
+      "fetch_duration_seconds": 0.805,
+      "extract_duration_seconds": 0.01,
+      "byte_count": 1079979,
       "post_count": 100,
       "extraction_funnel": {
         "raw_extracted": 100,
@@ -3581,92 +3591,92 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 4
+            "count": 5
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.663,
+      "duration_seconds": 0.816,
       "needs_action": false
     },
     {
       "name": "Ticketmaster London Major Onsale",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=onSaleStartDate,asc&onsaleStartDateTime={NOW_MINUS_1D_UTC}&onsaleEndDateTime={PLUS_30D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-27T08%3A01%3A56Z&onsaleEndDateTime=2026-12-28T08%3A01%3A56Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-28T08%3A02%3A02Z&onsaleEndDateTime=2026-12-29T08%3A02%3A02Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
-      "candidate_count": 13,
-      "publishable_count": 13,
-      "dated_candidate_count": 13,
-      "coverage_signal_count": 13,
+      "candidate_count": 14,
+      "publishable_count": 14,
+      "dated_candidate_count": 14,
+      "coverage_signal_count": 14,
       "coverage_signal_label": "items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.548,
+      "fetch_duration_seconds": 0.717,
       "extract_duration_seconds": 0.007,
-      "byte_count": 910714,
-      "post_count": 13,
+      "byte_count": 917497,
+      "post_count": 14,
       "extraction_funnel": {
-        "raw_extracted": 13,
-        "url_gate_passed": 13,
-        "date_gate_passed": 13,
-        "geo_gate_passed": 13,
-        "routing_passed": 13,
-        "candidates": 13,
+        "raw_extracted": 14,
+        "url_gate_passed": 14,
+        "date_gate_passed": 14,
+        "geo_gate_passed": 14,
+        "routing_passed": 14,
+        "candidates": 14,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.556,
+      "duration_seconds": 0.724,
       "needs_action": false
     },
     {
       "name": "Ticketmaster London Major Upcoming",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=date,asc&startDateTime={NOW_UTC}&endDateTime={PLUS_540D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-28T08%3A01%3A56Z&endDateTime=2028-05-21T08%3A01%3A56Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&classificationName=music&size=100&sort=date%2Casc&startDateTime=2026-11-29T08%3A02%3A02Z&endDateTime=2028-05-22T08%3A02%3A02Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
-      "candidate_count": 9,
-      "publishable_count": 9,
-      "dated_candidate_count": 9,
-      "coverage_signal_count": 9,
+      "candidate_count": 11,
+      "publishable_count": 11,
+      "dated_candidate_count": 11,
+      "coverage_signal_count": 11,
       "coverage_signal_label": "upcoming dated items",
       "failure_class": "healthy_with_candidates",
       "reliability_ladder_step": "none",
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.506,
-      "extract_duration_seconds": 0.009,
-      "byte_count": 1050317,
-      "post_count": 9,
+      "fetch_duration_seconds": 0.733,
+      "extract_duration_seconds": 0.088,
+      "byte_count": 1038663,
+      "post_count": 11,
       "extraction_funnel": {
-        "raw_extracted": 9,
-        "url_gate_passed": 9,
-        "date_gate_passed": 9,
-        "geo_gate_passed": 9,
-        "routing_passed": 9,
-        "candidates": 9,
+        "raw_extracted": 11,
+        "url_gate_passed": 11,
+        "date_gate_passed": 11,
+        "geo_gate_passed": 11,
+        "routing_passed": 11,
+        "candidates": 11,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
         "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.515,
+      "duration_seconds": 0.821,
       "needs_action": false
     },
     {
       "name": "Ticketmaster UK Major Onsale",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=onSaleStartDate,asc&onsaleStartDateTime={NOW_MINUS_1D_UTC}&onsaleEndDateTime={PLUS_30D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-27T08%3A01%3A56Z&onsaleEndDateTime=2026-12-28T08%3A01%3A56Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=onSaleStartDate%2Casc&onsaleStartDateTime=2026-11-28T08%3A02%3A02Z&onsaleEndDateTime=2026-12-29T08%3A02%3A02Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 250,
@@ -3682,9 +3692,9 @@
         "Ticketmaster pagination page 1: added 200 event(s).",
         "Ticketmaster pagination page 2: added 200 event(s)."
       ],
-      "fetch_duration_seconds": 0.918,
-      "extract_duration_seconds": 0.075,
-      "byte_count": 7017765,
+      "fetch_duration_seconds": 1.232,
+      "extract_duration_seconds": 0.073,
+      "byte_count": 7067048,
       "post_count": 600,
       "extraction_funnel": {
         "raw_extracted": 600,
@@ -3697,20 +3707,20 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 96
+            "count": 103
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.943,
+      "duration_seconds": 3.894,
       "needs_action": false
     },
     {
       "name": "Ticketmaster UK Major Upcoming",
       "category": "venues_tickets",
       "url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=date,asc&startDateTime={NOW_UTC}&endDateTime={PLUS_540D_UTC}&apikey={TICKETMASTER_API_KEY}",
-      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=date%2Casc&startDateTime=2026-11-28T08%3A01%3A56Z&endDateTime=2028-05-21T08%3A01%3A56Z&apikey=%2A%2A%2A",
+      "fetched_url": "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=GB&classificationName=music&size=200&sort=date%2Casc&startDateTime=2026-11-29T08%3A02%3A02Z&endDateTime=2028-05-22T08%3A02%3A02Z&apikey=%2A%2A%2A",
       "source_contract": "ticket_api",
       "status": "ok",
       "candidate_count": 500,
@@ -3728,9 +3738,9 @@
         "Ticketmaster pagination page 3: added 200 event(s).",
         "Ticketmaster pagination page 4: added 200 event(s)."
       ],
-      "fetch_duration_seconds": 0.922,
-      "extract_duration_seconds": 0.225,
-      "byte_count": 11333782,
+      "fetch_duration_seconds": 1.134,
+      "extract_duration_seconds": 0.234,
+      "byte_count": 11397280,
       "post_count": 1000,
       "extraction_funnel": {
         "raw_extracted": 1000,
@@ -3743,17 +3753,17 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 402
+            "count": 363
           },
           {
             "reason": "duplicate_url",
-            "count": 23
+            "count": 20
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 5.049,
+      "duration_seconds": 6.48,
       "needs_action": false
     },
     {
@@ -3782,7 +3792,7 @@
       "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.582,
+      "duration_seconds": 1.688,
       "needs_action": true
     },
     {
@@ -3802,12 +3812,12 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.932,
-      "extract_duration_seconds": 0.835,
-      "byte_count": 66885,
-      "post_count": 23,
+      "fetch_duration_seconds": 1.061,
+      "extract_duration_seconds": 1.668,
+      "byte_count": 66793,
+      "post_count": 22,
       "extraction_funnel": {
-        "raw_extracted": 23,
+        "raw_extracted": 22,
         "url_gate_passed": 5,
         "date_gate_passed": 5,
         "geo_gate_passed": 5,
@@ -3827,7 +3837,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 1.767,
+      "duration_seconds": 2.728,
       "needs_action": false
     },
     {
@@ -3847,9 +3857,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.522,
-      "extract_duration_seconds": 3.494,
-      "byte_count": 105151,
+      "fetch_duration_seconds": 0.707,
+      "extract_duration_seconds": 4.14,
+      "byte_count": 105154,
       "post_count": 13,
       "extraction_funnel": {
         "raw_extracted": 13,
@@ -3872,7 +3882,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.016,
+      "duration_seconds": 4.846,
       "needs_action": false
     },
     {
@@ -3892,8 +3902,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.418,
-      "extract_duration_seconds": 8.922,
+      "fetch_duration_seconds": 0.494,
+      "extract_duration_seconds": 9.012,
       "byte_count": 33592,
       "post_count": 7,
       "extraction_funnel": {
@@ -3908,7 +3918,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 9.339,
+      "duration_seconds": 9.507,
       "needs_action": false
     },
     {
@@ -3930,7 +3940,7 @@
       "warnings": [
         "RNCM: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.522,
+      "fetch_duration_seconds": 0.644,
       "extract_duration_seconds": 0.001,
       "byte_count": 319096,
       "post_count": 0,
@@ -3946,7 +3956,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.523,
+      "duration_seconds": 0.645,
       "needs_action": true
     },
     {
@@ -3966,9 +3976,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.593,
-      "extract_duration_seconds": 18.171,
-      "byte_count": 60893,
+      "fetch_duration_seconds": 0.828,
+      "extract_duration_seconds": 24.55,
+      "byte_count": 60664,
       "post_count": 57,
       "extraction_funnel": {
         "raw_extracted": 57,
@@ -3987,121 +3997,142 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 18.765,
+      "duration_seconds": 25.378,
       "needs_action": false
     },
     {
       "name": "Manchester's Finest",
       "category": "food_openings",
       "url": "https://www.manchestersfinest.com/category/eating-and-drinking/",
-      "fetched_url": "",
+      "fetched_url": "https://www.manchestersfinest.com/category/eating-and-drinking/",
       "source_contract": "openings_watch",
       "status": "ok",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 6,
-      "coverage_signal_label": "night inventory candidates",
-      "failure_class": "inventory_satisfied",
-      "reliability_ladder_step": "skip_live_broad_scan",
-      "recommended_next_action": "refetch selected inventory URLs only",
+      "candidate_count": 5,
+      "publishable_count": 5,
+      "dated_candidate_count": 4,
+      "coverage_signal_count": 5,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "Skipped broad live scan: night inventory has 6 openings candidate(s)."
-      ],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "warnings": [],
+      "fetch_duration_seconds": 1.939,
+      "extract_duration_seconds": 10.478,
+      "byte_count": 97878,
+      "post_count": 32,
+      "extraction_funnel": {
+        "raw_extracted": 32,
+        "url_gate_passed": 5,
+        "date_gate_passed": 5,
+        "geo_gate_passed": 5,
+        "routing_passed": 5,
+        "candidates": 5,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 12
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.0,
+      "duration_seconds": 12.417,
       "needs_action": false
     },
     {
       "name": "About Manchester Food & Drink",
       "category": "food_openings",
       "url": "https://aboutmanchester.co.uk/category/food-drink/openings/",
-      "fetched_url": "",
+      "fetched_url": "https://aboutmanchester.co.uk/category/food-drink/openings/",
       "source_contract": "openings_watch",
       "status": "ok",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 6,
-      "coverage_signal_label": "night inventory candidates",
-      "failure_class": "inventory_satisfied",
-      "reliability_ladder_step": "skip_live_broad_scan",
-      "recommended_next_action": "refetch selected inventory URLs only",
+      "candidate_count": 5,
+      "publishable_count": 5,
+      "dated_candidate_count": 5,
+      "coverage_signal_count": 5,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
-      "warnings": [
-        "Skipped broad live scan: night inventory has 6 openings candidate(s)."
-      ],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "warnings": [],
+      "fetch_duration_seconds": 0.382,
+      "extract_duration_seconds": 10.557,
+      "byte_count": 209743,
+      "post_count": 44,
+      "extraction_funnel": {
+        "raw_extracted": 44,
+        "url_gate_passed": 11,
+        "date_gate_passed": 5,
+        "geo_gate_passed": 11,
+        "routing_passed": 5,
+        "candidates": 5,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 20
+          },
+          {
+            "reason": "duplicate_url",
+            "count": 7
+          },
+          {
+            "reason": "date_gate_old_food",
+            "count": 6
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.0,
+      "duration_seconds": 10.939,
       "needs_action": false
     },
     {
       "name": "The Manc Eats",
       "category": "food_openings",
       "url": "https://themanc.com/eats/",
-      "fetched_url": "",
+      "fetched_url": "https://themanc.com/eats/",
       "source_contract": "openings_watch",
       "status": "ok",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 6,
-      "coverage_signal_label": "night inventory candidates",
-      "failure_class": "inventory_satisfied",
-      "reliability_ladder_step": "skip_live_broad_scan",
-      "recommended_next_action": "refetch selected inventory URLs only",
-      "errors": [],
-      "warnings": [
-        "Skipped broad live scan: night inventory has 6 openings candidate(s)."
-      ],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
-      "empty_retry_performed": false,
-      "empty_retry_result": "",
-      "duration_seconds": 0.0,
-      "needs_action": false
-    },
-    {
-      "name": "Night Inventory",
-      "category": "food_openings",
-      "url": "data/state/inventory",
-      "fetched_url": "",
-      "source_contract": "night_inventory",
-      "status": "ok",
-      "candidate_count": 6,
-      "publishable_count": 6,
-      "dated_candidate_count": 6,
-      "coverage_signal_count": 6,
-      "coverage_signal_label": "night inventory candidates",
-      "failure_class": "",
-      "reliability_ladder_step": "",
-      "recommended_next_action": "",
+      "candidate_count": 4,
+      "publishable_count": 4,
+      "dated_candidate_count": 4,
+      "coverage_signal_count": 4,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 0.792,
+      "extract_duration_seconds": 8.32,
+      "byte_count": 161427,
+      "post_count": 19,
+      "extraction_funnel": {
+        "raw_extracted": 19,
+        "url_gate_passed": 4,
+        "date_gate_passed": 4,
+        "geo_gate_passed": 4,
+        "routing_passed": 4,
+        "candidates": 4,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 14
+          },
+          {
+            "reason": "duplicate_url",
+            "count": 1
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.0,
+      "duration_seconds": 9.112,
       "needs_action": false
     },
     {
@@ -4121,9 +4152,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.02,
-      "extract_duration_seconds": 0.385,
-      "byte_count": 18937,
+      "fetch_duration_seconds": 0.387,
+      "extract_duration_seconds": 0.661,
+      "byte_count": 20220,
       "post_count": 14,
       "extraction_funnel": {
         "raw_extracted": 14,
@@ -4136,99 +4167,75 @@
         "top_reject_reasons": [
           {
             "reason": "url_or_geo_source_policy",
-            "count": 13
+            "count": 12
+          },
+          {
+            "reason": "duplicate_url",
+            "count": 1
           }
         ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.405,
+      "duration_seconds": 1.047,
       "needs_action": false
     },
     {
       "name": "Manchester City",
       "category": "football",
       "url": "https://www.mancity.com/news?tag=News",
-      "fetched_url": "https://www.mancity.com/news?tag=News",
+      "fetched_url": "",
       "source_contract": "football_official",
-      "status": "empty_parser",
+      "status": "failed_fetch",
       "candidate_count": 0,
       "publishable_count": 0,
       "dated_candidate_count": 0,
       "coverage_signal_count": 0,
-      "coverage_signal_label": "items",
-      "failure_class": "parser_or_filter_empty",
-      "reliability_ladder_step": "parser_fix",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
-      "errors": [],
-      "warnings": [
-        "Manchester City: fetched successfully but no candidate links passed filters"
+      "coverage_signal_label": "",
+      "failure_class": "fetch_error_unknown",
+      "reliability_ladder_step": "error_taxonomy",
+      "recommended_next_action": "classify the error before adding transport workarounds",
+      "errors": [
+        "HTTP 500"
       ],
-      "fetch_duration_seconds": 0.05,
-      "extract_duration_seconds": 0.102,
-      "byte_count": 340122,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 0,
-        "date_gate_passed": 0,
-        "geo_gate_passed": 0,
-        "routing_passed": 0,
-        "candidates": 0,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 1
-          }
-        ]
-      },
+      "warnings": [],
+      "fetch_duration_seconds": 0.0,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.152,
+      "duration_seconds": 38.727,
       "needs_action": true
     },
     {
       "name": "Manchester City Men",
       "category": "football",
       "url": "https://www.mancity.com/news/mens",
-      "fetched_url": "https://www.mancity.com/news/mens",
+      "fetched_url": "",
       "source_contract": "football_official",
-      "status": "empty_parser",
+      "status": "failed_fetch",
       "candidate_count": 0,
       "publishable_count": 0,
       "dated_candidate_count": 0,
       "coverage_signal_count": 0,
-      "coverage_signal_label": "items",
-      "failure_class": "parser_or_filter_empty",
-      "reliability_ladder_step": "parser_fix",
-      "recommended_next_action": "inspect HTML/feed shape and source filter before curl/proxy",
-      "errors": [],
-      "warnings": [
-        "Manchester City Men: fetched successfully but no candidate links passed filters"
+      "coverage_signal_label": "",
+      "failure_class": "fetch_error_unknown",
+      "reliability_ladder_step": "error_taxonomy",
+      "recommended_next_action": "classify the error before adding transport workarounds",
+      "errors": [
+        "HTTP 500"
       ],
-      "fetch_duration_seconds": 0.04,
-      "extract_duration_seconds": 0.015,
-      "byte_count": 310323,
-      "post_count": 1,
-      "extraction_funnel": {
-        "raw_extracted": 1,
-        "url_gate_passed": 0,
-        "date_gate_passed": 0,
-        "geo_gate_passed": 0,
-        "routing_passed": 0,
-        "candidates": 0,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 1
-          }
-        ]
-      },
+      "warnings": [],
+      "fetch_duration_seconds": 0.0,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.056,
+      "duration_seconds": 15.769,
       "needs_action": true
     },
     {
@@ -4250,9 +4257,9 @@
       "warnings": [
         "BBC Sport Manchester United: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.126,
-      "extract_duration_seconds": 0.415,
-      "byte_count": 19139,
+      "fetch_duration_seconds": 0.319,
+      "extract_duration_seconds": 1.238,
+      "byte_count": 19185,
       "post_count": 0,
       "extraction_funnel": {
         "raw_extracted": 0,
@@ -4266,7 +4273,7 @@
       },
       "empty_retry_performed": true,
       "empty_retry_result": "still_empty",
-      "duration_seconds": 0.542,
+      "duration_seconds": 1.557,
       "needs_action": true
     },
     {
@@ -4288,9 +4295,9 @@
       "warnings": [
         "BBC Sport Manchester City: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.321,
-      "extract_duration_seconds": 0.019,
-      "byte_count": 562321,
+      "fetch_duration_seconds": 0.455,
+      "extract_duration_seconds": 0.014,
+      "byte_count": 552503,
       "post_count": 1,
       "extraction_funnel": {
         "raw_extracted": 1,
@@ -4309,7 +4316,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.34,
+      "duration_seconds": 0.469,
       "needs_action": true
     },
     {
@@ -4329,23 +4336,28 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.012,
-      "extract_duration_seconds": 4.574,
-      "byte_count": 36306,
+      "fetch_duration_seconds": 0.072,
+      "extract_duration_seconds": 5.976,
+      "byte_count": 35299,
       "post_count": 25,
       "extraction_funnel": {
         "raw_extracted": 25,
-        "url_gate_passed": 8,
-        "date_gate_passed": 8,
-        "geo_gate_passed": 8,
+        "url_gate_passed": 9,
+        "date_gate_passed": 9,
+        "geo_gate_passed": 9,
         "routing_passed": 8,
         "candidates": 8,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
+        "top_reject_reasons": [
+          {
+            "reason": "football_fluff",
+            "count": 1
+          }
+        ]
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.586,
+      "duration_seconds": 6.048,
       "needs_action": false
     },
     {
@@ -4365,9 +4377,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.012,
-      "extract_duration_seconds": 4.732,
-      "byte_count": 35938,
+      "fetch_duration_seconds": 0.062,
+      "extract_duration_seconds": 6.675,
+      "byte_count": 36205,
       "post_count": 25,
       "extraction_funnel": {
         "raw_extracted": 25,
@@ -4386,7 +4398,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.744,
+      "duration_seconds": 6.737,
       "needs_action": false
     },
     {
@@ -4406,28 +4418,23 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.657,
-      "extract_duration_seconds": 0.007,
-      "byte_count": 75260,
+      "fetch_duration_seconds": 0.592,
+      "extract_duration_seconds": 0.005,
+      "byte_count": 76471,
       "post_count": 20,
       "extraction_funnel": {
         "raw_extracted": 20,
-        "url_gate_passed": 8,
-        "date_gate_passed": 8,
-        "geo_gate_passed": 8,
+        "url_gate_passed": 6,
+        "date_gate_passed": 6,
+        "geo_gate_passed": 6,
         "routing_passed": 6,
         "candidates": 6,
         "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "football_fluff",
-            "count": 2
-          }
-        ]
+        "top_reject_reasons": []
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.664,
+      "duration_seconds": 0.598,
       "needs_action": false
     },
     {
@@ -4447,9 +4454,9 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.313,
+      "fetch_duration_seconds": 0.164,
       "extract_duration_seconds": 0.007,
-      "byte_count": 71488,
+      "byte_count": 71381,
       "post_count": 20,
       "extraction_funnel": {
         "raw_extracted": 20,
@@ -4463,7 +4470,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.32,
+      "duration_seconds": 0.171,
       "needs_action": false
     },
     {
@@ -4483,8 +4490,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.424,
-      "extract_duration_seconds": 3.868,
+      "fetch_duration_seconds": 0.494,
+      "extract_duration_seconds": 3.579,
       "byte_count": 92704,
       "post_count": 35,
       "extraction_funnel": {
@@ -4504,37 +4511,49 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 4.291,
+      "duration_seconds": 4.073,
       "needs_action": false
     },
     {
       "name": "Prolific North Manchester",
       "category": "tech_business",
       "url": "https://www.prolificnorth.co.uk/location/manchester/feed/",
-      "fetched_url": "",
+      "fetched_url": "https://www.prolificnorth.co.uk/location/manchester/feed/",
       "source_contract": "business_news",
-      "status": "failed_fetch",
-      "candidate_count": 0,
-      "publishable_count": 0,
-      "dated_candidate_count": 0,
-      "coverage_signal_count": 0,
-      "coverage_signal_label": "",
-      "failure_class": "fetch_403_waf",
-      "reliability_ladder_step": "curl_cffi_candidate",
-      "recommended_next_action": "prove WAF/403, then try curl_cffi for this source only",
-      "errors": [
-        "HTTP 403"
-      ],
+      "status": "ok",
+      "candidate_count": 5,
+      "publishable_count": 5,
+      "dated_candidate_count": 5,
+      "coverage_signal_count": 5,
+      "coverage_signal_label": "items",
+      "failure_class": "healthy_with_candidates",
+      "reliability_ladder_step": "none",
+      "recommended_next_action": "no reliability action",
+      "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.0,
-      "extract_duration_seconds": 0.0,
-      "byte_count": 0,
-      "post_count": 0,
-      "extraction_funnel": {},
+      "fetch_duration_seconds": 1.644,
+      "extract_duration_seconds": 2.495,
+      "byte_count": 261792,
+      "post_count": 24,
+      "extraction_funnel": {
+        "raw_extracted": 24,
+        "url_gate_passed": 5,
+        "date_gate_passed": 5,
+        "geo_gate_passed": 5,
+        "routing_passed": 5,
+        "candidates": 5,
+        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
+        "top_reject_reasons": [
+          {
+            "reason": "url_or_geo_source_policy",
+            "count": 3
+          }
+        ]
+      },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.111,
-      "needs_action": true
+      "duration_seconds": 4.139,
+      "needs_action": false
     },
     {
       "name": "BusinessCloud",
@@ -4542,39 +4561,27 @@
       "url": "https://businesscloud.co.uk/feed/",
       "fetched_url": "https://businesscloud.co.uk/feed/",
       "source_contract": "business_news",
-      "status": "ok",
-      "candidate_count": 1,
-      "publishable_count": 1,
-      "dated_candidate_count": 1,
-      "coverage_signal_count": 1,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 0.025,
-      "extract_duration_seconds": 0.007,
-      "byte_count": 52915,
-      "post_count": 10,
-      "extraction_funnel": {
-        "raw_extracted": 10,
-        "url_gate_passed": 1,
-        "date_gate_passed": 1,
-        "geo_gate_passed": 1,
-        "routing_passed": 1,
-        "candidates": 1,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": [
-          {
-            "reason": "url_or_geo_source_policy",
-            "count": 9
-          }
-        ]
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 0.661,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.032,
+      "duration_seconds": 0.662,
       "needs_action": false
     },
     {
@@ -4594,8 +4601,8 @@
       "recommended_next_action": "no reliability action",
       "errors": [],
       "warnings": [],
-      "fetch_duration_seconds": 0.518,
-      "extract_duration_seconds": 1.805,
+      "fetch_duration_seconds": 0.201,
+      "extract_duration_seconds": 3.477,
       "byte_count": 88564,
       "post_count": 20,
       "extraction_funnel": {
@@ -4615,7 +4622,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 2.323,
+      "duration_seconds": 3.677,
       "needs_action": false
     },
     {
@@ -4624,34 +4631,27 @@
       "url": "https://www.investmanchester.co.uk/news/?feed=rss2",
       "fetched_url": "https://www.investmanchester.co.uk/news/?feed=rss2",
       "source_contract": "business_news",
-      "status": "ok",
-      "candidate_count": 5,
-      "publishable_count": 5,
-      "dated_candidate_count": 5,
-      "coverage_signal_count": 5,
-      "coverage_signal_label": "items",
-      "failure_class": "healthy_with_candidates",
+      "status": "not_modified",
+      "candidate_count": 0,
+      "publishable_count": 0,
+      "dated_candidate_count": 0,
+      "coverage_signal_count": 0,
+      "coverage_signal_label": "",
+      "failure_class": "healthy_not_modified",
       "reliability_ladder_step": "none",
-      "recommended_next_action": "no reliability action",
+      "recommended_next_action": "no action; source reached and unchanged",
       "errors": [],
-      "warnings": [],
-      "fetch_duration_seconds": 3.235,
-      "extract_duration_seconds": 0.004,
-      "byte_count": 101523,
-      "post_count": 12,
-      "extraction_funnel": {
-        "raw_extracted": 12,
-        "url_gate_passed": 5,
-        "date_gate_passed": 5,
-        "geo_gate_passed": 5,
-        "routing_passed": 5,
-        "candidates": 5,
-        "geo_gate_owner": "source policy here; final GM consequence gate in validator",
-        "top_reject_reasons": []
-      },
+      "warnings": [
+        "304 Not Modified — no new content since last fetch"
+      ],
+      "fetch_duration_seconds": 1.573,
+      "extract_duration_seconds": 0.0,
+      "byte_count": 0,
+      "post_count": 0,
+      "extraction_funnel": {},
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 3.238,
+      "duration_seconds": 1.574,
       "needs_action": false
     },
     {
@@ -4673,7 +4673,7 @@
       "warnings": [
         "BusinessLive Greater Manchester: fetched successfully but no candidate links passed filters"
       ],
-      "fetch_duration_seconds": 0.025,
+      "fetch_duration_seconds": 0.101,
       "extract_duration_seconds": 0.0,
       "byte_count": 2031,
       "post_count": 0,
@@ -4689,7 +4689,7 @@
       },
       "empty_retry_performed": false,
       "empty_retry_result": "",
-      "duration_seconds": 0.025,
+      "duration_seconds": 0.102,
       "needs_action": true
     },
     {
