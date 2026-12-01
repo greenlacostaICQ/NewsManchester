@@ -1,99 +1,129 @@
 {
-  "status": "ok",
+  "status": "partial",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 1 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 5 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-11-30",
-  "pipeline_run_id": "20261130T080154+0000",
-  "digest_sha256": "e451544082e5576b73a5f08fcde2f54944049c41b90040c3f4062b7cdfc48957",
-  "duration_seconds": 65.458,
-  "confidence": 0.85,
+  "run_date_london": "2026-12-01",
+  "pipeline_run_id": "20261201T080150+0000",
+  "digest_sha256": "1b11bcfabe5922135eb783714ca5900ba4b60b3a5220ee0c0edacd7fa4a9085b",
+  "duration_seconds": 65.652,
+  "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 11,
+      "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Неправильное использование термина 'осуждена'.",
+      "problem": "Неверное использование термина 'обвиняется'.",
+      "risk": "legal",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 6,
+      "section": "Свежие новости",
+      "problem": "Неверное использование термина 'якобы изнасиловал'.",
       "risk": "legal",
       "suggested_action": "repair"
     },
     {
       "line_index": 15,
       "section": "Общественный транспорт сегодня",
-      "problem": "Дата закрытия трамвайных линий уже прошла.",
+      "problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
       "risk": "date",
       "suggested_action": "strip"
     },
     {
-      "line_index": 18,
+      "line_index": 16,
       "section": "Футбол",
-      "problem": "Неправильное указание тренера Манчестер Юнайтед.",
+      "problem": "Неверное имя тренера.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 19,
+      "line_index": 25,
       "section": "Городской радар",
-      "problem": "Неправильное использование термина 'руководит'.",
-      "risk": "factual",
+      "problem": "Текст содержит чувствительную информацию о преступлении, включая детали, которые могут быть травмирующими.",
+      "risk": "sensitive",
       "suggested_action": "repair"
     },
     {
       "line_index": 30,
-      "section": "IT и бизнес",
-      "problem": "География события не соответствует geo_scope.",
-      "risk": "geo",
-      "suggested_action": "strip"
+      "section": "Билеты / Ticket Radar",
+      "problem": "Дата события указана неверно.",
+      "risk": "date",
+      "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 11,
+      "line_index": 3,
       "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• 32-летняя Даниэль Маршалл была признана виновной в мошенничестве и получила пятилетний запрет на посещение Trafford Centre и всех магазинов M&S в Великобритании, что шокировало её семью.",
-      "reason": "Использование термина 'осуждена' может подразумевать вынесение приговора, что не соответствует фактам.",
+      "replacement_text": "• В Миншулл Стрит Королевском суде продолжается дело о предполагаемом изнасиловании жены мужчины, находившейся в бессознательном состоянии. Парамедик Джонатан Кирк, 43 года, обвиняется в соучастии с мужем женщины, который пригласил его в дом в Стокпорте 17 августа 2025 года, зная о состоянии жены.",
+      "reason": "Термин 'обвиняется' должен быть использован корректно в контексте судебного процесса.",
       "risk": "legal"
     },
     {
-      "line_index": 15,
+      "line_index": 6,
+      "section": "Свежие новости",
+      "action": "patch",
+      "replacement_text": "• На суде по делу о наркотическом изнасиловании жены, муж заявил, что гость, приглашенный им в дом, 'паниковал', когда его жена 'двинулась' во время предполагаемого насилия. Это произошло в Стокпорте, где обвиняемый, 28-летний Мохаммед Сабир, обвиняется в изнасиловании женщины, пока она спала. Мужчина утверждает, что Сабир 'вскочил с кровати', когда его жена проявила признаки сознания. Судебный процесс продолжается в Миншулл Стрит Королевском суде.",
+      "reason": "Термин 'якобы изнасиловал' должен быть заменен на 'обвиняется в изнасиловании' для корректности.",
+      "risk": "legal"
+    },
+    {
+      "line_index": 12,
       "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
-      "risk": "date",
+      "action": "keep",
+      "reason": "Информация актуальна и соответствует источнику.",
+      "risk": "factual",
       "replacement_text": ""
     },
     {
-      "line_index": 18,
+      "line_index": 13,
+      "section": "Общественный транспорт сегодня",
+      "action": "keep",
+      "reason": "Информация актуальна и соответствует источнику.",
+      "risk": "factual",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 14,
+      "section": "Общественный транспорт сегодня",
+      "action": "keep",
+      "reason": "Информация актуальна и соответствует источнику.",
+      "risk": "factual",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 16,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Манчестер Юнайтед возвращается к действиям в Премьер-лиге против Ньюкасла в среду, на фоне давления на тренера Эрика тен Хага после двух поражений подряд со счетом 0-4.",
-      "reason": "Неправильное указание тренера Манчестер Юнайтед. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+      "replacement_text": "• Бывший тренер Манчестер Юнайтед Майкл Каррик, уволенный после назначения Маурисио Почеттино, готовится занять пост главного тренера Блэкпула.",
+      "reason": "Неверное имя тренера: правильное имя - Майкл Каррик.",
       "risk": "factual"
     },
     {
-      "line_index": 19,
+      "line_index": 25,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Медсестра Мел Грэм, вернувшаяся из Газы, заявила, что оборудование в складе UK-Med в Дройлсдене крайне необходимо для полевого госпиталя, в котором она работает.",
-      "reason": "Мел Грэм не руководит полевым госпиталем, она работает там медсестрой.",
-      "risk": "factual"
+      "replacement_text": "• Мужчина из Стокпорта признал себя виновным в изнасиловании своей жены и других преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года.",
+      "reason": "Уменьшение травмирующих деталей в описании преступления.",
+      "risk": "sensitive"
     },
     {
       "line_index": 30,
-      "section": "IT и бизнес",
-      "action": "strip",
-      "reason": "Событие происходит в Стивенидже, Лондоне и Уотфорде, что не соответствует geo_scope GM.",
-      "risk": "geo",
-      "replacement_text": ""
+      "section": "Билеты / Ticket Radar",
+      "action": "patch",
+      "replacement_text": "• Mental Cruelty — 2 декабря, Manchester Academy. Билеты и время указаны на официальной странице.",
+      "reason": "Дата события должна быть 2 декабря 2026 года.",
+      "risk": "date"
     }
   ],
   "warnings": [
-    "Отсутствие блока 'Что важно сегодня' и 'Еда, открытия и рынки' снижает полноту выпуска.",
-    "Несколько строк в 'Свежие новости' и 'Городской радар' могут быть дублированы или слишком похожи по содержанию."
+    "judge reduce failed: parse_failed no parseable JSON"
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -103,12 +133,11 @@
       "Погода": 1,
       "Свежие новости": 9,
       "Общественный транспорт сегодня": 4,
-      "Футбол": 3,
-      "Городской радар": 9,
-      "IT и бизнес": 4,
-      "Дальние анонсы": 1,
-      "Билеты / Ticket Radar": 3,
-      "Крупные концерты вне GM": 2,
+      "Футбол": 2,
+      "Городской радар": 10,
+      "IT и бизнес": 2,
+      "Билеты / Ticket Radar": 6,
+      "Крупные концерты вне GM": 1,
       "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
@@ -116,44 +145,44 @@
       "Что важно сегодня": 0,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 9,
-      "Билеты / Ticket Radar": 3,
+      "Городской радар": 10,
+      "Билеты / Ticket Radar": 6,
       "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 0,
-      "Футбол": 3
+      "Футбол": 2
     },
-    "ticket_items": 6,
+    "ticket_items": 8,
     "core_items": 23,
     "writer_quality_counts": {
       "included_candidates": 38,
-      "rendered_candidates": 38,
+      "rendered_candidates": 37,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 0,
+      "dropped_low_quality": 1,
       "replaced_from_plan_backup": 0,
-      "removed_with_reason": 0
+      "removed_with_reason": 1
     },
     "source_health_counts": {
-      "ok": 98,
+      "ok": 105,
       "partial": 2,
-      "stale": 11,
-      "empty": 14,
-      "failed": 5,
-      "zero_yield": 72,
+      "stale": 4,
+      "empty": 11,
+      "failed": 9,
+      "zero_yield": 77,
       "no_contribution_breakdown": {
-        "fetch_failed": 5,
-        "all_rejected": 72,
-        "idle_no_items": 34
+        "fetch_failed": 9,
+        "all_rejected": 77,
+        "idle_no_items": 27
       },
       "zero_contribution_by_stage": {
-        "selected": 31,
-        "written": 41,
-        "parsed": 34,
-        "fetched": 5
+        "selected": 35,
+        "written": 42,
+        "parsed": 27,
+        "fetched": 9
       },
       "weekend_source_coverage_incidents": 61
     },
@@ -161,22 +190,22 @@
       "Что важно сегодня: 0 item(s), emergency floor 3",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 5"
+      "source failures: 9"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 18 has unchecked number/date token(s): 0, 4"
+      "patch for line 3 has unchecked number/date token(s): 17, 2025, 43"
     ],
     "can_apply_actions": true,
-    "action_count": 5
+    "action_count": 8
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 38,
-    "matched_lines": 38,
-    "applicable_lines": 2,
+    "checked_lines": 37,
+    "matched_lines": 37,
+    "applicable_lines": 6,
     "unmatched_lines": 0,
     "critical_omission_count": 0,
     "critical_omissions": [],
@@ -189,48 +218,171 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 4,
-    "attempted": 1,
-    "applied": 1,
-    "model_patch_applied": 0,
+    "requested": 9,
+    "attempted": 5,
+    "applied": 5,
+    "model_patch_applied": 1,
     "deterministic_rewrite_used": 0,
     "reserve_replacement_used": 0,
-    "stripped": 1,
+    "stripped": 4,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 4,
-    "resolved_in_place": 3,
+    "resolved": 7,
+    "resolved_in_place": 5,
     "resolved_by_replacement": 0,
-    "resolved_by_removal": 1,
+    "resolved_by_removal": 2,
     "fact_lock_rejected": 0,
-    "enrich_attempted": 4,
+    "enrich_attempted": 6,
     "post_check_errors": [],
-    "geo_contract_rejected": [
-      {
-        "line_index": 30,
-        "section": "IT и бизнес",
-        "geo_scope": "gm",
-        "reason": "Событие происходит в Стивенидже, Лондоне и Уотфорде, что не соответствует geo_scope GM.",
-        "gm_anchor_present": true
-      }
-    ],
+    "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 11,
+        "line_index": 3,
         "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Использование термина 'осуждена' может подразумевать вынесение приговора, что не соответствует фактам.",
+        "reason": "Термин 'обвиняется' должен быть использован корректно в контексте судебного процесса.",
         "risk": "legal",
         "critical_error": true,
-        "critical_problem": "Неправильное использование термина 'осуждена'.",
+        "critical_problem": "Неверное использование термина 'обвиняется'.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-09",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-family-woman-32-banned-trafford-34984157-bc8304c9455c",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/family-woman-32-banned-trafford-34984157",
-        "original_html": "• 32-летняя Даниэль Маршалл была осуждена за мошенничество и получила пятилетний запрет на посещение Trafford Centre и всех магазинов M&S в Великобритании, что шокировало её семью. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/family-woman-32-banned-trafford-34984157\">MEN Latest News</a>",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-that-mad-what-paramedic-said-34988118-4c974babf81f",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/that-mad-what-paramedic-said-34988118",
+        "original_html": "• В Миншулл Стрит Королевском суде продолжается дело о предполагаемом изнасиловании жены мужчины, находившейся в бессознательном состоянии. Парамедик Джонатан Кирк, 43 года, обвиняется в соучастии с мужем женщины, который пригласил его в дом в Стокпорте 17 августа 2025 года, зная о состоянии жены. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/that-mad-what-paramedic-said-34988118\">MEN Latest News</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 6,
+        "section": "Свежие новости",
+        "requested_action": "patch",
+        "reason": "Термин 'якобы изнасиловал' должен быть заменен на 'обвиняется в изнасиловании' для корректности.",
+        "risk": "legal",
+        "critical_error": true,
+        "critical_problem": "Неверное использование термина 'якобы изнасиловал'.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "last_24h-04",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-husband-who-drugged-raped-wife-34986799-bace9900ca3e",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-raped-wife-34986799",
+        "original_html": "• На суде по делу о наркотическом изнасиловании жены, муж заявил, что гость, приглашенный им в дом, 'паниковал', когда его жена 'двинулась' во время предполагаемого насилия. Это произошло в Стокпорте, где обвиняемый, 28-летний Мохаммед Сабир, якобы изнасиловал женщину, пока она спала. Мужчина утверждает, что Сабир 'вскочил с кровати', когда его жена проявила признаки сознания. Судебный процесс продолжается в Миншулл Стрит Королевском суде. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-raped-wife-34986799\">MEN Latest News</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-passengers-urged-leave-34984666-44bfc1a11e8d",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-passengers-urged-leave-34984666",
+        "original_html": "• National Rail: пассажиров аэропорта Манчестера призывают \"заложить больше времени\" на поездки в связи с закрытием железнодорожной станции 6 декабря 2026 года для проведения работ по модернизации. Поезда не будут курсировать между Manchester Piccadilly и аэропортом Манчестера. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-passengers-urged-leave-34984666\">MEN</a>",
+        "keep_rejected": "known_factual_error",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 13,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-02",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-seriously-hurt-incident-train-34985743-e328e837528e",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/man-seriously-hurt-incident-train-34985743",
+        "original_html": "• National Rail: мужчина серьезно пострадал на железнодорожных путях между Манчестером и Ливерпулем в субботу, 28 ноября 2026 года, в результате чего были остановлены поезда между станциями Manchester Oxford Road и Liverpool Lime Street до 12:30. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/man-seriously-hurt-incident-train-34985743\">MEN Latest News</a>",
+        "keep_rejected": "known_factual_error",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-urgent-do-not-travel-warning-34984057-0c7c91fb0969",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/urgent-do-not-travel-warning-34984057",
+        "original_html": "• TransPennine Express выпустила срочное предупреждение \"не путешествовать\" для маршрутов на север от Престона с 14:00 30 ноября 2026 года из-за ожидаемых сильных дождей и значительных сбоев в движении. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/urgent-do-not-travel-warning-34984057\">MEN</a>",
+        "keep_rejected": "known_factual_error",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "requested_action": "patch",
+        "reason": "Неверное имя тренера: правильное имя - Майкл Каррик.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Неверное имя тренера.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-pochettino-carrick-sacked-34989058-dff34f32af9c",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-pochettino-carrick-sacked-34989058",
+        "original_html": "• Бывший тренер Манчестер Юнайтед Трэвис Биньон, уволенный после назначения Маурисио Почеттино, готовится занять пост главного тренера Блэкпула. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-pochettino-carrick-sacked-34989058\">MEN Manchester United</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 25,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Уменьшение травмирующих деталей в описании преступления.",
+        "risk": "sensitive",
+        "critical_error": true,
+        "critical_problem": "Текст содержит чувствительную информацию о преступлении, включая детали, которые могут быть травмирующими.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "city_watch-08",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-11-23-court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games-e45d197c037a",
+        "original_url_identity": "itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games",
+        "original_html": "• Мужчина из Стокпорта, который более 20 лет подсыпал наркотики и изнасиловал свою жену, размещал объявления в интернете с предложением 'дополнительных развлечений'. Он признал себя виновным в нескольких преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года. <a href=\"https://itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games\">ITV Granada Greater Manchester</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 30,
+        "section": "Билеты / Ticket Radar",
+        "requested_action": "patch",
+        "reason": "Дата события должна быть 2 декабря 2026 года.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события указана неверно.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "ticket_radar-01",
+        "candidate_fingerprint": "event-event-mental-cruelty-2nd-december-2026-2026-12-02-manchester-academy-9f962d19f576",
+        "original_url_identity": "manchesteracademy.net/order/gateway/13380556/mental-cruelty-manchester-academy-3-2026-12-02-19-00-00",
+        "original_html": "• <b>Mental Cruelty</b> — 2 декабря, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13380556/mental-cruelty-manchester-academy-3-2026-12-02-19-00-00\">Manchester Academy</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       },
@@ -238,10 +390,10 @@
         "line_index": 15,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
+        "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата закрытия трамвайных линий уже прошла.",
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
@@ -252,63 +404,27 @@
         "backup_outcome": "no_eligible_backup",
         "removal_reason": "fact_lock_failed",
         "post_check_passed": true
-      },
-      {
-        "line_index": 18,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Неправильное указание тренера Манчестер Юнайтед. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Неправильное указание тренера Манчестер Юнайтед.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-news-live-updates-34982502-21be7c4d9334",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-news-live-updates-34982502",
-        "original_html": "• Манчестер Юнайтед возвращается к действиям в Премьер-лиге против Ньюкасла в среду, на фоне давления на тренера Маурисио Почеттино после двух поражений подряд со счетом 0-4. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-news-live-updates-34982502\">MEN Manchester United</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 19,
-        "section": "Городской радар",
-        "requested_action": "patch",
-        "reason": "Мел Грэм не руководит полевым госпиталем, она работает там медсестрой.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Неправильное использование термина 'руководит'.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "city_watch-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c9p83zm4vpz6o-ca6dda11f6f5",
-        "original_url_identity": "bbc.com/news/articles/c9p83zm4vpz6o",
-        "original_html": "• Медсестра Мел Грэм, вернувшаяся из Газы, заявила, что оборудование в складе UK-Med в Дройлсдене крайне необходимо для полевого госпиталя, которым она руководит. Манчестерская благотворительная организация получила 14 миллионов фунтов стерлингов для работы в Газе в рамках ранее объявленного пакета помощи от правительства Великобритании на сумму 88 миллионов фунтов стерлингов. <a href=\"https://bbc.co.uk/news/articles/c9p83zm4vpz6o\">BBC Manchester</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::использование термина 'осуждена' может подразумевать вынесение приговора, что не соответствует фактам.",
+        "group_key": "свежие новости::термин 'обвиняется' должен быть использован корректно в контексте судебного процесса.",
         "actions": [
           {
-            "line_index": 11,
+            "line_index": 3,
             "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Использование термина 'осуждена' может подразумевать вынесение приговора, что не соответствует фактам.",
+            "reason": "Термин 'обвиняется' должен быть использован корректно в контексте судебного процесса.",
             "risk": "legal",
             "critical_error": true,
-            "critical_problem": "Неправильное использование термина 'осуждена'.",
+            "critical_problem": "Неверное использование термина 'обвиняется'.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-09",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-family-woman-32-banned-trafford-34984157-bc8304c9455c",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/family-woman-32-banned-trafford-34984157",
-            "original_html": "• 32-летняя Даниэль Маршалл была осуждена за мошенничество и получила пятилетний запрет на посещение Trafford Centre и всех магазинов M&S в Великобритании, что шокировало её семью. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/family-woman-32-banned-trafford-34984157\">MEN Latest News</a>",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-that-mad-what-paramedic-said-34988118-4c974babf81f",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/that-mad-what-paramedic-said-34988118",
+            "original_html": "• В Миншулл Стрит Королевском суде продолжается дело о предполагаемом изнасиловании жены мужчины, находившейся в бессознательном состоянии. Парамедик Джонатан Кирк, 43 года, обвиняется в соучастии с мужем женщины, который пригласил его в дом в Стокпорте 17 августа 2025 года, зная о состоянии жены. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/that-mad-what-paramedic-said-34988118\">MEN Latest News</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -316,7 +432,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 11,
+            "line_index": 3,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -324,16 +440,227 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий уже прошла, информация не актуальна.",
+        "group_key": "свежие новости::термин 'якобы изнасиловал' должен быть заменен на 'обвиняется в изнасиловании' для корректности.",
+        "actions": [
+          {
+            "line_index": 6,
+            "section": "Свежие новости",
+            "requested_action": "patch",
+            "reason": "Термин 'якобы изнасиловал' должен быть заменен на 'обвиняется в изнасиловании' для корректности.",
+            "risk": "legal",
+            "critical_error": true,
+            "critical_problem": "Неверное использование термина 'якобы изнасиловал'.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "last_24h-04",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-husband-who-drugged-raped-wife-34986799-bace9900ca3e",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-raped-wife-34986799",
+            "original_html": "• На суде по делу о наркотическом изнасиловании жены, муж заявил, что гость, приглашенный им в дом, 'паниковал', когда его жена 'двинулась' во время предполагаемого насилия. Это произошло в Стокпорте, где обвиняемый, 28-летний Мохаммед Сабир, якобы изнасиловал женщину, пока она спала. Мужчина утверждает, что Сабир 'вскочил с кровати', когда его жена проявила признаки сознания. Судебный процесс продолжается в Миншулл Стрит Королевском суде. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-raped-wife-34986799\">MEN Latest News</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 6,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::информация актуальна и соответствует источнику.",
+        "actions": [
+          {
+            "line_index": 12,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "keep",
+            "reason": "Информация актуальна и соответствует источнику.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-passengers-urged-leave-34984666-44bfc1a11e8d",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-passengers-urged-leave-34984666",
+            "original_html": "• National Rail: пассажиров аэропорта Манчестера призывают \"заложить больше времени\" на поездки в связи с закрытием железнодорожной станции 6 декабря 2026 года для проведения работ по модернизации. Поезда не будут курсировать между Manchester Piccadilly и аэропортом Манчестера. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-passengers-urged-leave-34984666\">MEN</a>",
+            "keep_rejected": "known_factual_error",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          },
+          {
+            "line_index": 13,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "keep",
+            "reason": "Информация актуальна и соответствует источнику.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-seriously-hurt-incident-train-34985743-e328e837528e",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/man-seriously-hurt-incident-train-34985743",
+            "original_html": "• National Rail: мужчина серьезно пострадал на железнодорожных путях между Манчестером и Ливерпулем в субботу, 28 ноября 2026 года, в результате чего были остановлены поезда между станциями Manchester Oxford Road и Liverpool Lime Street до 12:30. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/man-seriously-hurt-incident-train-34985743\">MEN Latest News</a>",
+            "keep_rejected": "known_factual_error",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          },
+          {
+            "line_index": 14,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "keep",
+            "reason": "Информация актуальна и соответствует источнику.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-urgent-do-not-travel-warning-34984057-0c7c91fb0969",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/urgent-do-not-travel-warning-34984057",
+            "original_html": "• TransPennine Express выпустила срочное предупреждение \"не путешествовать\" для маршрутов на север от Престона с 14:00 30 ноября 2026 года из-за ожидаемых сильных дождей и значительных сбоев в движении. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/urgent-do-not-travel-warning-34984057\">MEN</a>",
+            "keep_rejected": "known_factual_error",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 12,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "line_index": 13,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "line_index": 14,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::неверное имя тренера: правильное имя - майкл каррик.",
+        "actions": [
+          {
+            "line_index": 16,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Неверное имя тренера: правильное имя - Майкл Каррик.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Неверное имя тренера.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-pochettino-carrick-sacked-34989058-dff34f32af9c",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-pochettino-carrick-sacked-34989058",
+            "original_html": "• Бывший тренер Манчестер Юнайтед Трэвис Биньон, уволенный после назначения Маурисио Почеттино, готовится занять пост главного тренера Блэкпула. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-pochettino-carrick-sacked-34989058\">MEN Manchester United</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 16,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::уменьшение травмирующих деталей в описании преступления.",
+        "actions": [
+          {
+            "line_index": 25,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Уменьшение травмирующих деталей в описании преступления.",
+            "risk": "sensitive",
+            "critical_error": true,
+            "critical_problem": "Текст содержит чувствительную информацию о преступлении, включая детали, которые могут быть травмирующими.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "city_watch-08",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-11-23-court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games-e45d197c037a",
+            "original_url_identity": "itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games",
+            "original_html": "• Мужчина из Стокпорта, который более 20 лет подсыпал наркотики и изнасиловал свою жену, размещал объявления в интернете с предложением 'дополнительных развлечений'. Он признал себя виновным в нескольких преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года. <a href=\"https://itv.com/news/granada/2026-11-23/court-hears-drug-rape-husband-advertised-online-wanting-extra-fun-and-games\">ITV Granada Greater Manchester</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 25,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "билеты / ticket radar::дата события должна быть 2 декабря 2026 года.",
+        "actions": [
+          {
+            "line_index": 30,
+            "section": "Билеты / Ticket Radar",
+            "requested_action": "patch",
+            "reason": "Дата события должна быть 2 декабря 2026 года.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата события указана неверно.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "ticket_radar-01",
+            "candidate_fingerprint": "event-event-mental-cruelty-2nd-december-2026-2026-12-02-manchester-academy-9f962d19f576",
+            "original_url_identity": "manchesteracademy.net/order/gateway/13380556/mental-cruelty-manchester-academy-3-2026-12-02-19-00-00",
+            "original_html": "• <b>Mental Cruelty</b> — 2 декабря, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13380556/mental-cruelty-manchester-academy-3-2026-12-02-19-00-00\">Manchester Academy</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 30,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
         "actions": [
           {
             "line_index": 15,
             "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
+            "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата закрытия трамвайных линий уже прошла.",
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
@@ -355,70 +682,6 @@
           }
         ],
         "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::неправильное указание тренера манчестер юнайтед. маурисио почеттино не является тренером манчестер юнайтед.",
-        "actions": [
-          {
-            "line_index": 18,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Неправильное указание тренера Манчестер Юнайтед. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Неправильное указание тренера Манчестер Юнайтед.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-news-live-updates-34982502-21be7c4d9334",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-news-live-updates-34982502",
-            "original_html": "• Манчестер Юнайтед возвращается к действиям в Премьер-лиге против Ньюкасла в среду, на фоне давления на тренера Маурисио Почеттино после двух поражений подряд со счетом 0-4. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-news-live-updates-34982502\">MEN Manchester United</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 18,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::мел грэм не руководит полевым госпиталем, она работает там медсестрой.",
-        "actions": [
-          {
-            "line_index": 19,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Мел Грэм не руководит полевым госпиталем, она работает там медсестрой.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Неправильное использование термина 'руководит'.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "city_watch-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c9p83zm4vpz6o-ca6dda11f6f5",
-            "original_url_identity": "bbc.com/news/articles/c9p83zm4vpz6o",
-            "original_html": "• Медсестра Мел Грэм, вернувшаяся из Газы, заявила, что оборудование в складе UK-Med в Дройлсдене крайне необходимо для полевого госпиталя, которым она руководит. Манчестерская благотворительная организация получила 14 миллионов фунтов стерлингов для работы в Газе в рамках ранее объявленного пакета помощи от правительства Великобритании на сумму 88 миллионов фунтов стерлингов. <a href=\"https://bbc.co.uk/news/articles/c9p83zm4vpz6o\">BBC Manchester</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 19,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
       }
     ],
     "refetch": {
@@ -428,14 +691,15 @@
       "empty_or_not_better": 0,
       "skipped": 0
     },
-    "enrich_improved": 4,
-    "false_positive_existing_fact": 3,
-    "no_eligible_backup": 1,
+    "enrich_improved": 6,
+    "false_positive_existing_fact": 4,
+    "deterministic_rewrite_rejected": 3,
+    "no_eligible_backup": 4,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 37,
-      "matched_lines": 37,
-      "applicable_lines": 2,
+      "checked_lines": 33,
+      "matched_lines": 33,
+      "applicable_lines": 6,
       "unmatched_lines": 0,
       "critical_omission_count": 0,
       "critical_omissions": [],
@@ -447,103 +711,132 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 37,
-      "resolved_in_place": 37,
+      "checked_lines": 33,
+      "resolved_in_place": 33,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Строка соответствует требованиям: событие в GM, информация актуальна и соответствует источнику.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправление необходимо для корректного юридического описания статуса дела.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в указан",
+  "notes": "Строка соответствует всем требованиям, включая географию и фактическую точность.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправления необходимы для корректного использования юридических терминов в контексте судебных процессов.; Строка о закрытии трамвайных линий содержит устаревшую информацию и",
   "raw": {
     "decision": "repair_required",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 11,
+        "line_index": 3,
         "section": "Свежие новости",
-        "problem": "Неправильное использование термина 'осуждена'.",
+        "problem": "Неверное использование термина 'обвиняется'.",
+        "risk": "legal",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 6,
+        "section": "Свежие новости",
+        "problem": "Неверное использование термина 'якобы изнасиловал'.",
         "risk": "legal",
         "suggested_action": "repair"
       },
       {
         "line_index": 15,
         "section": "Общественный транспорт сегодня",
-        "problem": "Дата закрытия трамвайных линий уже прошла.",
+        "problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
         "risk": "date",
         "suggested_action": "strip"
       },
       {
-        "line_index": 18,
+        "line_index": 16,
         "section": "Футбол",
-        "problem": "Неправильное указание тренера Манчестер Юнайтед.",
+        "problem": "Неверное имя тренера.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 19,
+        "line_index": 25,
         "section": "Городской радар",
-        "problem": "Неправильное использование термина 'руководит'.",
-        "risk": "factual",
+        "problem": "Текст содержит чувствительную информацию о преступлении, включая детали, которые могут быть травмирующими.",
+        "risk": "sensitive",
         "suggested_action": "repair"
       },
       {
         "line_index": 30,
-        "section": "IT и бизнес",
-        "problem": "География события не соответствует geo_scope.",
-        "risk": "geo",
-        "suggested_action": "strip"
+        "section": "Билеты / Ticket Radar",
+        "problem": "Дата события указана неверно.",
+        "risk": "date",
+        "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 11,
+        "line_index": 3,
         "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• 32-летняя Даниэль Маршалл была признана виновной в мошенничестве и получила пятилетний запрет на посещение Trafford Centre и всех магазинов M&S в Великобритании, что шокировало её семью.",
-        "reason": "Использование термина 'осуждена' может подразумевать вынесение приговора, что не соответствует фактам.",
+        "replacement_text": "• В Миншулл Стрит Королевском суде продолжается дело о предполагаемом изнасиловании жены мужчины, находившейся в бессознательном состоянии. Парамедик Джонатан Кирк, 43 года, обвиняется в соучастии с мужем женщины, который пригласил его в дом в Стокпорте 17 августа 2025 года, зная о состоянии жены.",
+        "reason": "Термин 'обвиняется' должен быть использован корректно в контексте судебного процесса.",
         "risk": "legal"
       },
       {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Дата закрытия трамвайных линий уже прошла, информация не актуальна.",
-        "risk": "date"
+        "line_index": 6,
+        "section": "Свежие новости",
+        "action": "patch",
+        "replacement_text": "• На суде по делу о наркотическом изнасиловании жены, муж заявил, что гость, приглашенный им в дом, 'паниковал', когда его жена 'двинулась' во время предполагаемого насилия. Это произошло в Стокпорте, где обвиняемый, 28-летний Мохаммед Сабир, обвиняется в изнасиловании женщины, пока она спала. Мужчина утверждает, что Сабир 'вскочил с кровати', когда его жена проявила признаки сознания. Судебный процесс продолжается в Миншулл Стрит Королевском суде.",
+        "reason": "Термин 'якобы изнасиловал' должен быть заменен на 'обвиняется в изнасиловании' для корректности.",
+        "risk": "legal"
       },
       {
-        "line_index": 18,
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 13,
+        "section": "Общественный транспорт сегодня",
+        "action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "action": "keep",
+        "reason": "Информация актуальна и соответствует источнику.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 16,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Манчестер Юнайтед возвращается к действиям в Премьер-лиге против Ньюкасла в среду, на фоне давления на тренера Эрика тен Хага после двух поражений подряд со счетом 0-4.",
-        "reason": "Неправильное указание тренера Манчестер Юнайтед. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+        "replacement_text": "• Бывший тренер Манчестер Юнайтед Майкл Каррик, уволенный после назначения Маурисио Почеттино, готовится занять пост главного тренера Блэкпула.",
+        "reason": "Неверное имя тренера: правильное имя - Майкл Каррик.",
         "risk": "factual"
       },
       {
-        "line_index": 19,
+        "line_index": 25,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Медсестра Мел Грэм, вернувшаяся из Газы, заявила, что оборудование в складе UK-Med в Дройлсдене крайне необходимо для полевого госпиталя, в котором она работает.",
-        "reason": "Мел Грэм не руководит полевым госпиталем, она работает там медсестрой.",
-        "risk": "factual"
+        "replacement_text": "• Мужчина из Стокпорта признал себя виновным в изнасиловании своей жены и других преступлениях, начиная с 2004 года. Судебное заседание прошло 23 ноября 2026 года.",
+        "reason": "Уменьшение травмирующих деталей в описании преступления.",
+        "risk": "sensitive"
       },
       {
         "line_index": 30,
-        "section": "IT и бизнес",
-        "action": "strip",
-        "reason": "Событие происходит в Стивенидже, Лондоне и Уотфорде, что не соответствует geo_scope GM.",
-        "risk": "geo"
+        "section": "Билеты / Ticket Radar",
+        "action": "patch",
+        "replacement_text": "• Mental Cruelty — 2 декабря, Manchester Academy. Билеты и время указаны на официальной странице.",
+        "reason": "Дата события должна быть 2 декабря 2026 года.",
+        "risk": "date"
       }
     ],
     "warnings": [
-      "Отсутствие блока 'Что важно сегодня' и 'Еда, открытия и рынки' снижает полноту выпуска.",
-      "Несколько строк в 'Свежие новости' и 'Городской радар' могут быть дублированы или слишком похожи по содержанию."
+      "judge reduce failed: parse_failed no parseable JSON"
     ],
-    "notes": "Строка соответствует требованиям: событие в GM, информация актуальна и соответствует источнику.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправление необходимо для корректного юридического описания статуса дела.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в указан",
+    "notes": "Строка соответствует всем требованиям, включая географию и фактическую точность.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправления необходимы для корректного использования юридических терминов в контексте судебных процессов.; Строка о закрытии трамвайных линий содержит устаревшую информацию и",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "ok",
-      "chunk_count": 11,
+      "status": "partial",
+      "chunk_count": 10,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -561,8 +854,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2776,
-          "duration_seconds": 1.249
+          "estimated_tokens": 2761,
+          "duration_seconds": 2.261
         },
         {
           "chunk_id": "chunk-02",
@@ -579,8 +872,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2489,
-          "duration_seconds": 1.199
+          "estimated_tokens": 2487,
+          "duration_seconds": 3.051
         },
         {
           "chunk_id": "chunk-03",
@@ -593,12 +886,12 @@
             "Свежие новости"
           ],
           "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "critical_error_count": 2,
+          "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7297,
-          "duration_seconds": 3.018
+          "estimated_tokens": 7198,
+          "duration_seconds": 7.596
         },
         {
           "chunk_id": "chunk-04",
@@ -612,18 +905,18 @@
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
-          "action_count": 1,
+          "action_count": 3,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4198,
-          "duration_seconds": 2.017
+          "estimated_tokens": 4468,
+          "duration_seconds": 3.949
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
             16,
-            18
+            17
           ],
           "sections": [
             "Футбол"
@@ -633,14 +926,14 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3652,
-          "duration_seconds": 2.439
+          "estimated_tokens": 3153,
+          "duration_seconds": 3.113
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            19,
+            18,
             27
           ],
           "sections": [
@@ -651,69 +944,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6767,
-          "duration_seconds": 2.471
+          "estimated_tokens": 7340,
+          "duration_seconds": 3.329
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
             28,
-            31
+            29
           ],
           "sections": [
             "IT и бизнес"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3162,
+          "duration_seconds": 2.821
+        },
+        {
+          "chunk_id": "chunk-08",
+          "status": "ok",
+          "line_range": [
+            30,
+            35
+          ],
+          "sections": [
+            "Билеты / Ticket Radar"
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4135,
-          "duration_seconds": 37.23
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            32,
-            32
-          ],
-          "sections": [
-            "Дальние анонсы"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2702,
-          "duration_seconds": 3.896
+          "estimated_tokens": 5613,
+          "duration_seconds": 26.846
         },
         {
           "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            33,
-            35
-          ],
-          "sections": [
-            "Билеты / Ticket Radar"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3835,
-          "duration_seconds": 24.037
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
             36,
-            37
+            36
           ],
           "sections": [
             "Крупные концерты вне GM"
@@ -723,15 +998,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3236,
-          "duration_seconds": 7.033
+          "estimated_tokens": 2694,
+          "duration_seconds": 6.475
         },
         {
-          "chunk_id": "chunk-11",
+          "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            38,
-            38
+            37,
+            37
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -741,22 +1016,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2778,
-          "duration_seconds": 6.006
+          "estimated_tokens": 2767,
+          "duration_seconds": 11.748
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "ok",
+        "status": "parse_failed",
         "line_range": [],
         "sections": [],
-        "decision": "warn",
+        "decision": "",
         "critical_error_count": 0,
         "action_count": 0,
-        "warning_count": 2,
-        "error": "",
-        "estimated_tokens": 10248,
-        "duration_seconds": 22.826
+        "warning_count": 0,
+        "error": "no parseable JSON",
+        "estimated_tokens": 10221,
+        "duration_seconds": 27.74
       },
       "max_workers": 3,
       "chunk_line_target": 12,
