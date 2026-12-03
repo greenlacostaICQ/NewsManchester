@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_date_london": "2026-12-02",
-  "created_at_london": "2026-12-02T08:16:01.239557+00:00",
+  "run_date_london": "2026-12-03",
+  "created_at_london": "2026-12-03T08:17:03.605560+00:00",
   "policy": "Every candidate must have selected / reserve / needs_enrichment / drop. Pending dedupe is not a valid final state.",
   "totals": {
-    "selected": 649,
-    "reserve": 81,
+    "selected": 640,
+    "reserve": 93,
     "needs_enrichment": 0,
-    "drop": 627,
+    "drop": 639,
     "pending": 0
   },
   "pending_dedupe_left": [],
@@ -21,14 +21,66 @@
       "drop": 0,
       "examples": []
     },
+    "transport": {
+      "heading": "Общественный транспорт сегодня",
+      "total": 13,
+      "selected": 7,
+      "reserve": 1,
+      "needs_enrichment": 0,
+      "drop": 5,
+      "examples": [
+        {
+          "verdict": "drop",
+          "title": "Manchester Piccadilly and Stockport trains disrupted by broken rail",
+          "source_label": "BBC Manchester",
+          "reason": "Transport: тот же участок и период уже закрыт официальным пассажирским статусом (airport, piccadilly, stockport); самостоятельного воздействия у материала нет."
+        },
+        {
+          "verdict": "drop",
+          "title": "Trains cancelled 'all day'",
+          "source_label": "MEN",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: corrected section routing before translation (section_routing:transport). | Validator: transport alert has no Greater Manchester journey anchor."
+        },
+        {
+          "verdict": "drop",
+          "title": "Salford neighbourhood could soon get a new all-day booze shop - but not everyone is keen",
+          "source_label": "MEN Latest News",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: corrected section routing before translation (section_routing:transport). | Validator: evidence_text contains paywall stub markers, full text not accessible."
+        },
+        {
+          "verdict": "drop",
+          "title": "Kimpton Clocktower Hotel to host alternative Winter Market celebrating Manchester's underground creative scene",
+          "source_label": "About Manchester News",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: corrected section routing before translation (section_routing:transport). | Validator: transport item has no passenger movement impact and cannot be shown in Transport or borrowed by another public block."
+        },
+        {
+          "verdict": "reserve",
+          "title": "Location rail disruption",
+          "source_label": "TfGM",
+          "reason": "Held as same-block backup for recovery."
+        },
+        {
+          "verdict": "drop",
+          "title": "Failsworth Tram Stop - Lifts out of service",
+          "source_label": "TfGM",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+        }
+      ]
+    },
     "last_24h": {
       "heading": "Свежие новости",
-      "total": 95,
-      "selected": 29,
-      "reserve": 4,
+      "total": 101,
+      "selected": 32,
+      "reserve": 3,
       "needs_enrichment": 0,
-      "drop": 62,
+      "drop": 66,
       "examples": [
+        {
+          "verdict": "reserve",
+          "title": "Man, 95, dubbed UK's oldest pub landlord dies",
+          "source_label": "BBC Manchester",
+          "reason": "Held as same-block backup for recovery."
+        },
         {
           "verdict": "drop",
           "title": "Tenant 'shocked' by state of flat in Bury house swap",
@@ -37,27 +89,55 @@
         },
         {
           "verdict": "drop",
-          "title": "Stockport drug rape husband tells jury he has ruined his life",
-          "source_label": "BBC Manchester",
+          "title": "Manchester Piccadilly and Stockport trains disrupted by broken rail",
+          "source_label": "BBC Manchester Web",
           "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
         },
+        {
+          "verdict": "drop",
+          "title": "New high street crime unit launches in Manchester crackdown",
+          "source_label": "BBC Manchester Web",
+          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Healthy to disagree, unfairly sacked equality manager says",
+          "source_label": "BBC Manchester Web",
+          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Nursery CCTV pilot to begin next year as part of broader safeguarding reforms",
+          "source_label": "BBC Manchester Web",
+          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Drug rape husband went down 'dark path' but always loved family, jury told",
+          "source_label": "BBC Manchester Web",
+          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Man, 95, dubbed UK's oldest pub landlord dies",
+          "source_label": "BBC Manchester Web",
+          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+        }
+      ]
+    },
+    "city_watch": {
+      "heading": "Городской радар",
+      "total": 63,
+      "selected": 17,
+      "reserve": 19,
+      "needs_enrichment": 0,
+      "drop": 27,
+      "examples": [
         {
           "verdict": "reserve",
-          "title": "Lucy Harrison: UK 'cannot direct' US authorities on shooting case",
+          "title": "Russell T Davies on It's A Sin's Manchester stage adaptation",
           "source_label": "BBC Manchester",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "drop",
-          "title": "Tenant 'shocked' by state of flat in Bury house swap",
-          "source_label": "BBC Manchester Web",
-          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
-        },
-        {
-          "verdict": "drop",
-          "title": "Stockport drug rape husband tells jury he has ruined his life",
-          "source_label": "BBC Manchester Web",
-          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
         },
         {
           "verdict": "drop",
@@ -67,55 +147,15 @@
         },
         {
           "verdict": "drop",
-          "title": "Lucy Harrison: UK 'cannot direct' US authorities on shooting case",
-          "source_label": "BBC Manchester Web",
-          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
-        },
-        {
-          "verdict": "drop",
           "title": "Woman left homeless after partner died backs law for unmarried couples",
           "source_label": "BBC Manchester Web",
           "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
-        }
-      ]
-    },
-    "city_watch": {
-      "heading": "Городской радар",
-      "total": 61,
-      "selected": 26,
-      "reserve": 16,
-      "needs_enrichment": 0,
-      "drop": 19,
-      "examples": [
-        {
-          "verdict": "drop",
-          "title": "Ricky Hatton's son Campbell calls for more mental health support",
-          "source_label": "BBC Manchester",
-          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: previous publication found on 2026-12-01; plan-digest will make the final repeat decision (provisional=exact_fingerprint_already_published, anchor=none, ttl=3d). | Validator: editorial_contract rejected item (story_type=incident, anchor=none, tier=filler)."
         },
         {
           "verdict": "drop",
-          "title": "Driver injured after car plunges off Greater Manchester motorway",
-          "source_label": "BBC Manchester Web",
-          "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
-        },
-        {
-          "verdict": "reserve",
-          "title": "What's next for Whistl as it's banned from using its trucks at ‘not fit for purpose' Astley warehouse centre?",
+          "title": "A wrecking ball or much-needed reform? Headteachers on Andy Burnham's curriculum overhaul",
           "source_label": "MEN Latest News",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "drop",
-          "title": "What's next for Whistl as it's banned from using its trucks at ‘not fit for purpose' Astley warehouse centre?",
-          "source_label": "MEN News Sitemap",
-          "reason": "Cheap pre-enrich duplicate remains suppressed after history checks."
-        },
-        {
-          "verdict": "reserve",
-          "title": "Footage shows moments after Tesla smashed through M602 barrier and drops onto road below",
-          "source_label": "MEN News Sitemap",
-          "reason": "Board rejected: duplicate"
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: optional editorial_contract item demoted out of top news sections. | Validator: evidence_text contains paywall stub markers, full text not accessible."
         },
         {
           "verdict": "drop",
@@ -134,83 +174,49 @@
           "title": "Fourth person arrested over damage to multiple occupation houses across Greater Manchester",
           "source_label": "ITV Granada Greater Manchester",
           "reason": "Held as same-block backup for recovery."
+        },
+        {
+          "verdict": "reserve",
+          "title": "Upskirting supply teacher who 'abused' trust in Manchester jailed for six years",
+          "source_label": "ITV Granada Greater Manchester",
+          "reason": "Held as same-block backup for recovery."
         }
       ]
     },
     "today_focus": {
       "heading": "Что важно сегодня",
-      "total": 1,
-      "selected": 1,
+      "total": 2,
+      "selected": 2,
       "reserve": 0,
       "needs_enrichment": 0,
       "drop": 0,
       "examples": []
     },
-    "transport": {
-      "heading": "Общественный транспорт сегодня",
-      "total": 7,
-      "selected": 1,
-      "reserve": 4,
-      "needs_enrichment": 0,
-      "drop": 2,
-      "examples": [
-        {
-          "verdict": "reserve",
-          "title": "The changes locals fear will 'kill Ramsbottom'",
-          "source_label": "MEN",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "drop",
-          "title": "Manchester tram lines to close for two weeks for engineering work",
-          "source_label": "ITV Granada Greater Manchester",
-          "reason": "Curator drop: Старое сообщение о закрытии трамвайных линий без актуальных деталей."
-        },
-        {
-          "verdict": "reserve",
-          "title": "Cherry Lane, Sale - Bus Stop Closure",
-          "source_label": "TfGM",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "reserve",
-          "title": "Oak Lane, Whitefield - Bus Stop Closure",
-          "source_label": "TfGM",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "drop",
-          "title": "Trent Road, Shaw - Roadworks",
-          "source_label": "TfGM",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "reserve",
-          "title": "Church Street, Hadfield - Roadworks",
-          "source_label": "TfGM",
-          "reason": "Held as same-block backup for recovery."
-        }
-      ]
-    },
     "tech_business": {
       "heading": "IT и бизнес",
-      "total": 18,
-      "selected": 11,
+      "total": 15,
+      "selected": 8,
       "reserve": 2,
       "needs_enrichment": 0,
       "drop": 5,
       "examples": [
         {
-          "verdict": "drop",
-          "title": "Free Robin Hood Christmas trail to launch in Altrincham next week",
-          "source_label": "Altrincham Today",
-          "reason": "Curator drop: Чистый PR без новостного повода."
+          "verdict": "reserve",
+          "title": "Haslingden fire sees six fire engines scrambled to tackle huge blaze in old mill",
+          "source_label": "MEN Latest News",
+          "reason": "Board rejected: outside_scope, outside_gm"
         },
         {
           "verdict": "reserve",
-          "title": "Bolton Museum launches free digital guide on Bloomberg Connects - Bolton Council",
-          "source_label": "Bolton Council",
-          "reason": "Board rejected: stale, promotion"
+          "title": "Manchester council faces inquiry calls as second gender-critical post case emerges in wake of unfair dismissal ruling",
+          "source_label": "MEN News Sitemap",
+          "reason": "Board rejected: outside_scope"
+        },
+        {
+          "verdict": "drop",
+          "title": "Free Robin Hood Christmas trail to launch in Altrincham next week",
+          "source_label": "Altrincham Today",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: corrected section routing before translation (section_routing:it_content). | Validator: previous publication found on 2026-12-01; plan-digest will make the final repeat decision (provisional=exact_fingerprint_already_published, anchor=local_action, ttl=1d). | Validator: news item is 8 days old and has no clear new phase for today's digest."
         },
         {
           "verdict": "drop",
@@ -235,96 +241,16 @@
           "title": "Prolific North",
           "source_label": "Prolific North Manchester",
           "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "reserve",
-          "title": "World-first AI Partnership Between The University of Manchester and Microsoft Announced",
-          "source_label": "MIDAS Manchester",
-          "reason": "Held as same-block backup for recovery."
-        }
-      ]
-    },
-    "future_announcements": {
-      "heading": "Дальние анонсы",
-      "total": 53,
-      "selected": 39,
-      "reserve": 11,
-      "needs_enrichment": 0,
-      "drop": 3,
-      "examples": [
-        {
-          "verdict": "reserve",
-          "title": "Rag'n'Bone Man to play Manchester's Castlefiled Bowl",
-          "source_label": "About Manchester News",
-          "reason": "Held as same-block backup for recovery."
-        },
-        {
-          "verdict": "drop",
-          "title": "David Bowie: You're Not Alone | Aviva Studios | Manchester",
-          "source_label": "Factory International",
-          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Demoted from weekend_activities to future_announcements: earliest date 2026-12-08 is 6 days out. | Validator: event quality gate failed (date, place)."
-        },
-        {
-          "verdict": "drop",
-          "title": "Pete Tong presents Ibiza Classics- Venue Premium Tickets — event 2026-12-04 — public sale 2025-12-15 10:00",
-          "source_label": "Ticketmaster Manchester Onsale",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "drop",
-          "title": "Wet Wet Wet - Celebrating 40 Years of 'Popped In Souled Out' — event 2027-10-18 — public sale 2026-04-17 10:00",
-          "source_label": "Ticketmaster Liverpool Onsale",
-          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: public_onsale opened 228 day(s) ago; moved out of ticket_radar. | Validator: celebrity-sighting card has no news angle (no crime/civic verb, no fresh date, no money/casualty, no GM borough)."
-        },
-        {
-          "verdict": "reserve",
-          "title": "The SK Lowdown",
-          "source_label": "SK Lowdown Markets",
-          "reason": "Outside DeepSeek ranking board (soft max 90)."
-        },
-        {
-          "verdict": "reserve",
-          "title": "The Portico Library blends live music and literature this festive season",
-          "source_label": "Manchester Wire",
-          "reason": "Outside DeepSeek ranking board (soft max 90)."
-        },
-        {
-          "verdict": "reserve",
-          "title": "A special film screening and live Q&A with Éric Cantona comes to Manchester this December",
-          "source_label": "Manchester Wire",
-          "reason": "Outside DeepSeek ranking board (soft max 90)."
-        },
-        {
-          "verdict": "reserve",
-          "title": "Alfie Brown and Friends | Creatures Comedy Club",
-          "source_label": "Skiddle Manchester Comedy",
-          "reason": "Outside DeepSeek ranking board (soft max 90)."
-        }
-      ]
-    },
-    "next_7_days": {
-      "heading": "Что важно в ближайшие 7 дней",
-      "total": 1,
-      "selected": 0,
-      "reserve": 0,
-      "needs_enrichment": 0,
-      "drop": 1,
-      "examples": [
-        {
-          "verdict": "drop",
-          "title": "Q&A: Meet Withington Girls' School new Head Tom Bennett",
-          "source_label": "Altrincham Today",
-          "reason": "Curator drop: Чистый PR без новостного повода."
         }
       ]
     },
     "weekend_activities": {
       "heading": "Выходные в GM",
-      "total": 197,
-      "selected": 11,
-      "reserve": 24,
+      "total": 189,
+      "selected": 14,
+      "reserve": 30,
       "needs_enrichment": 0,
-      "drop": 162,
+      "drop": 145,
       "examples": [
         {
           "verdict": "drop",
@@ -376,13 +302,71 @@
         }
       ]
     },
+    "future_announcements": {
+      "heading": "Дальние анонсы",
+      "total": 62,
+      "selected": 39,
+      "reserve": 17,
+      "needs_enrichment": 0,
+      "drop": 6,
+      "examples": [
+        {
+          "verdict": "drop",
+          "title": "David Bowie: You're Not Alone | Aviva Studios | Manchester",
+          "source_label": "Factory International",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Demoted from weekend_activities to future_announcements: earliest date 2026-12-08 is 5 days out. | Validator: event quality gate failed (date, place)."
+        },
+        {
+          "verdict": "reserve",
+          "title": "Christmas choir performance - People's History Museum",
+          "source_label": "People's History Museum",
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Pete Tong presents Ibiza Classics- Venue Premium Tickets — event 2026-12-04 — public sale 2025-12-15 10:00",
+          "source_label": "Ticketmaster Manchester Onsale",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Wet Wet Wet - Celebrating 40 Years of 'Popped In Souled Out' — event 2027-10-18 — public sale 2026-04-17 10:00",
+          "source_label": "Ticketmaster Liverpool Onsale",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: public_onsale opened 229 day(s) ago; moved out of ticket_radar. | Validator: celebrity-sighting card has no news angle (no crime/civic verb, no fresh date, no money/casualty, no GM borough)."
+        },
+        {
+          "verdict": "reserve",
+          "title": "The SK Lowdown",
+          "source_label": "SK Lowdown Markets",
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Kylie edits act, Kylie Wears Berghaus hits New Century Locker this New Years Eve",
+          "source_label": "Manchester Wire",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Demoted from weekend_activities to future_announcements: earliest date 2026-12-31 is 28 days out. | Validator: event quality gate failed (date)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Fairfield Social Club",
+          "source_label": "Fairfield Social Club",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Demoted from weekend_activities to future_announcements: earliest date 2026-12-09 is 6 days out. | Validator: event quality gate failed (date, price_or_free_or_booking)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Fairfield Social Club",
+          "source_label": "Fairfield Social Club",
+          "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Demoted from weekend_activities to future_announcements: earliest date 2026-12-12 is 9 days out. | Validator: event quality gate failed (date, district, price_or_free_or_booking)."
+        }
+      ]
+    },
     "ticket_radar": {
       "heading": "Билеты / Ticket Radar",
-      "total": 95,
-      "selected": 79,
+      "total": 94,
+      "selected": 77,
       "reserve": 1,
       "needs_enrichment": 0,
-      "drop": 15,
+      "drop": 16,
       "examples": [
         {
           "verdict": "drop",
@@ -398,12 +382,6 @@
         },
         {
           "verdict": "drop",
-          "title": "Home Alone in Concert — event 2026-12-03 — public sale 2026-05-12 10:00",
-          "source_label": "Ticketmaster Manchester Upcoming",
-          "reason": "Multi-night run merged into one ticket line (#7)."
-        },
-        {
-          "verdict": "drop",
           "title": "Pete Tong presents Ibiza Classics- Venue Premium Tickets — event 2026-12-04 — public sale 2025-12-15 10:00",
           "source_label": "Ticketmaster Manchester Upcoming",
           "reason": "Cheap pre-enrich duplicate — same URL/title kept from stronger source."
@@ -416,31 +394,37 @@
         },
         {
           "verdict": "drop",
-          "title": "Public Building Tour with BSL",
+          "title": "UB40 Feat Ali Campbell: The Big Love Tour — event 2026-12-06 — public sale 2026-03-06 10:00",
+          "source_label": "Ticketmaster Manchester Upcoming",
+          "reason": "Cheap pre-enrich duplicate remains suppressed after history checks."
+        },
+        {
+          "verdict": "drop",
+          "title": "Elmiene — event 2026-12-06 — public sale 2026-01-30 10:00",
+          "source_label": "Ticketmaster Manchester Upcoming",
+          "reason": "Cheap pre-enrich duplicate remains suppressed after history checks."
+        },
+        {
+          "verdict": "drop",
+          "title": "Home Alone in Concert | 2 & 3 December 2026",
+          "source_label": "Bridgewater Hall",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Music Makers - The Bridgewater Hall",
           "source_label": "Bridgewater Hall",
           "reason": "Dedupe: live item has no exact/history repeat; accepted for editorial selection. | Validator: event quality gate failed (date, district, price_or_free_or_booking)."
-        },
-        {
-          "verdict": "drop",
-          "title": "Home Alone in Concert | 2 & 3 December 2026",
-          "source_label": "Bridgewater Hall",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "drop",
-          "title": "Home Alone in Concert | 2 & 3 December 2026",
-          "source_label": "Bridgewater Hall",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
         }
       ]
     },
     "outside_gm_tickets": {
       "heading": "Крупные концерты вне GM",
-      "total": 786,
-      "selected": 442,
+      "total": 790,
+      "selected": 433,
       "reserve": 1,
       "needs_enrichment": 0,
-      "drop": 343,
+      "drop": 356,
       "examples": [
         {
           "verdict": "drop",
@@ -495,56 +479,56 @@
     "football": {
       "heading": "Футбол",
       "total": 29,
-      "selected": 2,
+      "selected": 3,
       "reserve": 15,
       "needs_enrichment": 0,
-      "drop": 12,
+      "drop": 11,
       "examples": [
         {
-          "verdict": "drop",
-          "title": "Matchday Live | Man Utd v Coventry City | Premier League",
-          "source_label": "Manchester United",
-          "reason": "Curator drop: Чистый PR без новостного повода."
-        },
-        {
           "verdict": "reserve",
-          "title": "Man United can't afford to take risks with problem position and Mauricio Pochettino knows it",
-          "source_label": "MEN Manchester United",
+          "title": "Matchday Live | Newcastle v Man Utd | Premier League",
+          "source_label": "Manchester United",
           "reason": "Outside pre-rewrite shortlist for football."
         },
         {
-          "verdict": "drop",
-          "title": "Man United latest: Second key figure leaves after Jason Wilcox as axed coach lands new role",
-          "source_label": "MEN Manchester United",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "drop",
-          "title": "How Manchester United should line up vs Newcastle in Premier League fixture",
-          "source_label": "MEN Manchester United",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
-          "verdict": "drop",
-          "title": "Rashford, Mazraoui, Sesko - Man United injury news as Mauricio Pochettino clarifies controversy",
-          "source_label": "MEN Manchester United",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
-        },
-        {
           "verdict": "reserve",
-          "title": "Manchester United lineup vs Newcastle predicted as Pochettino faces selection headache",
+          "title": "Mauricio Pochettino explains why he won't start Matheus Cunha or Bryan Mbeumo for Man United",
           "source_label": "MEN Manchester United",
           "reason": "Outside DeepSeek ranking board (soft max 90)."
         },
         {
           "verdict": "reserve",
-          "title": "Next Man United director of football odds as clear bookies' favourite emerges",
+          "title": "Mauricio Pochettino defends his Manchester United record - 'It's time NOT to talk'",
           "source_label": "MEN Manchester United",
-          "reason": "Outside pre-rewrite shortlist for football."
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Mauricio Pochettino makes clear transfer request after Manchester United defeat",
+          "source_label": "MEN Manchester United",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
         },
         {
           "verdict": "reserve",
-          "title": "Faith, statistics and the eye test - Man City to get Gianluigi Donnarumma vs James Trafford answer",
+          "title": "Four things holding up JJ Gabriel transfer and how much money Man United will make",
+          "source_label": "MEN Manchester United",
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
+        },
+        {
+          "verdict": "drop",
+          "title": "Man United latest: Suspicions of problems behind scenes as Omar Berrada sack decision made",
+          "source_label": "MEN Manchester United",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+        },
+        {
+          "verdict": "drop",
+          "title": "Unseen Mauricio Pochettino reaction shows what he already thinks of Manchester United crisis",
+          "source_label": "MEN Manchester United",
+          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+        },
+        {
+          "verdict": "reserve",
+          "title": "One major Enzo Maresca decision is going under the radar at Man City - ‘in this moment'",
           "source_label": "MEN Manchester City",
           "reason": "Outside pre-rewrite shortlist for football."
         }
@@ -554,9 +538,9 @@
       "heading": "Еда, открытия и рынки",
       "total": 7,
       "selected": 3,
-      "reserve": 3,
+      "reserve": 4,
       "needs_enrichment": 0,
-      "drop": 1,
+      "drop": 0,
       "examples": [
         {
           "verdict": "reserve",
@@ -577,10 +561,10 @@
           "reason": "Held as same-block backup for recovery."
         },
         {
-          "verdict": "drop",
+          "verdict": "reserve",
           "title": "Allica Bank opens expanded Manchester office with plans to create 60 new jobs",
           "source_label": "About Manchester Food & Drink",
-          "reason": "Intra-batch topic duplicate — same story kept from stronger source."
+          "reason": "Outside DeepSeek ranking board (soft max 90)."
         }
       ]
     },
