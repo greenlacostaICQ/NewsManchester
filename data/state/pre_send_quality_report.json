@@ -1,129 +1,175 @@
 {
-  "status": "partial",
+  "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 4 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair completed with honest unresolved non-factual findings: operations=1, prose=0",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-05",
-  "pipeline_run_id": "20261205T080141+0000",
-  "digest_sha256": "ec16893d8325d403288bf75ecf58c45072f1440ce3228725f07fee4c1f86f1dc",
-  "duration_seconds": 107.798,
+  "run_date_london": "2026-12-06",
+  "pipeline_run_id": "20261206T080152+0000",
+  "digest_sha256": "e34e146bb086573b501c889d8c2c4728d9828326b5e44cb77ebc44d1f670f820",
+  "duration_seconds": 74.916,
   "confidence": 0.9,
   "critical_errors": [
     {
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Повторение фразы 'Сроки перенесены' в начале текста.",
+      "risk": "format",
+      "suggested_action": "repair"
+    },
+    {
       "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
+      "problem": "Событие произошло в Ливерпуле, что не соответствует geo_scope 'gm'.",
+      "risk": "geo",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата события указана в прошлом, что делает информацию устаревшей и неактуальной для текущего выпуска.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 17,
+      "section": "Футбол",
+      "problem": "Неверная информация о тренере",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 11,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата события указана неверно.",
+      "line_index": 29,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно. Указана дата 6 декабря, но в источнике указано, что событие проходит с 10 мая.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 36,
+      "section": "Городской радар",
+      "problem": "Дата события указана как 5 декабря 2026 года, но это будущее относительно даты выпуска.",
       "risk": "date",
       "suggested_action": "repair"
     },
     {
-      "line_index": 17,
-      "section": "Футбол",
-      "problem": "Неверная информация о клубе Джейсона Уилкокса.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "line_index": 8,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "suggested_action": "strip"
     },
     {
-      "line_index": 22,
-      "section": "Выходные в GM",
-      "problem": "Несоответствие цены билетов.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "line_index": 9,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "suggested_action": "strip"
     },
     {
-      "line_index": 32,
-      "section": "Выходные в GM",
-      "problem": "Некорректное указание цены для покупателей.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "line_index": 14,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "suggested_action": "strip"
     },
     {
-      "line_index": 38,
+      "line_index": 36,
       "section": "Городской радар",
-      "problem": "Упоминание о национальном расследовании по сексуальной эксплуатации детей может быть чувствительным и требует осторожности в формулировках.",
-      "risk": "sensitive",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 47,
-      "section": "Business/tech события для тебя",
-      "problem": "Некорректная информация о стоимости участия.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "suggested_action": "strip"
     }
   ],
   "actions": [
     {
-      "line_index": 3,
-      "section": "Свежие новости",
+      "line_index": 1,
+      "section": "Главная история дня",
       "action": "patch",
-      "replacement_text": "• В Манчестере продолжается судебный процесс над мужем, который признал себя виновным по 60 обвинениям, включая изнасилование и подсыпку веществ своей жене. На шестом дне допроса в суде он продолжает отрицать свою причастность к действиям девяти мужчин, обвиняемых в сексуальных преступлениях против его жены, имя которой не разглашается по юридическим причинам.",
-      "reason": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
-      "risk": "factual"
+      "replacement_text": "• Два полицейских получили травмы во время протеста фанатов Манчестер Юнайтед в Каррингтоне 5 декабря 2026 года, что привело к отмене матча против Ковентри Сити; один человек был арестован, и начато полное расследование.",
+      "reason": "Удаление повторяющейся фразы для улучшения читаемости.",
+      "risk": "format"
     },
     {
-      "line_index": 11,
+      "line_index": 3,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Событие произошло в Ливерпуле, что не соответствует geo_scope 'gm'.",
+      "risk": "geo",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 15,
       "section": "Общественный транспорт сегодня",
-      "action": "patch",
-      "replacement_text": "• Автобусы заменят поезда между Манчестер Пикадилли и Манчестер Аэропорт в воскресенье, 6 декабря 2026 года; уточните расписание перед поездкой.",
-      "reason": "Указана неверная дата события, необходимо добавить год.",
-      "risk": "date"
+      "action": "strip",
+      "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не имеет отношения к текущей дате выпуска.",
+      "risk": "date",
+      "replacement_text": ""
     },
     {
       "line_index": 17,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Гарет Саутгейт заявил, что не удивлён уходом Джейсона Уилкокса из Манчестер Сити, указав на недостаток опыта Уилкокса в роли директора по футболу.",
-      "reason": "Джейсон Уилкокс покинул Манчестер Сити, а не Манчестер Юнайтед.",
+      "replacement_text": "• Манчестер Юнайтед одержал победу над Ковентри Сити со счетом 3-1, что стало первой победой Эрика тен Хага на посту главного тренера; матч был задержан из-за протестов фанатов.",
+      "reason": "Неверно указан тренер Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
       "risk": "factual"
     },
     {
-      "line_index": 22,
+      "line_index": 29,
       "section": "Выходные в GM",
-      "action": "patch",
-      "replacement_text": "• В The Fitzgerald в Northern Quarter с 14:30 до 16:30 проходит Burlesque Bottomless Brunch с выступлениями и безлимитными напитками, билеты бесплатные.",
-      "reason": "Цена билетов указана как бесплатная в источнике.",
-      "risk": "factual"
+      "action": "strip",
+      "reason": "Дата события не соответствует информации из источника.",
+      "risk": "date",
+      "replacement_text": ""
     },
     {
-      "line_index": 32,
-      "section": "Выходные в GM",
-      "action": "patch",
-      "replacement_text": "• 6 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход для покупателей свободный.",
-      "reason": "Уточнение информации о бесплатном входе для покупателей.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 38,
+      "line_index": 36,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Жертва банды сутенёров из Рочдейла призывает включить город в национальное расследование по сексуальной эксплуатации детей, которое начнётся 14 декабря в нескольких городах, включая Брадфорд и Лондон, но не в Рочдейле.",
-      "reason": "Смягчение формулировки для чувствительной темы.",
-      "risk": "sensitive"
+      "replacement_text": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 4 декабря 2026 года; новое время начала матча пока не подтверждено.",
+      "reason": "Дата события должна быть в прошлом относительно даты выпуска.",
+      "risk": "date"
     },
     {
-      "line_index": 47,
-      "section": "Business/tech события для тебя",
-      "action": "patch",
-      "replacement_text": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно для членов, £22 для не-членов. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-      "reason": "Уточнение стоимости участия для не-членов.",
-      "risk": "factual"
+      "line_index": 8,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 9,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 14,
+      "section": "Общественный транспорт сегодня",
+      "action": "strip",
+      "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 36,
+      "section": "Городской радар",
+      "action": "strip",
+      "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+      "risk": "format",
+      "replacement_text": ""
     }
   ],
   "warnings": [
-    "Секция 'Билеты / Ticket Radar' содержит много событий, что может затруднить восприятие информации. Рассмотрите возможность сокращения или разделения на подкатегории.",
-    "judge reduce failed: parse_failed no parseable JSON"
+    "В блоке 'Билеты / Ticket Radar' все события проходят в Manchester Academy, что может создать впечатление недостаточного разнообразия. Однако, это не нарушает контракт блока.",
+    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+    "Отсутствие блока 'Еда, открытия и рынки' снижает полноту выпуска."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -132,34 +178,32 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 8,
-      "Общественный транспорт сегодня": 5,
-      "Что важно сегодня": 1,
+      "Общественный транспорт сегодня": 6,
       "Футбол": 3,
-      "Выходные в GM": 11,
-      "Городской радар": 10,
+      "Выходные в GM": 7,
+      "Городской радар": 11,
       "IT и бизнес": 2,
-      "Business/tech события для тебя": 1,
-      "Билеты / Ticket Radar": 11,
+      "Билеты / Ticket Radar": 3,
       "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
+      "Что важно сегодня": 0,
       "Свежие новости": 8,
       "Главная история дня": 1,
-      "Городской радар": 10,
-      "Выходные в GM": 11,
-      "Билеты / Ticket Radar": 11,
+      "Городской радар": 11,
+      "Выходные в GM": 7,
+      "Билеты / Ticket Radar": 3,
       "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
-      "Business/tech события для тебя": 1,
+      "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 12,
-    "core_items": 36,
+    "ticket_items": 4,
+    "core_items": 31,
     "writer_quality_counts": {
-      "included_candidates": 58,
-      "rendered_candidates": 55,
+      "included_candidates": 45,
+      "rendered_candidates": 43,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -170,45 +214,47 @@
       "removed_with_reason": 1
     },
     "source_health_counts": {
-      "ok": 103,
+      "ok": 101,
       "partial": 2,
-      "stale": 9,
+      "stale": 11,
       "empty": 14,
       "failed": 4,
       "zero_yield": 71,
       "no_contribution_breakdown": {
         "fetch_failed": 4,
         "all_rejected": 71,
-        "idle_no_items": 31
+        "idle_no_items": 33
       },
       "zero_contribution_by_stage": {
-        "written": 35,
-        "parsed": 31,
-        "selected": 36,
+        "written": 34,
+        "parsed": 33,
+        "selected": 37,
         "fetched": 4
       },
-      "weekend_source_coverage_incidents": 53
+      "weekend_source_coverage_incidents": 55
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Что важно сегодня: 0 item(s), emergency floor 3",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
+      "Business/tech события для тебя: 0 item(s), emergency floor 1",
       "source failures: 4"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 22 has unchecked number/date token(s): 14:30, 16:30"
+      "patch for line 1 has unchecked number/date token(s): 5",
+      "multiple actions target line 36"
     ],
     "can_apply_actions": true,
-    "action_count": 7
+    "action_count": 10
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 55,
-    "matched_lines": 55,
-    "applicable_lines": 3,
-    "unmatched_lines": 4,
+    "checked_lines": 43,
+    "matched_lines": 43,
+    "applicable_lines": 0,
+    "unmatched_lines": 3,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -220,231 +266,293 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 7,
-    "attempted": 5,
-    "applied": 4,
-    "model_patch_applied": 4,
+    "requested": 9,
+    "attempted": 8,
+    "applied": 7,
+    "model_patch_applied": 1,
     "deterministic_rewrite_used": 0,
     "reserve_replacement_used": 0,
-    "stripped": 0,
-    "unresolved": 0,
+    "stripped": 6,
+    "unresolved": 1,
     "blocking_unresolved": 0,
     "resolved": 7,
-    "resolved_in_place": 7,
+    "resolved_in_place": 2,
     "resolved_by_replacement": 0,
-    "resolved_by_removal": 0,
-    "fact_lock_rejected": 0,
-    "enrich_attempted": 7,
+    "resolved_by_removal": 5,
+    "fact_lock_rejected": 1,
+    "enrich_attempted": 9,
     "post_check_errors": [],
-    "geo_contract_rejected": [],
-    "source_link_metadata_rejected": [],
-    "actions": [
+    "geo_contract_rejected": [
       {
         "line_index": 3,
         "section": "Свежие новости",
+        "geo_scope": "gm",
+        "reason": "Событие произошло в Ливерпуле, что не соответствует geo_scope 'gm'.",
+        "gm_anchor_present": true
+      }
+    ],
+    "source_link_metadata_rejected": [],
+    "actions": [
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
-        "risk": "factual",
+        "reason": "Удаление повторяющейся фразы для улучшения читаемости.",
+        "risk": "format",
         "critical_error": true,
-        "critical_problem": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
+        "critical_problem": "Повторение фразы 'Сроки перенесены' в начале текста.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-no-not-all-absolutely-not-35012368-f416d5053ac3",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/no-not-all-absolutely-not-35012368",
-        "original_html": "• В Манчестере продолжается судебный процесс над мужем, который признал себя виновным по 60 обвинениям, включая изнасилование и подсыпку веществ своей жене. На шестом дне допроса в суде он продолжает отрицать свою причастность к действиям девяти мужчин, обвиняемых в сексуальных преступлениях против его жены, имя которой не разглашается по юридическим причинам. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/no-not-all-absolutely-not-35012368\">MEN Latest News</a>",
-        "verification": "judge correction matches the existing visible facts",
+        "method": "model_patch",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breaking-arrest-two-police-officers-35016601-3ebb6d2a6fdf",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/breaking-arrest-two-police-officers-35016601",
+        "original_html": "<b>Сроки перенесены — Сроки перенесены — Два полицейских получили травмы во время протеста фанатов Манчестер Юнайтед в Каррингтоне 5 декабря 2026 года, что привело к отмене матча против Ковентри Сити; один человек был арестован, и начато полное расследование.</b> <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/breaking-arrest-two-police-officers-35016601\">MEN</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 11,
+        "line_index": 15,
         "section": "Общественный транспорт сегодня",
-        "requested_action": "patch",
-        "reason": "Указана неверная дата события, необходимо добавить год.",
+        "requested_action": "strip",
+        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не имеет отношения к текущей дате выпуска.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата события указана неверно.",
+        "critical_problem": "Дата события указана в прошлом, что делает информацию устаревшей и неактуальной для текущего выпуска.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "transport-01",
-        "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo-9dc936f28b17",
-        "original_url_identity": "nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo",
-        "original_html": "• Автобусы заменят поезда между Манчестер Пикадилли и Манчестер Аэропорт в воскресенье, 6 декабря; уточните расписание перед поездкой. <a href=\"https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo\">National Rail Enquiries</a>",
-        "verification": "structured fact already rendered correctly",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-05",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: линии трамваев в Манчестере (Altrincham, Trafford Centre, Eccles) будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
         "line_index": 17,
         "section": "Футбол",
         "requested_action": "patch",
-        "reason": "Джейсон Уилкокс покинул Манчестер Сити, а не Манчестер Юнайтед.",
+        "reason": "Неверно указан тренер Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Неверная информация о клубе Джейсона Уилкокса.",
+        "critical_problem": "Неверная информация о тренере",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
         "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-gareth-southgate-jason-wilcox-united-35013498-2725badff694",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/gareth-southgate-jason-wilcox-united-35013498",
-        "original_html": "• Гарет Саутгейт заявил, что не удивлён уходом Джейсона Уилкокса из Манчестер Юнайтед, указав на недостаток опыта Уилкокса в роли директора по футболу. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/gareth-southgate-jason-wilcox-united-35013498\">MEN Manchester United</a>",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-mauricio-pochettino-owners-35017063-a75240a7f5d6",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-mauricio-pochettino-owners-35017063",
+        "original_html": "• Манчестер Юнайтед одержал победу над Ковентри Сити со счетом 3-1, что стало первой победой Маурисио Почеттино на посту главного тренера; матч был задержан из-за протестов фанатов. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-mauricio-pochettino-owners-35017063\">MEN Manchester United</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       },
       {
-        "line_index": 22,
+        "line_index": 29,
         "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Цена билетов указана как бесплатная в источнике.",
-        "risk": "factual",
+        "requested_action": "strip",
+        "reason": "Дата события не соответствует информации из источника.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Несоответствие цены билетов.",
+        "critical_problem": "Дата события указана неверно. Указана дата 6 декабря, но в источнике указано, что событие проходит с 10 мая.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "weekend_activities-11",
-        "candidate_fingerprint": "event-event-burlesque-bottomless-brunch-2026-12-05-969aad7bc80d",
-        "original_url_identity": "designmynight.com/manchester/bars/northern-quarter/the-fitzgerald/burlesque-bottomless-brunch-2",
-        "original_html": "• В The Fitzgerald в Northern Quarter с 14:30 до 16:30 проходит Burlesque Bottomless Brunch с выступлениями и безлимитными напитками, билеты от £45. <a href=\"https://designmynight.com/manchester/bars/northern-quarter/the-fitzgerald/burlesque-bottomless-brunch-2\">DesignMyNight Bank Holiday</a>",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "weekend_activities-05",
+        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+        "original_html": "• 6 декабря — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "reserve_rejections": [
+          {
+            "fingerprint": "event-event-manchester-christmas-parade-2026-12-06-princess-street-9ef08ca2c615",
+            "errors": [
+              "structured event date is not rendered correctly"
+            ]
+          }
+        ],
+        "backup_outcome": "backup_chain_exhausted",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 32,
-        "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Уточнение информации о бесплатном входе для покупателей.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Некорректное указание цены для покупателей.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "weekend_activities-07",
-        "candidate_fingerprint": "event-event-the-big-stockport-car-boot-romiley-2026-12-06-waterside-farm-otterspool-road-8c3c075dfcef",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
-        "original_html": "• 6 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный. <a href=\"https://manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley\">The BIG Stockport Car Boot</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 38,
+        "line_index": 36,
         "section": "Городской радар",
         "requested_action": "patch",
-        "reason": "Смягчение формулировки для чувствительной темы.",
-        "risk": "sensitive",
-        "critical_error": true,
-        "critical_problem": "Упоминание о национальном расследовании по сексуальной эксплуатации детей может быть чувствительным и требует осторожности в формулировках.",
+        "reason": "Дата события должна быть в прошлом относительно даты выпуска.",
+        "risk": "date",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "city_watch-04",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c539g4d0ekzno-a777cebf01d9",
-        "original_url_identity": "bbc.com/news/articles/c539g4d0ekzno",
-        "original_html": "• Жертва банды сутенёров из Рочдейла призывает включить город в национальное расследование по сексуальной эксплуатации детей, которое начнётся 14 декабря в Брадфорде, Кили, Олдхэме, Лондоне и Бирмингеме, но не в Рочдейле. <a href=\"https://bbc.co.uk/news/articles/c539g4d0ekzno\">BBC Manchester</a>",
+        "outcome": "unresolved",
+        "method": "",
+        "plan_slot_id": "city_watch-07",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-happen-manchester-united-vs-35015408-1ddb29b8e6b5",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408",
+        "original_html": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 5 декабря 2026 года; новое время начала матча пока не подтверждено. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408\">MEN</a>",
+        "model_replacement_rejected": "fact_lock: 4 декабря 2026",
+        "backup_outcome": "no_eligible_backup",
+        "post_check_passed": false
+      },
+      {
+        "line_index": 8,
+        "section": "Свежие новости",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "critical_error": true,
+        "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-07",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-inside-50-minutes-chaos-outside-35016139-5d3698a9f73b",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/inside-50-minutes-chaos-outside-35016139",
+        "original_html": "• Около 80 фанатов Манчестер Юнайтед протестовали против семьи Глейзеров и управления Сэра Джима Ратклиффа, блокируя автобус команды на тренировочной базе в Каррингтоне в течение 50 минут 5 декабря 2026 года, перед матчем против Ковентри Сити. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/inside-50-minutes-chaos-outside-35016139\">MEN</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
       },
       {
-        "line_index": 47,
-        "section": "Business/tech события для тебя",
-        "requested_action": "patch",
-        "reason": "Уточнение стоимости участия для не-членов.",
-        "risk": "factual",
+        "line_index": 9,
+        "section": "Свежие новости",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
         "critical_error": true,
-        "critical_problem": "Некорректная информация о стоимости участия.",
+        "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "professional_events-01",
-        "candidate_fingerprint": "event-event-networking-networking-central-manchester-december-2026-wednesday-9-dec-2pm-4pm-2026-12-09-manchester-central-893cda5db19e",
-        "original_url_identity": "gmchamber.co.uk/events/networking-central-manchester-december-2026",
-        "original_html": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/networking-central-manchester-december-2026\">GM Chamber Events</a>",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-08",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-chaotic-moment-man-utd-team-35015547-78e7c936aece",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/chaotic-moment-man-utd-team-35015547",
+        "original_html": "• Протестующие заблокировали автобус команды Манчестер Юнайтед и фургоны в Каррингтоне 5 декабря 2026 года, что привело к стычкам с полицией и задержке начала матча против Ковентри Сити. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/chaotic-moment-man-utd-team-35015547\">MEN</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "critical_error": true,
+        "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-04",
+        "candidate_fingerprint": "url-theguardian-com-football-2026-dec-05-manchester-united-coventry-premier-league-match-report-2be09af88972",
+        "original_url_identity": "theguardian.com/football/2026/dec/05/manchester-united-coventry-premier-league-match-report",
+        "original_html": "• Автобус команды Манчестер Юнайтед был заблокирован протестующими на тренировочной базе в Каррингтоне, что задержало выезд на матч против Ковентри на три с половиной часа. <a href=\"https://theguardian.com/football/2026/dec/05/manchester-united-coventry-premier-league-match-report\">Guardian Manchester United</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 36,
+        "section": "Городской радар",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "critical_error": true,
+        "critical_problem": "Дата события указана как 5 декабря 2026 года, но это будущее относительно даты выпуска.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "city_watch-07",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-happen-manchester-united-vs-35015408-1ddb29b8e6b5",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408",
+        "original_html": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 5 декабря 2026 года; новое время начала матча пока не подтверждено. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408\">MEN</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::текст вводит в заблуждение относительно признания вины и отрицания причастности.",
+        "group_key": "главная история дня::удаление повторяющейся фразы для улучшения читаемости.",
         "actions": [
           {
-            "line_index": 3,
-            "section": "Свежие новости",
+            "line_index": 1,
+            "section": "Главная история дня",
             "requested_action": "patch",
-            "reason": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
-            "risk": "factual",
+            "reason": "Удаление повторяющейся фразы для улучшения читаемости.",
+            "risk": "format",
             "critical_error": true,
-            "critical_problem": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
+            "critical_problem": "Повторение фразы 'Сроки перенесены' в начале текста.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-no-not-all-absolutely-not-35012368-f416d5053ac3",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/no-not-all-absolutely-not-35012368",
-            "original_html": "• В Манчестере продолжается судебный процесс над мужем, который признал себя виновным по 60 обвинениям, включая изнасилование и подсыпку веществ своей жене. На шестом дне допроса в суде он продолжает отрицать свою причастность к действиям девяти мужчин, обвиняемых в сексуальных преступлениях против его жены, имя которой не разглашается по юридическим причинам. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/no-not-all-absolutely-not-35012368\">MEN Latest News</a>",
-            "verification": "judge correction matches the existing visible facts",
+            "method": "model_patch",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breaking-arrest-two-police-officers-35016601-3ebb6d2a6fdf",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/breaking-arrest-two-police-officers-35016601",
+            "original_html": "<b>Сроки перенесены — Сроки перенесены — Два полицейских получили травмы во время протеста фанатов Манчестер Юнайтед в Каррингтоне 5 декабря 2026 года, что привело к отмене матча против Ковентри Сити; один человек был арестован, и начато полное расследование.</b> <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/breaking-arrest-two-police-officers-35016601\">MEN</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 3,
+            "line_index": 1,
             "passed": true,
-            "detail": "existing fact verified"
+            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::указана неверная дата события, необходимо добавить год.",
+        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не имеет отношения к текущей дате выпуска.",
         "actions": [
           {
-            "line_index": 11,
+            "line_index": 15,
             "section": "Общественный транспорт сегодня",
-            "requested_action": "patch",
-            "reason": "Указана неверная дата события, необходимо добавить год.",
+            "requested_action": "strip",
+            "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не имеет отношения к текущей дате выпуска.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события указана неверно.",
+            "critical_problem": "Дата события указана в прошлом, что делает информацию устаревшей и неактуальной для текущего выпуска.",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "transport-01",
-            "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo-9dc936f28b17",
-            "original_url_identity": "nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo",
-            "original_html": "• Автобусы заменят поезда между Манчестер Пикадилли и Манчестер Аэропорт в воскресенье, 6 декабря; уточните расписание перед поездкой. <a href=\"https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo\">National Rail Enquiries</a>",
-            "verification": "structured fact already rendered correctly",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-05",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: линии трамваев в Манчестере (Altrincham, Trafford Centre, Eccles) будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 11,
+            "line_index": 15,
             "passed": true,
-            "detail": "existing fact verified"
+            "detail": "slot removed and source absent"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::джейсон уилкокс покинул манчестер сити, а не манчестер юнайтед.",
+        "group_key": "футбол::неверно указан тренер манчестер юнайтед. маурисио почеттино не является тренером команды.",
         "actions": [
           {
             "line_index": 17,
             "section": "Футбол",
             "requested_action": "patch",
-            "reason": "Джейсон Уилкокс покинул Манчестер Сити, а не Манчестер Юнайтед.",
+            "reason": "Неверно указан тренер Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Неверная информация о клубе Джейсона Уилкокса.",
+            "critical_problem": "Неверная информация о тренере",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
             "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-gareth-southgate-jason-wilcox-united-35013498-2725badff694",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/gareth-southgate-jason-wilcox-united-35013498",
-            "original_html": "• Гарет Саутгейт заявил, что не удивлён уходом Джейсона Уилкокса из Манчестер Юнайтед, указав на недостаток опыта Уилкокса в роли директора по футболу. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/gareth-southgate-jason-wilcox-united-35013498\">MEN Manchester United</a>",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-mauricio-pochettino-owners-35017063-a75240a7f5d6",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-mauricio-pochettino-owners-35017063",
+            "original_html": "• Манчестер Юнайтед одержал победу над Ковентри Сити со счетом 3-1, что стало первой победой Маурисио Почеттино на посту главного тренера; матч был задержан из-за протестов фанатов. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-mauricio-pochettino-owners-35017063\">MEN Manchester United</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -460,154 +568,246 @@
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::цена билетов указана как бесплатная в источнике.",
+        "group_key": "выходные в gm::дата события не соответствует информации из источника.",
         "actions": [
           {
-            "line_index": 22,
+            "line_index": 29,
             "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Цена билетов указана как бесплатная в источнике.",
-            "risk": "factual",
+            "requested_action": "strip",
+            "reason": "Дата события не соответствует информации из источника.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "Несоответствие цены билетов.",
+            "critical_problem": "Дата события указана неверно. Указана дата 6 декабря, но в источнике указано, что событие проходит с 10 мая.",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "weekend_activities-11",
-            "candidate_fingerprint": "event-event-burlesque-bottomless-brunch-2026-12-05-969aad7bc80d",
-            "original_url_identity": "designmynight.com/manchester/bars/northern-quarter/the-fitzgerald/burlesque-bottomless-brunch-2",
-            "original_html": "• В The Fitzgerald в Northern Quarter с 14:30 до 16:30 проходит Burlesque Bottomless Brunch с выступлениями и безлимитными напитками, билеты от £45. <a href=\"https://designmynight.com/manchester/bars/northern-quarter/the-fitzgerald/burlesque-bottomless-brunch-2\">DesignMyNight Bank Holiday</a>",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "weekend_activities-05",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+            "original_html": "• 6 декабря — автомобильная барахолка Burnage RFC. Вход свободный, подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "reserve_rejections": [
+              {
+                "fingerprint": "event-event-manchester-christmas-parade-2026-12-06-princess-street-9ef08ca2c615",
+                "errors": [
+                  "structured event date is not rendered correctly"
+                ]
+              }
+            ],
+            "backup_outcome": "backup_chain_exhausted",
+            "removal_reason": "fact_lock_failed",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 22,
+            "line_index": 29,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "slot removed and source absent"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::уточнение информации о бесплатном входе для покупателей.",
+        "group_key": "городской радар::дата события должна быть в прошлом относительно даты выпуска.",
         "actions": [
           {
-            "line_index": 32,
-            "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Уточнение информации о бесплатном входе для покупателей.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Некорректное указание цены для покупателей.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "weekend_activities-07",
-            "candidate_fingerprint": "event-event-the-big-stockport-car-boot-romiley-2026-12-06-waterside-farm-otterspool-road-8c3c075dfcef",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
-            "original_html": "• 6 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный. <a href=\"https://manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley\">The BIG Stockport Car Boot</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 32,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::смягчение формулировки для чувствительной темы.",
-        "actions": [
-          {
-            "line_index": 38,
+            "line_index": 36,
             "section": "Городской радар",
             "requested_action": "patch",
-            "reason": "Смягчение формулировки для чувствительной темы.",
-            "risk": "sensitive",
-            "critical_error": true,
-            "critical_problem": "Упоминание о национальном расследовании по сексуальной эксплуатации детей может быть чувствительным и требует осторожности в формулировках.",
+            "reason": "Дата события должна быть в прошлом относительно даты выпуска.",
+            "risk": "date",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "city_watch-04",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c539g4d0ekzno-a777cebf01d9",
-            "original_url_identity": "bbc.com/news/articles/c539g4d0ekzno",
-            "original_html": "• Жертва банды сутенёров из Рочдейла призывает включить город в национальное расследование по сексуальной эксплуатации детей, которое начнётся 14 декабря в Брадфорде, Кили, Олдхэме, Лондоне и Бирмингеме, но не в Рочдейле. <a href=\"https://bbc.co.uk/news/articles/c539g4d0ekzno\">BBC Manchester</a>",
+            "outcome": "unresolved",
+            "method": "",
+            "plan_slot_id": "city_watch-07",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-happen-manchester-united-vs-35015408-1ddb29b8e6b5",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408",
+            "original_html": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 5 декабря 2026 года; новое время начала матча пока не подтверждено. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408\">MEN</a>",
+            "model_replacement_rejected": "fact_lock: 4 декабря 2026",
+            "backup_outcome": "no_eligible_backup",
+            "post_check_passed": false
+          }
+        ],
+        "outcome": "unresolved",
+        "post_checks": [
+          {
+            "line_index": 36,
+            "passed": false,
+            "detail": "final line missing"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "свежие новости::дублирование информации о протестах манчестер юнайтед",
+        "actions": [
+          {
+            "line_index": 8,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "risk": "format",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "last_24h-07",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-inside-50-minutes-chaos-outside-35016139-5d3698a9f73b",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/inside-50-minutes-chaos-outside-35016139",
+            "original_html": "• Около 80 фанатов Манчестер Юнайтед протестовали против семьи Глейзеров и управления Сэра Джима Ратклиффа, блокируя автобус команды на тренировочной базе в Каррингтоне в течение 50 минут 5 декабря 2026 года, перед матчем против Ковентри Сити. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/inside-50-minutes-chaos-outside-35016139\">MEN</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          },
+          {
+            "line_index": 9,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "risk": "format",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "last_24h-08",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-chaotic-moment-man-utd-team-35015547-78e7c936aece",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/chaotic-moment-man-utd-team-35015547",
+            "original_html": "• Протестующие заблокировали автобус команды Манчестер Юнайтед и фургоны в Каррингтоне 5 декабря 2026 года, что привело к стычкам с полицией и задержке начала матча против Ковентри Сити. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/chaotic-moment-man-utd-team-35015547\">MEN</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 38,
+            "line_index": 8,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "slot removed and source absent"
+          },
+          {
+            "line_index": 9,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:manchester inside the 50 minutes of chaos at manchester united s carrington training ground|new story|2026 12 05",
+            "visible_count": 0,
+            "passed": true
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:old trafford manchester trafford old trafford stretford chaotic moment man utd team bus forces way through protesting fans at carrington|new story|2026 12 05",
+            "visible_count": 0,
+            "passed": true
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "business/tech события для тебя::уточнение стоимости участия для не-членов.",
+        "group_key": "общественный транспорт сегодня::дублирование информации о протестах манчестер юнайтед",
         "actions": [
           {
-            "line_index": 47,
-            "section": "Business/tech события для тебя",
-            "requested_action": "patch",
-            "reason": "Уточнение стоимости участия для не-членов.",
-            "risk": "factual",
+            "line_index": 14,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "risk": "format",
             "critical_error": true,
-            "critical_problem": "Некорректная информация о стоимости участия.",
+            "critical_problem": "Дублирование информации о протестах Манчестер Юнайтед.",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "professional_events-01",
-            "candidate_fingerprint": "event-event-networking-networking-central-manchester-december-2026-wednesday-9-dec-2pm-4pm-2026-12-09-manchester-central-893cda5db19e",
-            "original_url_identity": "gmchamber.co.uk/events/networking-central-manchester-december-2026",
-            "original_html": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/networking-central-manchester-december-2026\">GM Chamber Events</a>",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-04",
+            "candidate_fingerprint": "url-theguardian-com-football-2026-dec-05-manchester-united-coventry-premier-league-match-report-2be09af88972",
+            "original_url_identity": "theguardian.com/football/2026/dec/05/manchester-united-coventry-premier-league-match-report",
+            "original_html": "• Автобус команды Манчестер Юнайтед был заблокирован протестующими на тренировочной базе в Каррингтоне, что задержало выезд на матч против Ковентри на три с половиной часа. <a href=\"https://theguardian.com/football/2026/dec/05/manchester-united-coventry-premier-league-match-report\">Guardian Manchester United</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 47,
+            "line_index": 14,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "story:old trafford|transport|manchester|trafford|delayed|2026 12 05",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::дублирование информации о протестах манчестер юнайтед",
+        "actions": [
+          {
+            "line_index": 36,
+            "section": "Городской радар",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+            "risk": "format",
+            "critical_error": true,
+            "critical_problem": "Дата события указана как 5 декабря 2026 года, но это будущее относительно даты выпуска.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "city_watch-07",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-happen-manchester-united-vs-35015408-1ddb29b8e6b5",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408",
+            "original_html": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 5 декабря 2026 года; новое время начала матча пока не подтверждено. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-happen-manchester-united-vs-35015408\">MEN</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 36,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "story:manchester united|news|manchester|delayed|2026 12 05",
+            "visible_count": 0,
+            "passed": true
           }
         ],
         "known_factual_error": true
       }
     ],
     "refetch": {
-      "attempted": 1,
+      "attempted": 0,
       "improved": 0,
-      "failed": 1,
+      "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 0,
-      "reports": [
-        {
-          "fingerprint": "url-nationalrail-co-uk-status-and-disruptions-northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo-9dc936f28b17",
-          "title": "Northern: Buses replace trains between Manchester Piccadilly and Manchester Airport on Sunday 6 December",
-          "status": "failed",
-          "url": "https://nationalrail.co.uk/status-and-disruptions/northern-buses-replace-trains-between-manchester-piccadilly-and-manchester-airpo",
-          "error": "RuntimeError: HTTP 404"
-        }
-      ]
+      "skipped": 0
     },
-    "enrich_improved": 7,
-    "false_positive_existing_fact": 3,
+    "enrich_improved": 9,
+    "no_eligible_backup": 6,
+    "false_positive_existing_fact": 1,
+    "reserve_post_check_rejected": 1,
+    "backup_chain_exhausted": 1,
+    "deterministic_rewrite_rejected": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 55,
-      "matched_lines": 55,
-      "applicable_lines": 3,
-      "unmatched_lines": 4,
+      "checked_lines": 37,
+      "matched_lines": 37,
+      "applicable_lines": 0,
+      "unmatched_lines": 3,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -618,135 +818,174 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 59,
-      "resolved_in_place": 59,
+      "checked_lines": 40,
+      "resolved_in_place": 40,
       "unresolved": 0,
       "findings": []
     },
-    "status": "resolved"
+    "status": "unresolved"
   },
-  "notes": "Строка соответствует требованиям: география GM, факты и роли корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка 3 требует уточнения, чтобы избежать путаницы в признании вины и отрицании причастности.; В строке 11 необходимо уточнить год события, чтобы избежать путаницы.; Строка соответст",
+  "notes": "Повторение фразы 'Сроки перенесены' в начале текста создает форматную ошибку.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о событии в Ливерпуле нарушает географический контракт блока.; Строка с устаревшей датой должна быть удалена, чтобы избежать путаницы.; Ошибка в указании тренера Манчесте",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "problem": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
-        "risk": "factual",
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Повторение фразы 'Сроки перенесены' в начале текста.",
+        "risk": "format",
         "suggested_action": "repair"
       },
       {
-        "line_index": 11,
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Событие произошло в Ливерпуле, что не соответствует geo_scope 'gm'.",
+        "risk": "geo",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 15,
         "section": "Общественный транспорт сегодня",
-        "problem": "Дата события указана неверно.",
+        "problem": "Дата события указана в прошлом, что делает информацию устаревшей и неактуальной для текущего выпуска.",
         "risk": "date",
-        "suggested_action": "repair"
+        "suggested_action": "strip"
       },
       {
         "line_index": 17,
         "section": "Футбол",
-        "problem": "Неверная информация о клубе Джейсона Уилкокса.",
+        "problem": "Неверная информация о тренере",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 22,
+        "line_index": 29,
         "section": "Выходные в GM",
-        "problem": "Несоответствие цены билетов.",
-        "risk": "factual",
-        "suggested_action": "repair"
+        "problem": "Дата события указана неверно. Указана дата 6 декабря, но в источнике указано, что событие проходит с 10 мая.",
+        "risk": "date",
+        "suggested_action": "strip"
       },
       {
-        "line_index": 32,
-        "section": "Выходные в GM",
-        "problem": "Некорректное указание цены для покупателей.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 38,
+        "line_index": 36,
         "section": "Городской радар",
-        "problem": "Упоминание о национальном расследовании по сексуальной эксплуатации детей может быть чувствительным и требует осторожности в формулировках.",
-        "risk": "sensitive",
+        "problem": "Дата события указана как 5 декабря 2026 года, но это будущее относительно даты выпуска.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
-        "line_index": 47,
-        "section": "Business/tech события для тебя",
-        "problem": "Некорректная информация о стоимости участия.",
-        "risk": "factual",
-        "suggested_action": "repair"
+        "line_index": 8,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 9,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 36,
+        "section": "Городской радар",
+        "problem": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format",
+        "suggested_action": "strip"
       }
     ],
     "actions": [
       {
-        "line_index": 3,
-        "section": "Свежие новости",
+        "line_index": 1,
+        "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• В Манчестере продолжается судебный процесс над мужем, который признал себя виновным по 60 обвинениям, включая изнасилование и подсыпку веществ своей жене. На шестом дне допроса в суде он продолжает отрицать свою причастность к действиям девяти мужчин, обвиняемых в сексуальных преступлениях против его жены, имя которой не разглашается по юридическим причинам.",
-        "reason": "Текст вводит в заблуждение относительно признания вины и отрицания причастности.",
-        "risk": "factual"
+        "replacement_text": "• Два полицейских получили травмы во время протеста фанатов Манчестер Юнайтед в Каррингтоне 5 декабря 2026 года, что привело к отмене матча против Ковентри Сити; один человек был арестован, и начато полное расследование.",
+        "reason": "Удаление повторяющейся фразы для улучшения читаемости.",
+        "risk": "format"
       },
       {
-        "line_index": 11,
+        "line_index": 3,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Событие произошло в Ливерпуле, что не соответствует geo_scope 'gm'.",
+        "risk": "geo"
+      },
+      {
+        "line_index": 15,
         "section": "Общественный транспорт сегодня",
-        "action": "patch",
-        "replacement_text": "• Автобусы заменят поезда между Манчестер Пикадилли и Манчестер Аэропорт в воскресенье, 6 декабря 2026 года; уточните расписание перед поездкой.",
-        "reason": "Указана неверная дата события, необходимо добавить год.",
+        "action": "strip",
+        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не имеет отношения к текущей дате выпуска.",
         "risk": "date"
       },
       {
         "line_index": 17,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Гарет Саутгейт заявил, что не удивлён уходом Джейсона Уилкокса из Манчестер Сити, указав на недостаток опыта Уилкокса в роли директора по футболу.",
-        "reason": "Джейсон Уилкокс покинул Манчестер Сити, а не Манчестер Юнайтед.",
+        "replacement_text": "• Манчестер Юнайтед одержал победу над Ковентри Сити со счетом 3-1, что стало первой победой Эрика тен Хага на посту главного тренера; матч был задержан из-за протестов фанатов.",
+        "reason": "Неверно указан тренер Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
         "risk": "factual"
       },
       {
-        "line_index": 22,
+        "line_index": 29,
         "section": "Выходные в GM",
-        "action": "patch",
-        "replacement_text": "• В The Fitzgerald в Northern Quarter с 14:30 до 16:30 проходит Burlesque Bottomless Brunch с выступлениями и безлимитными напитками, билеты бесплатные.",
-        "reason": "Цена билетов указана как бесплатная в источнике.",
-        "risk": "factual"
+        "action": "strip",
+        "reason": "Дата события не соответствует информации из источника.",
+        "risk": "date"
       },
       {
-        "line_index": 32,
-        "section": "Выходные в GM",
-        "action": "patch",
-        "replacement_text": "• 6 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход для покупателей свободный.",
-        "reason": "Уточнение информации о бесплатном входе для покупателей.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 38,
+        "line_index": 36,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Жертва банды сутенёров из Рочдейла призывает включить город в национальное расследование по сексуальной эксплуатации детей, которое начнётся 14 декабря в нескольких городах, включая Брадфорд и Лондон, но не в Рочдейле.",
-        "reason": "Смягчение формулировки для чувствительной темы.",
-        "risk": "sensitive"
+        "replacement_text": "• Матч Манчестер Юнайтед против Ковентри Сити был отложен после того, как протестующие заблокировали автобус команды в Каррингтоне 4 декабря 2026 года; новое время начала матча пока не подтверждено.",
+        "reason": "Дата события должна быть в прошлом относительно даты выпуска.",
+        "risk": "date"
       },
       {
-        "line_index": 47,
-        "section": "Business/tech события для тебя",
-        "action": "patch",
-        "replacement_text": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно для членов, £22 для не-членов. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-        "reason": "Уточнение стоимости участия для не-членов.",
-        "risk": "factual"
+        "line_index": 8,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format"
+      },
+      {
+        "line_index": 9,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format"
+      },
+      {
+        "line_index": 14,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format"
+      },
+      {
+        "line_index": 36,
+        "section": "Городской радар",
+        "action": "strip",
+        "reason": "Дублирование информации о протестах Манчестер Юнайтед.",
+        "risk": "format"
       }
     ],
     "warnings": [
-      "Секция 'Билеты / Ticket Radar' содержит много событий, что может затруднить восприятие информации. Рассмотрите возможность сокращения или разделения на подкатегории.",
-      "judge reduce failed: parse_failed no parseable JSON"
+      "В блоке 'Билеты / Ticket Radar' все события проходят в Manchester Academy, что может создать впечатление недостаточного разнообразия. Однако, это не нарушает контракт блока.",
+      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+      "Отсутствие блока 'Еда, открытия и рынки' снижает полноту выпуска."
     ],
-    "notes": "Строка соответствует требованиям: география GM, факты и роли корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка 3 требует уточнения, чтобы избежать путаницы в признании вины и отрицании причастности.; В строке 11 необходимо уточнить год события, чтобы избежать путаницы.; Строка соответст",
+    "notes": "Повторение фразы 'Сроки перенесены' в начале текста создает форматную ошибку.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о событии в Ливерпуле нарушает географический контракт блока.; Строка с устаревшей датой должна быть удалена, чтобы избежать путаницы.; Ошибка в указании тренера Манчесте",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "partial",
-      "chunk_count": 13,
+      "status": "ok",
+      "chunk_count": 10,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -759,13 +998,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2675,
-          "duration_seconds": 1.527
+          "estimated_tokens": 2721,
+          "duration_seconds": 2.06
         },
         {
           "chunk_id": "chunk-02",
@@ -782,8 +1021,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2449,
-          "duration_seconds": 1.235
+          "estimated_tokens": 2446,
+          "duration_seconds": 0.946
         },
         {
           "chunk_id": "chunk-03",
@@ -800,15 +1039,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6715,
-          "duration_seconds": 3.455
+          "estimated_tokens": 6570,
+          "duration_seconds": 1.952
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             11,
-            15
+            16
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -818,29 +1057,11 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4738,
-          "duration_seconds": 2.3
+          "estimated_tokens": 5392,
+          "duration_seconds": 2.199
         },
         {
           "chunk_id": "chunk-05",
-          "status": "ok",
-          "line_range": [
-            16,
-            16
-          ],
-          "sections": [
-            "Что важно сегодня"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2670,
-          "duration_seconds": 1.033
-        },
-        {
-          "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
             17,
@@ -854,51 +1075,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3660,
-          "duration_seconds": 2.625
+          "estimated_tokens": 3698,
+          "duration_seconds": 2.165
+        },
+        {
+          "chunk_id": "chunk-06",
+          "status": "ok",
+          "line_range": [
+            20,
+            29
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 6840,
+          "duration_seconds": 2.241
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            20,
-            31
-          ],
-          "sections": [
-            "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 7376,
-          "duration_seconds": 28.817
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            32,
-            34
-          ],
-          "sections": [
-            "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 4091,
-          "duration_seconds": 2.512
-        },
-        {
-          "chunk_id": "chunk-09",
-          "status": "ok",
-          "line_range": [
-            35,
-            44
+            30,
+            40
           ],
           "sections": [
             "Городской радар"
@@ -908,15 +1111,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7485,
-          "duration_seconds": 49.713
+          "estimated_tokens": 7894,
+          "duration_seconds": 40.824
         },
         {
-          "chunk_id": "chunk-10",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            45,
-            46
+            41,
+            42
           ],
           "sections": [
             "IT и бизнес"
@@ -926,33 +1129,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3063,
-          "duration_seconds": 1.973
+          "estimated_tokens": 3150,
+          "duration_seconds": 5.37
         },
         {
-          "chunk_id": "chunk-11",
+          "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            47,
-            47
-          ],
-          "sections": [
-            "Business/tech события для тебя"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2883,
-          "duration_seconds": 7.286
-        },
-        {
-          "chunk_id": "chunk-12",
-          "status": "ok",
-          "line_range": [
-            48,
-            58
+            43,
+            45
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -962,15 +1147,15 @@
           "action_count": 0,
           "warning_count": 1,
           "error": "",
-          "estimated_tokens": 8826,
-          "duration_seconds": 58.219
+          "estimated_tokens": 4096,
+          "duration_seconds": 20.874
         },
         {
-          "chunk_id": "chunk-13",
+          "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            59,
-            59
+            46,
+            46
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -980,22 +1165,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2760,
-          "duration_seconds": 4.391
+          "estimated_tokens": 2765,
+          "duration_seconds": 5.995
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "parse_failed",
+        "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "",
-        "critical_error_count": 0,
-        "action_count": 0,
-        "warning_count": 0,
-        "error": "no parseable JSON",
-        "estimated_tokens": 11412,
-        "duration_seconds": 30.823
+        "decision": "repair_required",
+        "critical_error_count": 4,
+        "action_count": 4,
+        "warning_count": 2,
+        "error": "",
+        "estimated_tokens": 10648,
+        "duration_seconds": 24.392
       },
       "max_workers": 3,
       "chunk_line_target": 12,
