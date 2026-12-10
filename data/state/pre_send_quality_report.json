@@ -2,196 +2,189 @@
   "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair left 3 known factual operation(s) unresolved; delivery continues as degraded",
+  "reason": "pre-send repair left 1 known factual operation(s) unresolved; delivery continues as degraded",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-09",
-  "pipeline_run_id": "20261209T080153+0000",
-  "digest_sha256": "4cbed7a916b2fa0af26270fdc3269706b9746c75ca3e003e005e792170f44b50",
-  "duration_seconds": 71.768,
+  "run_date_london": "2026-12-10",
+  "pipeline_run_id": "20261210T080150+0000",
+  "digest_sha256": "897151446d88e87eb94fe7d0fca0e24de3edd4b6b114ccf9c63eb904dadc2282",
+  "duration_seconds": 87.184,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 1,
-      "section": "Главная история дня",
-      "problem": "Не упомянут второй пострадавший пожарный, что может исказить восприятие инцидента.",
+      "line_index": 10,
+      "section": "Свежие новости",
+      "problem": "Текст не уточняет, что пара утверждает о дискриминации, а не суд.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 9,
-      "section": "Свежие новости",
-      "problem": "Дублирование информации о том же инциденте, что и в строке 3.",
-      "risk": "factual",
+      "line_index": 13,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата события в прошлом, не актуально для сегодняшнего выпуска.",
+      "risk": "date",
       "suggested_action": "strip"
     },
     {
       "line_index": 17,
       "section": "Футбол",
-      "problem": "Строка не соответствует тематике раздела 'Футбол'.",
-      "risk": "geo",
-      "suggested_action": "strip"
+      "problem": "Энцо Мареска не является менеджером Манчестер Сити.",
+      "risk": "factual",
+      "suggested_action": "repair"
     },
     {
-      "line_index": 20,
+      "line_index": 19,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 30,
+      "section": "Выходные в GM",
+      "problem": "Неправильное указание цены для покупателей.",
+      "risk": "factual",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 33,
       "section": "Городской радар",
-      "problem": "Дата открытия паба указана неверно. Паб открылся в сентябре, а не сейчас.",
+      "problem": "Неверное количество мест в многоквартирном доме.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 24,
-      "section": "Business/tech события для тебя",
-      "problem": "Некорректная информация о стоимости участия.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 25,
-      "section": "Дальние анонсы",
-      "problem": "Событие не соответствует контракту блока.",
-      "risk": "geo",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 26,
-      "section": "Дальние анонсы",
-      "problem": "Событие не соответствует контракту блока.",
-      "risk": "geo",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 9,
+      "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
+      "problem": "Некорректное описание проекта United Utilities.",
       "risk": "factual",
-      "suggested_action": "strip"
+      "suggested_action": "repair"
     },
     {
-      "line_index": 17,
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Некорректные даты закрытия трамвайных линий.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 15,
       "section": "Футбол",
-      "problem": "Неправильная секция для новости о восстановлении зданий парламента.",
+      "problem": "Некорректное описание ситуации с Манчестер Сити.",
       "risk": "factual",
-      "suggested_action": "strip"
+      "suggested_action": "repair"
     },
     {
-      "line_index": 25,
-      "section": "Дальние анонсы",
-      "problem": "Событие в Манчестере, но не соответствует дальним анонсам.",
-      "risk": "geo",
-      "suggested_action": "strip"
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "problem": "Дублирование информации о мероприятиях в The Lowry.",
+      "risk": "format",
+      "suggested_action": "repair"
     },
     {
-      "line_index": 26,
-      "section": "Дальние анонсы",
-      "problem": "Событие в Манчестере, но не соответствует дальним анонсам.",
-      "risk": "geo",
-      "suggested_action": "strip"
+      "line_index": 33,
+      "section": "Городской радар",
+      "problem": "Некорректное описание аварии с участием полицейского автомобиля.",
+      "risk": "factual",
+      "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 1,
-      "section": "Главная история дня",
+      "line_index": 10,
+      "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Два пожарных получили травмы во время тушения крупного пожара на Александра Роуд в Eccles 8 декабря 2026 года. Один из них получил серьезные травмы. Службы экстренной помощи работали на месте происшествия несколько часов.",
-      "reason": "Уточнение количества пострадавших пожарных для точности информации.",
+      "replacement_text": "• Христианская пара подает в апелляционный суд против решения совета Манчестера о отклонении их заявки на приемные родители, утверждая, что это дискриминация.",
+      "reason": "Уточнение, что пара утверждает о дискриминации, а не суд.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 13,
+      "section": "Общественный транспорт сегодня",
+      "action": "strip",
+      "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+      "risk": "date",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 17,
+      "section": "Футбол",
+      "action": "replace",
+      "replacement_text": "• Энцо Мареска имеет 17 дней, чтобы воспользоваться благоприятными условиями для своей команды.",
+      "reason": "Энцо Мареска не является менеджером Манчестер Сити, это фактическая ошибка.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 19,
+      "section": "Выходные в GM",
+      "action": "patch",
+      "replacement_text": "• 10 декабря в The Lowry — The Jolly Christmas Postman. На площадке: семейное мероприятие, вход £20.50.",
+      "reason": "Дата начала события должна быть 10 декабря, а не 11 декабря.",
+      "risk": "date"
+    },
+    {
+      "line_index": 30,
+      "section": "Выходные в GM",
+      "action": "patch",
+      "replacement_text": "• 13 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход и парковка для покупателей бесплатные.",
+      "reason": "Уточнение информации о бесплатном входе и парковке для покупателей.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 33,
+      "section": "Городской радар",
+      "action": "patch",
+      "replacement_text": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 46 мест в Ли.",
+      "reason": "Количество мест в многоквартирном доме должно быть 46, а не 37.",
       "risk": "factual"
     },
     {
       "line_index": 3,
       "section": "Свежие новости",
-      "action": "keep",
-      "reason": "Информация точная и соответствует источнику.",
-      "risk": "factual",
-      "replacement_text": ""
+      "action": "patch",
+      "replacement_text": "• Компания United Utilities подала заявку на строительство жилого комплекса на зеленых землях в Болтоне, недалеко от M61. Они утверждают, что эта территория должна классифицироваться как 'серый пояс', так как не выполняет основных функций зеленого пояса.",
+      "reason": "Уточнение описания проекта.",
+      "risk": "factual"
     },
     {
-      "line_index": 9,
-      "section": "Свежие новости",
-      "action": "strip",
-      "reason": "Дублирование информации о том же инциденте, что и в строке 3.",
-      "risk": "factual",
-      "replacement_text": ""
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов.",
+      "reason": "Исправление дат закрытия.",
+      "risk": "date"
     },
     {
-      "line_index": 17,
+      "line_index": 15,
       "section": "Футбол",
-      "action": "strip",
-      "reason": "Строка о политике не имеет отношения к разделу 'Футбол'.",
-      "risk": "geo",
-      "replacement_text": ""
+      "action": "patch",
+      "replacement_text": "• Манчестер Юнайтед, Арсенал, Ливерпуль и Тоттенхэм Hotspur готовятся потребовать компенсацию, если Манчестер Сити проиграет апелляцию по 114 обвинениям.",
+      "reason": "Уточнение ситуации с Манчестер Сити.",
+      "risk": "factual"
     },
     {
-      "line_index": 20,
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "action": "strip",
+      "replacement_text": "",
+      "reason": "Удаление дублирующей информации о мероприятиях в The Lowry.",
+      "risk": "format"
+    },
+    {
+      "line_index": 33,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Паб Old Packet House в Алтринчаме, который открылся после ремонта стоимостью 400 000 фунтов стерлингов в сентябре, приглашает жителей насладиться новыми зимними предложениями.",
-      "reason": "Уточнение даты открытия паба для соответствия фактам.",
+      "replacement_text": "• 18-летний парень серьезно пострадал в аварии с полицейским автомобилем и электрическим скутером в Манчестере, что привело к закрытию дорог.",
+      "reason": "Уточнение описания аварии.",
       "risk": "factual"
-    },
-    {
-      "line_index": 24,
-      "section": "Business/tech события для тебя",
-      "action": "patch",
-      "replacement_text": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно для членов, £22 для не-членов. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-      "reason": "Уточнение стоимости участия для не-членов.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 25,
-      "section": "Дальние анонсы",
-      "action": "strip",
-      "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-      "risk": "geo",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 26,
-      "section": "Дальние анонсы",
-      "action": "strip",
-      "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-      "risk": "geo",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 9,
-      "section": "Свежие новости",
-      "action": "strip",
-      "reason": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
-      "risk": "factual",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 17,
-      "section": "Футбол",
-      "action": "strip",
-      "reason": "Неправильная секция для новости о восстановлении зданий парламента.",
-      "risk": "factual",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 25,
-      "section": "Дальние анонсы",
-      "action": "strip",
-      "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-      "risk": "geo",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 26,
-      "section": "Дальние анонсы",
-      "action": "strip",
-      "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-      "risk": "geo",
-      "replacement_text": ""
     }
   ],
   "warnings": [
-    "Недостаточное количество элементов в секции 'Что важно сегодня'.",
-    "Отсутствие секции 'Еда, открытия и рынки'."
+    "Текст содержит избыточную информацию о времени и дате события, что может быть упрощено для лучшей читаемости.",
+    "Недостаточное количество элементов в разделе 'Что важно сегодня'.",
+    "Отсутствие блока 'Еда, открытия и рынки'."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -203,11 +196,10 @@
       "Общественный транспорт сегодня": 2,
       "Что важно сегодня": 1,
       "Футбол": 3,
-      "Городской радар": 5,
-      "IT и бизнес": 1,
+      "Выходные в GM": 12,
+      "Городской радар": 3,
       "Business/tech события для тебя": 1,
-      "Дальние анонсы": 2,
-      "Билеты / Ticket Radar": 5,
+      "Билеты / Ticket Radar": 7,
       "Русскоязычные концерты и стендап UK": 2
     },
     "core_counts": {
@@ -215,49 +207,51 @@
       "Что важно сегодня": 1,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 5,
-      "Билеты / Ticket Radar": 5,
+      "Городской радар": 3,
+      "Выходные в GM": 12,
+      "Билеты / Ticket Radar": 7,
       "Русскоязычные концерты и стендап UK": 2,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 1,
       "Футбол": 3
     },
-    "ticket_items": 7,
-    "core_items": 21,
+    "ticket_items": 9,
+    "core_items": 31,
     "writer_quality_counts": {
-      "included_candidates": 34,
-      "rendered_candidates": 33,
+      "included_candidates": 42,
+      "rendered_candidates": 42,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 1,
+      "dropped_low_quality": 0,
       "replaced_from_plan_backup": 0,
-      "removed_with_reason": 1
+      "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 100,
+      "ok": 104,
       "partial": 2,
-      "stale": 9,
-      "empty": 15,
+      "stale": 7,
+      "empty": 14,
       "failed": 4,
-      "zero_yield": 77,
+      "zero_yield": 75,
       "no_contribution_breakdown": {
         "fetch_failed": 4,
-        "all_rejected": 77,
-        "idle_no_items": 31
+        "all_rejected": 75,
+        "idle_no_items": 25
       },
       "zero_contribution_by_stage": {
-        "selected": 34,
-        "written": 43,
-        "parsed": 31,
+        "written": 40,
+        "parsed": 25,
+        "selected": 35,
         "fetched": 4
       },
-      "weekend_source_coverage_incidents": 61
+      "weekend_source_coverage_incidents": 50
     },
     "input_alerts_before_judge": [
       "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Городской радар: 3 item(s), emergency floor 5",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "source failures: 4"
     ]
@@ -265,21 +259,17 @@
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 20 has unchecked number/date token(s): 400",
-      "multiple actions target line 9",
-      "multiple actions target line 17",
-      "multiple actions target line 25",
-      "multiple actions target line 26"
+      "multiple actions target line 33"
     ],
     "can_apply_actions": true,
-    "action_count": 12
+    "action_count": 11
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 33,
-    "matched_lines": 33,
+    "checked_lines": 42,
+    "matched_lines": 42,
     "applicable_lines": 0,
-    "unmatched_lines": 0,
+    "unmatched_lines": 3,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -291,213 +281,253 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 7,
-    "attempted": 6,
-    "applied": 6,
-    "model_patch_applied": 2,
+    "requested": 11,
+    "attempted": 9,
+    "applied": 8,
+    "model_patch_applied": 3,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 4,
-    "stripped": 0,
-    "unresolved": 3,
-    "blocking_unresolved": 3,
-    "resolved": 4,
-    "resolved_in_place": 3,
+    "reserve_replacement_used": 1,
+    "stripped": 4,
+    "unresolved": 1,
+    "blocking_unresolved": 1,
+    "resolved": 10,
+    "resolved_in_place": 6,
     "resolved_by_replacement": 1,
-    "resolved_by_removal": 0,
-    "fact_lock_rejected": 0,
-    "enrich_attempted": 6,
+    "resolved_by_removal": 3,
+    "fact_lock_rejected": 2,
+    "enrich_attempted": 10,
     "post_check_errors": [],
-    "geo_contract_rejected": [
-      {
-        "line_index": 17,
-        "section": "Футбол",
-        "geo_scope": "gm_subject",
-        "reason": "Строка о политике не имеет отношения к разделу 'Футбол'.",
-        "gm_anchor_present": false
-      },
-      {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "geo_scope": "gm",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-        "gm_anchor_present": true
-      },
-      {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "geo_scope": "gm",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-        "gm_anchor_present": true
-      },
-      {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "geo_scope": "gm",
-        "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "gm_anchor_present": true
-      },
-      {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "geo_scope": "gm",
-        "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "gm_anchor_present": true
-      }
-    ],
+    "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
+        "line_index": 10,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Уточнение количества пострадавших пожарных для точности информации.",
+        "reason": "Уточнение, что пара утверждает о дискриминации, а не суд.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Не упомянут второй пострадавший пожарный, что может исказить восприятие инцидента.",
+        "critical_problem": "Текст не уточняет, что пара утверждает о дискриминации, а не суд.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "lead",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-firefighter-seriously-injured-emergency-services-35029363-a57984047261",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/firefighter-seriously-injured-emergency-services-35029363",
-        "original_html": "<b>Пожарный получил серьезные травмы во время тушения крупного пожара на Александра Роуд в Eccles 8 декабря 2026 года.</b> Службы экстренной помощи работали на месте происшествия несколько часов. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/firefighter-seriously-injured-emergency-services-35029363\">MEN</a>",
+        "plan_slot_id": "last_24h-08",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-christian-couple-rejected-as-foster-35031698-ea50409b7bfa",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/christian-couple-rejected-as-foster-35031698",
+        "original_html": "• Христианская пара подает в апелляционный суд против решения совета Манчестера о отклонении их заявки на приемные родители, ссылаясь на дискриминацию. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/christian-couple-rejected-as-foster-35031698\">MEN Latest News</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 13,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "strip",
+        "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события в прошлом, не актуально для сегодняшнего выпуска.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-02",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 17,
+        "section": "Футбол",
+        "requested_action": "replace",
+        "reason": "Энцо Мареска не является менеджером Манчестер Сити, это фактическая ошибка.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Энцо Мареска не является менеджером Манчестер Сити.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "football-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-17-days-seize-35031859-16aeefe9cf68",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/enzo-maresca-17-days-seize-35031859",
+        "original_html": "• Энцо Мареска имеет 17 дней, чтобы воспользоваться благоприятными условиями для Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/enzo-maresca-17-days-seize-35031859\">MEN Manchester City</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 19,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Дата начала события должна быть 10 декабря, а не 11 декабря.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события указана неверно.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "weekend_activities-09",
+        "candidate_fingerprint": "event-event-the-jolly-christmas-postman-2026-12-10-lowry-005bdf5c5c65",
+        "original_url_identity": "thelowry.com/whats-on/the-jolly-christmas-postman-1q3r",
+        "original_html": "• 11 декабря в The Lowry — The Jolly Christmas Postman. На площадке: семейное мероприятие, вход £20.50. <a href=\"https://thelowry.com/whats-on/the-jolly-christmas-postman-1q3r\">The Lowry</a>",
+        "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
+        "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2026-12-12-fe1ca766c0b2",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 30,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Уточнение информации о бесплатном входе и парковке для покупателей.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Неправильное указание цены для покупателей.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "weekend_activities-06",
+        "candidate_fingerprint": "event-event-the-big-stockport-car-boot-romiley-2026-12-13-waterside-farm-otterspool-road-34ab4c03df66",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
+        "original_html": "• 13 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный. <a href=\"https://manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley\">The BIG Stockport Car Boot</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 33,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Количество мест в многоквартирном доме должно быть 46, а не 37.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "city_watch-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cv62pedp57lko-c14322664782",
+        "original_url_identity": "bbc.com/news/articles/cv62pedp57lko",
+        "original_html": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 37 мест в Ли. <a href=\"https://bbc.co.uk/news/articles/cv62pedp57lko\">BBC Manchester</a>",
         "post_check_passed": true
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "requested_action": "keep",
-        "reason": "Информация точная и соответствует источнику.",
-        "risk": "factual",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "unresolved",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c8e39pzz0yy4o-7f710374595e",
-        "original_url_identity": "bbc.com/news/articles/c8e39pzz0yy4o",
-        "original_html": "• В результате столкновения полицейской машины и скутера в Нортендене, Манчестер, 18-летний парень получил серьезные травмы. Инцидент произошел около 01:00 GMT на перекрестке Палатин Роуд и Лонгли Лейн. Пострадавший был доставлен в больницу, его травмы, к счастью, не угрожают жизни. Полиция закрыла дороги в этом районе и призвала людей избегать его. <a href=\"https://bbc.com/news/articles/c8e39pzz0yy4o\">BBC Manchester</a>",
-        "keep_rejected": "known_factual_error",
-        "replacement_fingerprint": "url-bolton-gov-uk-news-article-2167-bolton-council-invites-comments-on-budget-plans-39d0de2177c4",
-        "post_check_passed": false
-      },
-      {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "requested_action": "strip",
-        "reason": "Дублирование информации о том же инциденте, что и в строке 3.",
-        "risk": "factual",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "unresolved",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-07",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-boy-riding-e-scooter-left-35025496-5c8788086ad6",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496",
-        "original_html": "• 18-летний парень, катавшийся на электросамокате, получил серьезные травмы в результате аварии с полицейской машиной в Нортендене, Манчестер. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496\">MEN Latest News</a>",
-        "replacement_fingerprint": "url-manchester-gov-uk-news-stories-2026-clarion-secures-planning-permission-for-75-new-affordable-homes-in-gorton-8eb6b60a27b7",
-        "post_check_passed": false
-      },
-      {
-        "line_index": 20,
-        "section": "Городской радар",
         "requested_action": "patch",
-        "reason": "Уточнение даты открытия паба для соответствия фактам.",
+        "reason": "Уточнение описания проекта.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Дата открытия паба указана неверно. Паб открылся в сентябре, а не сейчас.",
+        "critical_problem": "Некорректное описание проекта United Utilities.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-emergency-response-depot-created-green-35034278-9ee970869c14",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/emergency-response-depot-created-green-35034278",
+        "original_html": "• Совет Вигана одобрил создание депо для экстренного реагирования на зелёной зоне рядом с M6 и East Lancs Road. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/emergency-response-depot-created-green-35034278\">MEN Latest News</a>",
+        "model_replacement_rejected": "fact_lock: m61",
+        "backup_outcome": "backup_chain_exhausted",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Исправление дат закрытия.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Некорректные даты закрытия трамвайных линий.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-01",
+        "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-transpennine-express-services-to-from-mancheste-da014b0a9af0",
+        "original_url_identity": "nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-transpennine-express-services-to-from-mancheste",
+        "original_html": "• National Rail: С 7 по 11 декабря 2026 года изменены расписания вечерних и утренних поездов TransPennine Express до и из Манчестера Виктория из-за перебоев в движении. <a href=\"https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-transpennine-express-services-to-from-mancheste\">National Rail Enquiries</a>",
+        "model_replacement_rejected": "fact_lock: 1 ноября 2026, 19 октября, metrolink",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 15,
+        "section": "Футбол",
+        "requested_action": "patch",
+        "reason": "Уточнение ситуации с Манчестер Сити.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Некорректное описание ситуации с Манчестер Сити.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "city_watch-03",
-        "candidate_fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-08-a-taste-of-winter-at-the-old-packet-house-3d392a1305ea",
-        "original_url_identity": "altrincham.todaynews.co.uk/news/2026/12/08/a-taste-of-winter-at-the-old-packet-house",
-        "original_html": "• Паб Old Packet House в Алтринчаме вновь открылся после ремонта стоимостью 400 000 фунтов стерлингов, приглашая жителей насладиться новыми зимними предложениями. <a href=\"https://altrincham.todaynews.co.uk/news/2026/12/08/a-taste-of-winter-at-the-old-packet-house\">Altrincham Today</a>",
-        "verification": "structured fact already rendered correctly",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-massive-amount-money-man-united-35034647-56efe8d242d5",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/massive-amount-money-man-united-35034647",
+        "original_html": "• Манчестер Юнайтед, Арсенал, Ливерпуль и Тоттенхэм Hotspur готовятся потребовать компенсацию, если Манчестер Сити проиграет апелляцию по 114 обвинениям. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/massive-amount-money-man-united-35034647\">MEN Manchester United</a>",
+        "verification": "judge correction matches the existing visible facts",
         "post_check_passed": true
       },
       {
-        "line_index": 24,
-        "section": "Business/tech события для тебя",
-        "requested_action": "patch",
-        "reason": "Уточнение стоимости участия для не-членов.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Некорректная информация о стоимости участия.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "professional_events-01",
-        "candidate_fingerprint": "event-event-networking-networking-central-manchester-december-2026-wednesday-9-dec-2pm-4pm-2026-12-09-manchester-central-893cda5db19e",
-        "original_url_identity": "gmchamber.co.uk/events/networking-central-manchester-december-2026",
-        "original_html": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/networking-central-manchester-december-2026\">GM Chamber Events</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 9,
-        "section": "Свежие новости",
+        "line_index": 18,
+        "section": "Выходные в GM",
         "requested_action": "strip",
-        "reason": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
-        "risk": "factual",
+        "reason": "Удаление дублирующей информации о мероприятиях в The Lowry.",
+        "risk": "format",
         "critical_error": true,
-        "critical_problem": "Дублирование информации о том же инциденте, что и в строке 3.",
+        "critical_problem": "Дублирование информации о мероприятиях в The Lowry.",
         "completeness_concept": "",
         "outcome": "unresolved",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-07",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-boy-riding-e-scooter-left-35025496-5c8788086ad6",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496",
-        "original_html": "• 18-летний парень, катавшийся на электросамокате, получил серьезные травмы в результате аварии с полицейской машиной в Нортендене, Манчестер. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496\">MEN Latest News</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breightmets-ten-year-thriving-vision-35023909-d631435d3a24",
+        "method": "removed",
+        "plan_slot_id": "",
+        "candidate_fingerprint": "",
+        "original_url_identity": "",
+        "original_html": "<i>Фестивали и специальные события</i>",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": false
       },
       {
-        "line_index": 17,
-        "section": "Футбол",
-        "requested_action": "strip",
-        "reason": "Неправильная секция для новости о восстановлении зданий парламента.",
+        "line_index": 33,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Уточнение описания аварии.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Строка не соответствует тематике раздела 'Футбол'.",
+        "critical_problem": "Неверное количество мест в многоквартирном доме.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-theguardian-com-politics-live-2026-dec-08-mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates-746b091d1b0d",
-        "original_url_identity": "theguardian.com/politics/live/2026/dec/08/mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates",
-        "original_html": "• Депутаты одобрили план по восстановлению зданий парламента стоимостью £3 миллиарда. <a href=\"https://theguardian.com/politics/live/2026/dec/08/mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates\">Guardian Manchester City</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-talk-backfires-man-35029049-5bae37f5dac9",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "city_watch-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cv62pedp57lko-c14322664782",
+        "original_url_identity": "bbc.com/news/articles/cv62pedp57lko",
+        "original_html": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 37 мест в Ли. <a href=\"https://bbc.co.uk/news/articles/cv62pedp57lko\">BBC Manchester</a>",
+        "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "главная история дня::уточнение количества пострадавших пожарных для точности информации.",
+        "group_key": "свежие новости::уточнение, что пара утверждает о дискриминации, а не суд.",
         "actions": [
           {
-            "line_index": 1,
-            "section": "Главная история дня",
+            "line_index": 10,
+            "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Уточнение количества пострадавших пожарных для точности информации.",
+            "reason": "Уточнение, что пара утверждает о дискриминации, а не суд.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Не упомянут второй пострадавший пожарный, что может исказить восприятие инцидента.",
+            "critical_problem": "Текст не уточняет, что пара утверждает о дискриминации, а не суд.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
-            "plan_slot_id": "lead",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-firefighter-seriously-injured-emergency-services-35029363-a57984047261",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/firefighter-seriously-injured-emergency-services-35029363",
-            "original_html": "<b>Пожарный получил серьезные травмы во время тушения крупного пожара на Александра Роуд в Eccles 8 декабря 2026 года.</b> Службы экстренной помощи работали на месте происшествия несколько часов. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/firefighter-seriously-injured-emergency-services-35029363\">MEN</a>",
+            "plan_slot_id": "last_24h-08",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-christian-couple-rejected-as-foster-35031698-ea50409b7bfa",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/christian-couple-rejected-as-foster-35031698",
+            "original_html": "• Христианская пара подает в апелляционный суд против решения совета Манчестера о отклонении их заявки на приемные родители, ссылаясь на дискриминацию. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/christian-couple-rejected-as-foster-35031698\">MEN Latest News</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 1,
+            "line_index": 10,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -505,94 +535,120 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::информация точная и соответствует источнику.",
+        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
         "actions": [
           {
-            "line_index": 3,
-            "section": "Свежие новости",
-            "requested_action": "keep",
-            "reason": "Информация точная и соответствует источнику.",
-            "risk": "factual",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "unresolved",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c8e39pzz0yy4o-7f710374595e",
-            "original_url_identity": "bbc.com/news/articles/c8e39pzz0yy4o",
-            "original_html": "• В результате столкновения полицейской машины и скутера в Нортендене, Манчестер, 18-летний парень получил серьезные травмы. Инцидент произошел около 01:00 GMT на перекрестке Палатин Роуд и Лонгли Лейн. Пострадавший был доставлен в больницу, его травмы, к счастью, не угрожают жизни. Полиция закрыла дороги в этом районе и призвала людей избегать его. <a href=\"https://bbc.com/news/articles/c8e39pzz0yy4o\">BBC Manchester</a>",
-            "keep_rejected": "known_factual_error",
-            "replacement_fingerprint": "url-bolton-gov-uk-news-article-2167-bolton-council-invites-comments-on-budget-plans-39d0de2177c4",
-            "post_check_passed": false
-          }
-        ],
-        "outcome": "unresolved",
-        "post_checks": [
-          {
-            "line_index": 3,
-            "passed": false,
-            "detail": "shared prose policy still fails"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "свежие новости::дублирование информации о том же инциденте, что и в строке #",
-        "actions": [
-          {
-            "line_index": 9,
-            "section": "Свежие новости",
+            "line_index": 13,
+            "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Дублирование информации о том же инциденте, что и в строке 3.",
-            "risk": "factual",
-            "critical_error": false,
-            "critical_problem": "",
+            "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата события в прошлом, не актуально для сегодняшнего выпуска.",
             "completeness_concept": "",
-            "outcome": "unresolved",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-07",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-boy-riding-e-scooter-left-35025496-5c8788086ad6",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496",
-            "original_html": "• 18-летний парень, катавшийся на электросамокате, получил серьезные травмы в результате аварии с полицейской машиной в Нортендене, Манчестер. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496\">MEN Latest News</a>",
-            "replacement_fingerprint": "url-manchester-gov-uk-news-stories-2026-clarion-secures-planning-permission-for-75-new-affordable-homes-in-gorton-8eb6b60a27b7",
-            "post_check_passed": false
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-02",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
           }
         ],
-        "outcome": "unresolved",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 9,
-            "passed": false,
-            "detail": "shared prose policy still fails"
-          },
-          {
-            "check": "duplicate_identity",
-            "identity": "topic:incident:manchester boy riding e scooter left seriously injured in 1am police car crash in manchester|new story|2026 12 08",
-            "visible_count": 0,
-            "passed": true
+            "line_index": 13,
+            "passed": true,
+            "detail": "slot removed and source absent"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::уточнение даты открытия паба для соответствия фактам.",
+        "group_key": "футбол::энцо мареска не является менеджером манчестер сити, это фактическая ошибка.",
         "actions": [
           {
-            "line_index": 20,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Уточнение даты открытия паба для соответствия фактам.",
+            "line_index": 17,
+            "section": "Футбол",
+            "requested_action": "replace",
+            "reason": "Энцо Мареска не является менеджером Манчестер Сити, это фактическая ошибка.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Дата открытия паба указана неверно. Паб открылся в сентябре, а не сейчас.",
+            "critical_problem": "Энцо Мареска не является менеджером Манчестер Сити.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-17-days-seize-35031859-16aeefe9cf68",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/enzo-maresca-17-days-seize-35031859",
+            "original_html": "• Энцо Мареска имеет 17 дней, чтобы воспользоваться благоприятными условиями для Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/enzo-maresca-17-days-seize-35031859\">MEN Manchester City</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 17,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::дата начала события должна быть 10 декабря, а не 11 декабря.",
+        "actions": [
+          {
+            "line_index": 19,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Дата начала события должна быть 10 декабря, а не 11 декабря.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата события указана неверно.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "weekend_activities-09",
+            "candidate_fingerprint": "event-event-the-jolly-christmas-postman-2026-12-10-lowry-005bdf5c5c65",
+            "original_url_identity": "thelowry.com/whats-on/the-jolly-christmas-postman-1q3r",
+            "original_html": "• 11 декабря в The Lowry — The Jolly Christmas Postman. На площадке: семейное мероприятие, вход £20.50. <a href=\"https://thelowry.com/whats-on/the-jolly-christmas-postman-1q3r\">The Lowry</a>",
+            "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
+            "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2026-12-12-fe1ca766c0b2",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_replacement",
+        "post_checks": [
+          {
+            "line_index": 19,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::уточнение информации о бесплатном входе и парковке для покупателей.",
+        "actions": [
+          {
+            "line_index": 30,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Уточнение информации о бесплатном входе и парковке для покупателей.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Неправильное указание цены для покупателей.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "city_watch-03",
-            "candidate_fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-08-a-taste-of-winter-at-the-old-packet-house-3d392a1305ea",
-            "original_url_identity": "altrincham.todaynews.co.uk/news/2026/12/08/a-taste-of-winter-at-the-old-packet-house",
-            "original_html": "• Паб Old Packet House в Алтринчаме вновь открылся после ремонта стоимостью 400 000 фунтов стерлингов, приглашая жителей насладиться новыми зимними предложениями. <a href=\"https://altrincham.todaynews.co.uk/news/2026/12/08/a-taste-of-winter-at-the-old-packet-house\">Altrincham Today</a>",
+            "plan_slot_id": "weekend_activities-06",
+            "candidate_fingerprint": "event-event-the-big-stockport-car-boot-romiley-2026-12-13-waterside-farm-otterspool-road-34ab4c03df66",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley",
+            "original_html": "• 13 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный. <a href=\"https://manchester-rocks.co.uk/things-to-do/the-big-stockport-car-boot-romiley\">The BIG Stockport Car Boot</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -600,7 +656,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 20,
+            "line_index": 30,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -608,30 +664,30 @@
         "known_factual_error": true
       },
       {
-        "group_key": "business/tech события для тебя::уточнение стоимости участия для не-членов.",
+        "group_key": "городской радар::количество мест в многоквартирном доме должно быть 46, а не 37.",
         "actions": [
           {
-            "line_index": 24,
-            "section": "Business/tech события для тебя",
+            "line_index": 33,
+            "section": "Городской радар",
             "requested_action": "patch",
-            "reason": "Уточнение стоимости участия для не-членов.",
+            "reason": "Количество мест в многоквартирном доме должно быть 46, а не 37.",
             "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Некорректная информация о стоимости участия.",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
-            "plan_slot_id": "professional_events-01",
-            "candidate_fingerprint": "event-event-networking-networking-central-manchester-december-2026-wednesday-9-dec-2pm-4pm-2026-12-09-manchester-central-893cda5db19e",
-            "original_url_identity": "gmchamber.co.uk/events/networking-central-manchester-december-2026",
-            "original_html": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/networking-central-manchester-december-2026\">GM Chamber Events</a>",
+            "plan_slot_id": "city_watch-01",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cv62pedp57lko-c14322664782",
+            "original_url_identity": "bbc.com/news/articles/cv62pedp57lko",
+            "original_html": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 37 мест в Ли. <a href=\"https://bbc.co.uk/news/articles/cv62pedp57lko\">BBC Manchester</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 24,
+            "line_index": 33,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -639,92 +695,199 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::дублирование информации о происшествии с полицейской машиной и электросамокатом",
+        "group_key": "свежие новости::уточнение описания проекта.",
         "actions": [
           {
-            "line_index": 9,
+            "line_index": 3,
             "section": "Свежие новости",
-            "requested_action": "strip",
-            "reason": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
+            "requested_action": "patch",
+            "reason": "Уточнение описания проекта.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Дублирование информации о том же инциденте, что и в строке 3.",
+            "critical_problem": "Некорректное описание проекта United Utilities.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-emergency-response-depot-created-green-35034278-9ee970869c14",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/emergency-response-depot-created-green-35034278",
+            "original_html": "• Совет Вигана одобрил создание депо для экстренного реагирования на зелёной зоне рядом с M6 и East Lancs Road. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/emergency-response-depot-created-green-35034278\">MEN Latest News</a>",
+            "model_replacement_rejected": "fact_lock: m61",
+            "backup_outcome": "backup_chain_exhausted",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 3,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::исправление дат закрытия.",
+        "actions": [
+          {
+            "line_index": 12,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Исправление дат закрытия.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Некорректные даты закрытия трамвайных линий.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-01",
+            "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-transpennine-express-services-to-from-mancheste-da014b0a9af0",
+            "original_url_identity": "nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-transpennine-express-services-to-from-mancheste",
+            "original_html": "• National Rail: С 7 по 11 декабря 2026 года изменены расписания вечерних и утренних поездов TransPennine Express до и из Манчестера Виктория из-за перебоев в движении. <a href=\"https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-transpennine-express-services-to-from-mancheste\">National Rail Enquiries</a>",
+            "model_replacement_rejected": "fact_lock: 1 ноября 2026, 19 октября, metrolink",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 12,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::уточнение ситуации с манчестер сити.",
+        "actions": [
+          {
+            "line_index": 15,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Уточнение ситуации с Манчестер Сити.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Некорректное описание ситуации с Манчестер Сити.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-massive-amount-money-man-united-35034647-56efe8d242d5",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/massive-amount-money-man-united-35034647",
+            "original_html": "• Манчестер Юнайтед, Арсенал, Ливерпуль и Тоттенхэм Hotspur готовятся потребовать компенсацию, если Манчестер Сити проиграет апелляцию по 114 обвинениям. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/massive-amount-money-man-united-35034647\">MEN Manchester United</a>",
+            "verification": "judge correction matches the existing visible facts",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 15,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::удаление дублирующей информации о мероприятиях в the lowry",
+        "actions": [
+          {
+            "line_index": 18,
+            "section": "Выходные в GM",
+            "requested_action": "strip",
+            "reason": "Удаление дублирующей информации о мероприятиях в The Lowry.",
+            "risk": "format",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о мероприятиях в The Lowry.",
             "completeness_concept": "",
             "outcome": "unresolved",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-07",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-boy-riding-e-scooter-left-35025496-5c8788086ad6",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496",
-            "original_html": "• 18-летний парень, катавшийся на электросамокате, получил серьезные травмы в результате аварии с полицейской машиной в Нортендене, Манчестер. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/boy-riding-e-scooter-left-35025496\">MEN Latest News</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breightmets-ten-year-thriving-vision-35023909-d631435d3a24",
+            "method": "removed",
+            "plan_slot_id": "",
+            "candidate_fingerprint": "",
+            "original_url_identity": "",
+            "original_html": "<i>Фестивали и специальные события</i>",
+            "removal_reason": "duplicate_after_plan",
             "post_check_passed": false
           }
         ],
         "outcome": "unresolved",
         "post_checks": [
           {
-            "line_index": 9,
+            "line_index": 18,
             "passed": false,
-            "detail": "shared prose policy still fails"
-          },
-          {
-            "check": "duplicate_identity",
-            "identity": "topic:incident:manchester boy riding e scooter left seriously injured in 1am police car crash in manchester|new story|2026 12 08",
-            "visible_count": 0,
-            "passed": true
+            "detail": "removed source is still visible"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::неправильная секция для новости о восстановлении зданий парламента.",
+        "group_key": "городской радар::уточнение описания аварии.",
         "actions": [
           {
-            "line_index": 17,
-            "section": "Футбол",
-            "requested_action": "strip",
-            "reason": "Неправильная секция для новости о восстановлении зданий парламента.",
+            "line_index": 33,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Уточнение описания аварии.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Строка не соответствует тематике раздела 'Футбол'.",
+            "critical_problem": "Неверное количество мест в многоквартирном доме.",
             "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-theguardian-com-politics-live-2026-dec-08-mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates-746b091d1b0d",
-            "original_url_identity": "theguardian.com/politics/live/2026/dec/08/mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates",
-            "original_html": "• Депутаты одобрили план по восстановлению зданий парламента стоимостью £3 миллиарда. <a href=\"https://theguardian.com/politics/live/2026/dec/08/mps-vote-palace-of-wesminster-burnham-downing-street-lobby-badenoch-uk-politics-latest-news-updates\">Guardian Manchester City</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-talk-backfires-man-35029049-5bae37f5dac9",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "city_watch-01",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cv62pedp57lko-c14322664782",
+            "original_url_identity": "bbc.com/news/articles/cv62pedp57lko",
+            "original_html": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 37 мест в Ли. <a href=\"https://bbc.co.uk/news/articles/cv62pedp57lko\">BBC Manchester</a>",
+            "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_replacement",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 17,
+            "line_index": 33,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "existing fact verified"
           }
         ],
         "known_factual_error": true
       }
     ],
     "refetch": {
-      "attempted": 0,
+      "attempted": 1,
       "improved": 0,
-      "failed": 0,
+      "failed": 1,
       "empty_or_not_better": 0,
-      "skipped": 0
+      "skipped": 0,
+      "reports": [
+        {
+          "fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-transpennine-express-services-to-from-mancheste-da014b0a9af0",
+          "title": "Amended late night / early morning TransPennine Express services to / from Manchester Victoria from Monday 7 to Friday 11 December",
+          "status": "failed",
+          "url": "https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-transpennine-express-services-to-from-mancheste",
+          "error": "RuntimeError: HTTP 404"
+        }
+      ]
     },
-    "enrich_improved": 6,
-    "deterministic_rewrite_rejected": 1,
-    "false_positive_existing_fact": 1,
+    "enrich_improved": 10,
+    "no_eligible_backup": 2,
+    "model_post_check_rejected": 1,
+    "deterministic_fact_lock_rejected": 1,
+    "false_positive_existing_fact": 3,
+    "deterministic_rewrite_rejected": 2,
+    "backup_chain_exhausted": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 33,
-      "matched_lines": 33,
+      "checked_lines": 39,
+      "matched_lines": 39,
       "applicable_lines": 0,
-      "unmatched_lines": 0,
+      "unmatched_lines": 2,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -735,205 +898,191 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 33,
-      "resolved_in_place": 31,
-      "unresolved": 2,
-      "findings": [
-        {
-          "line_index": 3,
-          "section": "Свежие новости",
-          "outcome": "unresolved",
-          "code": "language_policy_defect",
-          "severity": "warning"
-        },
-        {
-          "line_index": 9,
-          "section": "Свежие новости",
-          "outcome": "unresolved",
-          "code": "language_policy_defect",
-          "severity": "warning"
-        }
-      ]
+      "checked_lines": 41,
+      "resolved_in_place": 41,
+      "unresolved": 0,
+      "findings": []
     },
     "status": "unresolved"
   },
-  "notes": "Уточнение количества пострадавших пожарных необходимо для точности информации.; Прогноз погоды соответствует источнику и географическому охвату. Ошибок нет.; Строка 9 дублирует информацию из строки 3 и должна быть удалена.; Обе строки соответствуют требованиям географии и содержат актуальную информацию о транспортных с",
+  "notes": "Строка соответствует всем требованиям: география, факты и контекст верны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Требуется уточнение в строке о дискриминации, чтобы избежать неверного понимания.; Строка о Metrolink содержит устаревшую информацию, так как указанные даты уже прошли.; Строка соот",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
-        "problem": "Не упомянут второй пострадавший пожарный, что может исказить восприятие инцидента.",
+        "line_index": 10,
+        "section": "Свежие новости",
+        "problem": "Текст не уточняет, что пара утверждает о дискриминации, а не суд.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "problem": "Дублирование информации о том же инциденте, что и в строке 3.",
-        "risk": "factual",
+        "line_index": 13,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата события в прошлом, не актуально для сегодняшнего выпуска.",
+        "risk": "date",
         "suggested_action": "strip"
       },
       {
         "line_index": 17,
         "section": "Футбол",
-        "problem": "Строка не соответствует тематике раздела 'Футбол'.",
-        "risk": "geo",
-        "suggested_action": "strip"
+        "problem": "Энцо Мареска не является менеджером Манчестер Сити.",
+        "risk": "factual",
+        "suggested_action": "repair"
       },
       {
-        "line_index": 20,
+        "line_index": 19,
+        "section": "Выходные в GM",
+        "problem": "Дата события указана неверно.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 30,
+        "section": "Выходные в GM",
+        "problem": "Неправильное указание цены для покупателей.",
+        "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 33,
         "section": "Городской радар",
-        "problem": "Дата открытия паба указана неверно. Паб открылся в сентябре, а не сейчас.",
+        "problem": "Неверное количество мест в многоквартирном доме.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 24,
-        "section": "Business/tech события для тебя",
-        "problem": "Некорректная информация о стоимости участия.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "problem": "Событие не соответствует контракту блока.",
-        "risk": "geo",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "problem": "Событие не соответствует контракту блока.",
-        "risk": "geo",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 9,
+        "line_index": 3,
         "section": "Свежие новости",
-        "problem": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
+        "problem": "Некорректное описание проекта United Utilities.",
         "risk": "factual",
-        "suggested_action": "strip"
+        "suggested_action": "repair"
       },
       {
-        "line_index": 17,
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Некорректные даты закрытия трамвайных линий.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 15,
         "section": "Футбол",
-        "problem": "Неправильная секция для новости о восстановлении зданий парламента.",
+        "problem": "Некорректное описание ситуации с Манчестер Сити.",
         "risk": "factual",
-        "suggested_action": "strip"
+        "suggested_action": "repair"
       },
       {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "problem": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "risk": "geo",
-        "suggested_action": "strip"
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "problem": "Дублирование информации о мероприятиях в The Lowry.",
+        "risk": "format",
+        "suggested_action": "repair"
       },
       {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "problem": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "risk": "geo",
-        "suggested_action": "strip"
+        "line_index": 33,
+        "section": "Городской радар",
+        "problem": "Некорректное описание аварии с участием полицейского автомобиля.",
+        "risk": "factual",
+        "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
+        "line_index": 10,
+        "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Два пожарных получили травмы во время тушения крупного пожара на Александра Роуд в Eccles 8 декабря 2026 года. Один из них получил серьезные травмы. Службы экстренной помощи работали на месте происшествия несколько часов.",
-        "reason": "Уточнение количества пострадавших пожарных для точности информации.",
+        "replacement_text": "• Христианская пара подает в апелляционный суд против решения совета Манчестера о отклонении их заявки на приемные родители, утверждая, что это дискриминация.",
+        "reason": "Уточнение, что пара утверждает о дискриминации, а не суд.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 13,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+        "risk": "date"
+      },
+      {
+        "line_index": 17,
+        "section": "Футбол",
+        "action": "replace",
+        "replacement_text": "• Энцо Мареска имеет 17 дней, чтобы воспользоваться благоприятными условиями для своей команды.",
+        "reason": "Энцо Мареска не является менеджером Манчестер Сити, это фактическая ошибка.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 19,
+        "section": "Выходные в GM",
+        "action": "patch",
+        "replacement_text": "• 10 декабря в The Lowry — The Jolly Christmas Postman. На площадке: семейное мероприятие, вход £20.50.",
+        "reason": "Дата начала события должна быть 10 декабря, а не 11 декабря.",
+        "risk": "date"
+      },
+      {
+        "line_index": 30,
+        "section": "Выходные в GM",
+        "action": "patch",
+        "replacement_text": "• 13 декабря в Waterside Farm, Otterspool Road — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход и парковка для покупателей бесплатные.",
+        "reason": "Уточнение информации о бесплатном входе и парковке для покупателей.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 33,
+        "section": "Городской радар",
+        "action": "patch",
+        "replacement_text": "• Совет Вигана отклонил планы по строительству гостиницы и многоквартирного дома на 46 мест в Ли.",
+        "reason": "Количество мест в многоквартирном доме должно быть 46, а не 37.",
         "risk": "factual"
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "action": "keep",
-        "reason": "Информация точная и соответствует источнику.",
+        "action": "patch",
+        "replacement_text": "• Компания United Utilities подала заявку на строительство жилого комплекса на зеленых землях в Болтоне, недалеко от M61. Они утверждают, что эта территория должна классифицироваться как 'серый пояс', так как не выполняет основных функций зеленого пояса.",
+        "reason": "Уточнение описания проекта.",
         "risk": "factual"
       },
       {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "action": "strip",
-        "reason": "Дублирование информации о том же инциденте, что и в строке 3.",
-        "risk": "factual"
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов.",
+        "reason": "Исправление дат закрытия.",
+        "risk": "date"
       },
       {
-        "line_index": 17,
+        "line_index": 15,
         "section": "Футбол",
-        "action": "strip",
-        "reason": "Строка о политике не имеет отношения к разделу 'Футбол'.",
-        "risk": "geo"
+        "action": "patch",
+        "replacement_text": "• Манчестер Юнайтед, Арсенал, Ливерпуль и Тоттенхэм Hotspur готовятся потребовать компенсацию, если Манчестер Сити проиграет апелляцию по 114 обвинениям.",
+        "reason": "Уточнение ситуации с Манчестер Сити.",
+        "risk": "factual"
       },
       {
-        "line_index": 20,
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "action": "strip",
+        "replacement_text": "",
+        "reason": "Удаление дублирующей информации о мероприятиях в The Lowry.",
+        "risk": "format"
+      },
+      {
+        "line_index": 33,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Паб Old Packet House в Алтринчаме, который открылся после ремонта стоимостью 400 000 фунтов стерлингов в сентябре, приглашает жителей насладиться новыми зимними предложениями.",
-        "reason": "Уточнение даты открытия паба для соответствия фактам.",
+        "replacement_text": "• 18-летний парень серьезно пострадал в аварии с полицейским автомобилем и электрическим скутером в Манчестере, что привело к закрытию дорог.",
+        "reason": "Уточнение описания аварии.",
         "risk": "factual"
-      },
-      {
-        "line_index": 24,
-        "section": "Business/tech события для тебя",
-        "action": "patch",
-        "replacement_text": "• #networking Networking Central - Manchester - December 2026 Wednesday 9 Dec 2pm - 4pm — 9 декабря, Manchester Central. Уровень: большая конференция/экспо; Доступ: бесплатно для членов, £22 для не-членов. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-        "reason": "Уточнение стоимости участия для не-членов.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "action": "strip",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-        "risk": "geo"
-      },
-      {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "action": "strip",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы'.",
-        "risk": "geo"
-      },
-      {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "action": "strip",
-        "reason": "Дублирование информации о происшествии с полицейской машиной и электросамокатом.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 17,
-        "section": "Футбол",
-        "action": "strip",
-        "reason": "Неправильная секция для новости о восстановлении зданий парламента.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 25,
-        "section": "Дальние анонсы",
-        "action": "strip",
-        "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "risk": "geo"
-      },
-      {
-        "line_index": 26,
-        "section": "Дальние анонсы",
-        "action": "strip",
-        "reason": "Событие в Манчестере, но не соответствует дальним анонсам.",
-        "risk": "geo"
       }
     ],
     "warnings": [
-      "Недостаточное количество элементов в секции 'Что важно сегодня'.",
-      "Отсутствие секции 'Еда, открытия и рынки'."
+      "Текст содержит избыточную информацию о времени и дате события, что может быть упрощено для лучшей читаемости.",
+      "Недостаточное количество элементов в разделе 'Что важно сегодня'.",
+      "Отсутствие блока 'Еда, открытия и рынки'."
     ],
-    "notes": "Уточнение количества пострадавших пожарных необходимо для точности информации.; Прогноз погоды соответствует источнику и географическому охвату. Ошибок нет.; Строка 9 дублирует информацию из строки 3 и должна быть удалена.; Обе строки соответствуют требованиям географии и содержат актуальную информацию о транспортных с",
+    "notes": "Строка соответствует всем требованиям: география, факты и контекст верны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Требуется уточнение в строке о дискриминации, чтобы избежать неверного понимания.; Строка о Metrolink содержит устаревшую информацию, так как указанные даты уже прошли.; Строка соот",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "ok",
@@ -950,13 +1099,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2716,
-          "duration_seconds": 3.824
+          "estimated_tokens": 2684,
+          "duration_seconds": 1.232
         },
         {
           "chunk_id": "chunk-02",
@@ -973,8 +1122,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2470,
-          "duration_seconds": 1.332
+          "estimated_tokens": 2489,
+          "duration_seconds": 1.095
         },
         {
           "chunk_id": "chunk-03",
@@ -988,11 +1137,11 @@
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
-          "action_count": 2,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6964,
-          "duration_seconds": 2.881
+          "estimated_tokens": 7384,
+          "duration_seconds": 2.513
         },
         {
           "chunk_id": "chunk-04",
@@ -1004,13 +1153,13 @@
           "sections": [
             "Общественный транспорт сегодня"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3106,
-          "duration_seconds": 1.099
+          "estimated_tokens": 3253,
+          "duration_seconds": 2.299
         },
         {
           "chunk_id": "chunk-05",
@@ -1027,8 +1176,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2723,
-          "duration_seconds": 1.518
+          "estimated_tokens": 2685,
+          "duration_seconds": 1.033
         },
         {
           "chunk_id": "chunk-06",
@@ -1045,15 +1194,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3631,
-          "duration_seconds": 2.003
+          "estimated_tokens": 3623,
+          "duration_seconds": 2.692
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
             18,
-            22
+            29
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 7712,
+          "duration_seconds": 50.677
+        },
+        {
+          "chunk_id": "chunk-08",
+          "status": "ok",
+          "line_range": [
+            30,
+            32
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 4088,
+          "duration_seconds": 2.824
+        },
+        {
+          "chunk_id": "chunk-09",
+          "status": "ok",
+          "line_range": [
+            33,
+            35
           ],
           "sections": [
             "Городской радар"
@@ -1063,69 +1248,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4709,
-          "duration_seconds": 2.765
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            23,
-            23
-          ],
-          "sections": [
-            "IT и бизнес"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2657,
-          "duration_seconds": 1.449
-        },
-        {
-          "chunk_id": "chunk-09",
-          "status": "ok",
-          "line_range": [
-            24,
-            24
-          ],
-          "sections": [
-            "Business/tech события для тебя"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2885,
-          "duration_seconds": 8.793
+          "estimated_tokens": 3554,
+          "duration_seconds": 3.132
         },
         {
           "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            25,
-            26
+            36,
+            36
           ],
           "sections": [
-            "Дальние анонсы"
+            "Business/tech события для тебя"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 2,
-          "action_count": 2,
-          "warning_count": 0,
+          "decision": "warn",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 1,
           "error": "",
-          "estimated_tokens": 3291,
-          "duration_seconds": 15.245
+          "estimated_tokens": 2890,
+          "duration_seconds": 7.675
         },
         {
           "chunk_id": "chunk-11",
           "status": "ok",
           "line_range": [
-            27,
-            31
+            37,
+            43
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1135,15 +1284,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 5066,
-          "duration_seconds": 31.154
+          "estimated_tokens": 6352,
+          "duration_seconds": 28.653
         },
         {
           "chunk_id": "chunk-12",
           "status": "ok",
           "line_range": [
-            32,
-            33
+            44,
+            45
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -1153,8 +1302,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3372,
-          "duration_seconds": 13.053
+          "estimated_tokens": 3378,
+          "duration_seconds": 7.171
         }
       ],
       "reduce": {
@@ -1163,12 +1312,12 @@
         "line_range": [],
         "sections": [],
         "decision": "repair_required",
-        "critical_error_count": 4,
-        "action_count": 4,
+        "critical_error_count": 5,
+        "action_count": 5,
         "warning_count": 2,
         "error": "",
-        "estimated_tokens": 9699,
-        "duration_seconds": 26.882
+        "estimated_tokens": 10093,
+        "duration_seconds": 29.355
       },
       "max_workers": 3,
       "chunk_line_target": 12,
