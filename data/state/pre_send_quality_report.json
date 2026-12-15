@@ -2,211 +2,120 @@
   "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair completed with honest unresolved non-factual findings: operations=1, prose=0",
+  "reason": "pre-send repair left 1 known factual operation(s) unresolved; delivery continues as degraded",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-14",
-  "pipeline_run_id": "20261214T080154+0000",
-  "digest_sha256": "0450f59a6672c45157791851c0b8353cd28acd32fc8f4de0b1a7b3eee55fc9fe",
-  "duration_seconds": 65.513,
+  "run_date_london": "2026-12-15",
+  "pipeline_run_id": "20261215T080157+0000",
+  "digest_sha256": "f7598cb7d2ec2fa665ceb8a7ccde44d0eb1d6c68d97dbe07b98a0800388622f1",
+  "duration_seconds": 63.316,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 3,
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Дата инцидента указана как 2 июня 2024 года, что не соответствует текущей дате выпуска и может быть ошибкой.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 11,
       "section": "Свежие новости",
-      "problem": "Эндрю Бернхэм указан как премьер-министр, что неверно. Он мэр Манчестера.",
+      "problem": "Некорректное описание роли обвиняемых в деле.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Пострадавший был госпитализирован с потенциально изменяющими жизнь травмами, что требует осторожности в формулировке.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 16,
+      "section": "Футбол",
+      "problem": "Две строки описывают одно и то же событие, но с разными датами начала апелляции.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата события в прошлом, но представлена как предстоящее событие.",
-      "risk": "date",
+      "line_index": 24,
+      "section": "Городской радар",
+      "problem": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
+      "risk": "factual",
       "suggested_action": "strip"
     },
     {
-      "line_index": 18,
+      "line_index": 16,
       "section": "Футбол",
-      "problem": "Неверная информация о команде игрока.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 23,
-      "section": "Городской радар",
-      "problem": "Дата события указана как 14 декабря 2026 года, но в источнике говорится, что концерт состоялся в воскресенье, что не соответствует дате.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 26,
-      "section": "IT и бизнес",
-      "problem": "Событие описано как произошедшее в 2021 году, но не указано, почему это актуально сейчас.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 31,
-      "section": "Крупные концерты вне GM",
-      "problem": "Дата события указана неверно.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 3,
-      "section": "Свежие новости",
-      "problem": "Дублирование информации о Эндрю Бернхэме.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Устаревшая информация о закрытии трамвайных линий.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 18,
-      "section": "Футбол",
-      "problem": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 21,
-      "section": "Городской радар",
-      "problem": "Дублирование информации о Эндрю Бернхэме.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 26,
-      "section": "IT и бизнес",
-      "problem": "Устаревшая информация о компании Peak.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 31,
-      "section": "Крупные концерты вне GM",
-      "problem": "Недостаточная информация о концерте Don Toliver.",
+      "problem": "Дублирование информации об апелляции \"Манчестер Сити\".",
       "risk": "format",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 10,
-      "section": "Свежие новости",
-      "risk": "translation",
-      "problem": "critical source fact dropped in translation: 'grooming' (sexual_offence/charge/verdict/victim) has no Russian rendering in the shipped line",
-      "suggested_action": "repair",
-      "completeness_concept": "sexual_offence"
+      "suggested_action": "strip"
     }
   ],
   "actions": [
     {
-      "line_index": 3,
+      "line_index": 1,
+      "section": "Главная история дня",
+      "action": "patch",
+      "replacement_text": "• В результате ужасной аварии в Oldham погиб 26-летний Атиф Заир, который был пассажиром в автомобиле, управляемом его другом Мохаммедом Амиром. Инцидент произошёл в полночь 2 июня 2026 года, когда автомобиль, в котором находились молодые люди, перевернулся после столкновения с припаркованной машиной. Заир, который ранее победил рак, был выброшен из автомобиля и скончался на месте.",
+      "reason": "Дата инцидента должна быть 2026 год, чтобы соответствовать текущей дате выпуска.",
+      "risk": "date"
+    },
+    {
+      "line_index": 11,
       "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Мэр Манчестера Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию.",
-      "reason": "Исправление неверного указания должности Эндрю Бернхэма.",
+      "replacement_text": "• Девять мужчин предстают перед судом в Манчестерском королевском суде на Миншулл-стрит по обвинению в причастности к злоупотреблению женщиной, которую наркотизировал и изнасиловал её муж.",
+      "reason": "Уточнение роли обвиняемых в соответствии с источником.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• National Rail: аварийный инцидент 12 декабря привел к остановке поездов между Манчестер Виктория и Стейлибриджем, один человек был госпитализирован.",
+      "reason": "Уменьшение чувствительности формулировки о травмах.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 16,
+      "section": "Футбол",
+      "action": "patch",
+      "replacement_text": "• Апелляция \"Манчестер Сити\" по обвинениям в финансовых нарушениях началась 14 декабря 2026 года в Центральном Лондоне.",
+      "reason": "Уточнение даты начала апелляции для согласования с источником.",
       "risk": "factual"
     },
     {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
+      "line_index": 17,
+      "section": "Футбол",
       "action": "strip",
-      "reason": "Дата события уже прошла, информация не актуальна.",
-      "risk": "date",
+      "reason": "Дублирует информацию из предыдущей строки с той же датой.",
+      "risk": "factual",
       "replacement_text": ""
     },
     {
-      "line_index": 18,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Брайан Мбеумо дал короткое интервью после поражения Кристал Пэлас от Манчестер Юнайтед, выразив разочарование.",
-      "reason": "Брайан Мбеумо является игроком Кристал Пэлас, а не Манчестер Юнайтед.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 23,
-      "section": "Городской радар",
-      "action": "patch",
-      "replacement_text": "• Группа The Lathums из Wigan вернулась в родной город для бесплатного концерта в Cotton Works Independent Street Market в воскресенье, чтобы поддержать местное сообщество перед выходом своего благотворительного сингла.",
-      "reason": "Дата события не соответствует дню недели, указанному в источнике.",
-      "risk": "date"
-    },
-    {
-      "line_index": 26,
-      "section": "IT и бизнес",
-      "action": "patch",
-      "replacement_text": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. Недавно её основатель рассказал о текущих вызовах и планах на будущее.",
-      "reason": "Добавлено объяснение актуальности события для текущего времени.",
-      "risk": "date"
-    },
-    {
-      "line_index": 31,
-      "section": "Крупные концерты вне GM",
-      "action": "patch",
-      "replacement_text": "• Don Toliver — 15 декабря, The O2. Билеты и время указаны на официальной странице.",
-      "reason": "Дата события должна быть 15 декабря, как указано в источнике.",
-      "risk": "date"
-    },
-    {
-      "line_index": 3,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\".",
-      "reason": "Избегание дублирования информации.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "replacement_text": "",
-      "reason": "Информация о закрытии трамвайных линий устарела.",
-      "risk": "date"
-    },
-    {
-      "line_index": 18,
-      "section": "Футбол",
-      "action": "strip",
-      "replacement_text": "",
-      "reason": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 21,
+      "line_index": 24,
       "section": "Городской радар",
       "action": "strip",
-      "replacement_text": "",
-      "reason": "Избегание дублирования информации.",
-      "risk": "factual"
+      "reason": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
+      "risk": "factual",
+      "replacement_text": ""
     },
     {
-      "line_index": 26,
-      "section": "IT и бизнес",
+      "line_index": 17,
+      "section": "Футбол",
       "action": "strip",
-      "replacement_text": "",
-      "reason": "Устаревшая информация о компании Peak.",
-      "risk": "date"
-    },
-    {
-      "line_index": 31,
-      "section": "Крупные концерты вне GM",
-      "action": "patch",
-      "replacement_text": "• Don Toliver — 15 декабря, The O2, Лондон. Билеты и время указаны на официальной странице.",
-      "reason": "Добавление географической информации.",
-      "risk": "format"
+      "reason": "Дублирование информации об апелляции \"Манчестер Сити\".",
+      "risk": "format",
+      "replacement_text": ""
     }
   ],
   "warnings": [
-    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
-    "Устаревшая информация в разделе 'Общественный транспорт сегодня'."
+    "Отсутствие блока 'Что важно сегодня' и 'Еда, открытия и рынки' снижает полноту выпуска."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -215,600 +124,326 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 5,
+      "Общественный транспорт сегодня": 4,
       "Футбол": 3,
-      "Городской радар": 6,
-      "IT и бизнес": 1,
-      "Дальние анонсы": 3,
-      "Билеты / Ticket Radar": 1,
+      "Городской радар": 11,
+      "IT и бизнес": 3,
+      "Билеты / Ticket Radar": 4,
       "Крупные концерты вне GM": 1,
-      "Русскоязычные концерты и стендап UK": 2
+      "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
       "Погода": 1,
       "Что важно сегодня": 0,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 6,
-      "Билеты / Ticket Radar": 1,
-      "Русскоязычные концерты и стендап UK": 2,
+      "Городской радар": 11,
+      "Билеты / Ticket Radar": 4,
+      "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 4,
-    "core_items": 20,
+    "ticket_items": 6,
+    "core_items": 25,
     "writer_quality_counts": {
-      "included_candidates": 33,
-      "rendered_candidates": 33,
+      "included_candidates": 39,
+      "rendered_candidates": 38,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 0,
+      "dropped_low_quality": 1,
       "replaced_from_plan_backup": 0,
-      "removed_with_reason": 0
+      "removed_with_reason": 1
     },
     "source_health_counts": {
-      "ok": 99,
+      "ok": 82,
       "partial": 2,
       "stale": 10,
-      "empty": 14,
-      "failed": 5,
-      "zero_yield": 77,
+      "empty": 25,
+      "failed": 11,
+      "zero_yield": 57,
       "no_contribution_breakdown": {
-        "fetch_failed": 5,
-        "all_rejected": 77,
-        "idle_no_items": 30
+        "fetch_failed": 11,
+        "all_rejected": 57,
+        "idle_no_items": 42
       },
       "zero_contribution_by_stage": {
-        "selected": 35,
-        "parsed": 30,
-        "written": 42,
-        "fetched": 5
+        "written": 35,
+        "parsed": 42,
+        "selected": 22,
+        "fetched": 11
       },
       "weekend_source_coverage_incidents": 61
     },
     "input_alerts_before_judge": [
       "Что важно сегодня: 0 item(s), emergency floor 3",
-      "Билеты / Ticket Radar: 1 item(s), emergency floor 2",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 5"
+      "source failures: 11"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 26 has unchecked number/date token(s): 2021, 75",
-      "multiple actions target line 3",
-      "multiple actions target line 15",
-      "multiple actions target line 18",
-      "multiple actions target line 26",
-      "multiple actions target line 31"
+      "multiple actions target line 17"
     ],
     "can_apply_actions": true,
-    "action_count": 12
+    "action_count": 7
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 33,
-    "matched_lines": 33,
+    "checked_lines": 38,
+    "matched_lines": 38,
     "applicable_lines": 3,
     "unmatched_lines": 0,
-    "critical_omission_count": 1,
-    "critical_omissions": [
-      {
-        "line_index": 10,
-        "source_url_key": "manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
-        "concept": "sexual_offence",
-        "obligation": "charge/verdict/victim",
-        "source_hit": "grooming"
-      }
-    ],
+    "critical_omission_count": 0,
+    "critical_omissions": [],
     "noncritical_omissions": [],
     "recovered": 0,
-    "pulled_for_rework": 1,
+    "pulled_for_rework": 0,
     "still_missing": 0
   },
   "repair_executor": {
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 12,
-    "attempted": 9,
-    "applied": 9,
-    "model_patch_applied": 3,
+    "requested": 7,
+    "attempted": 7,
+    "applied": 7,
+    "model_patch_applied": 1,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 1,
-    "stripped": 5,
+    "reserve_replacement_used": 4,
+    "stripped": 2,
     "unresolved": 1,
-    "blocking_unresolved": 0,
-    "resolved": 11,
-    "resolved_in_place": 5,
-    "resolved_by_replacement": 1,
-    "resolved_by_removal": 5,
-    "fact_lock_rejected": 0,
-    "enrich_attempted": 12,
+    "blocking_unresolved": 1,
+    "resolved": 6,
+    "resolved_in_place": 1,
+    "resolved_by_replacement": 3,
+    "resolved_by_removal": 2,
+    "fact_lock_rejected": 3,
+    "enrich_attempted": 7,
     "post_check_errors": [],
-    "geo_contract_rejected": [
-      {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "geo_scope": "uk_outside_gm",
-        "reason": "Добавление географической информации.",
-        "gm_anchor_present": false
-      }
-    ],
+    "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 3,
-        "section": "Свежие новости",
+        "line_index": 1,
+        "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Исправление неверного указания должности Эндрю Бернхэма.",
-        "risk": "factual",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cry86zpj7vy5o-9298526a23ba",
-        "original_url_identity": "bbc.com/news/articles/cry86zpj7vy5o",
-        "original_html": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию. <a href=\"https://bbc.co.uk/news/articles/cry86zpj7vy5o\">BBC Manchester</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "strip",
-        "reason": "Дата события уже прошла, информация не актуальна.",
-        "risk": "date",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-04",
-        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-        "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "unrenderable_line",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 18,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Брайан Мбеумо является игроком Кристал Пэлас, а не Манчестер Юнайтед.",
-        "risk": "factual",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-bryan-mbeumo-gives-awkward-interview-35049791-fc7149732c2b",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791",
-        "original_html": "• Брайан Мбеумо дал короткое интервью после поражения Манчестер Юнайтед от Кристал Пэлас, выразив разочарование. <a href=\"https://manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791\">MEN Manchester United</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 23,
-        "section": "Городской радар",
-        "requested_action": "patch",
-        "reason": "Дата события не соответствует дню недели, указанному в источнике.",
+        "reason": "Дата инцидента должна быть 2026 год, чтобы соответствовать текущей дате выпуска.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата события указана как 14 декабря 2026 года, но в источнике говорится, что концерт состоялся в воскресенье, что не соответствует дате.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "city_watch-04",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cm20q7k41pv5o-26da91c521e0",
-        "original_url_identity": "bbc.com/news/articles/cm20q7k41pv5o",
-        "original_html": "• Группа The Lathums из Wigan вернулась в родной город для бесплатного концерта в Cotton Works Independent Street Market 14 декабря 2026 года, чтобы поддержать местное сообщество перед выходом своего благотворительного сингла. <a href=\"https://bbc.co.uk/news/articles/cm20q7k41pv5o\">BBC Manchester</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 26,
-        "section": "IT и бизнес",
-        "requested_action": "patch",
-        "reason": "Добавлено объяснение актуальности события для текущего времени.",
-        "risk": "date",
-        "critical_error": false,
-        "critical_problem": "",
+        "critical_problem": "Дата инцидента указана как 2 июня 2024 года, что не соответствует текущей дате выпуска и может быть ошибкой.",
         "completeness_concept": "",
         "outcome": "unresolved",
-        "method": "model_patch",
-        "plan_slot_id": "tech_business-01",
-        "candidate_fingerprint": "url-businesscloud-co-uk-news-we-raised-75m-then-the-market-crashed-544447823eff",
-        "original_url_identity": "businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed",
-        "original_html": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. <a href=\"https://businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed\">BusinessCloud</a>",
+        "method": "reserve_replacement",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-beloved-husband-26-killed-friend-35054204-26803413ea02",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/beloved-husband-26-killed-friend-35054204",
+        "original_html": "<b>В результате ужасной аварии в Oldham погиб 26-летний Атиф Заир, который был пассажиром в автомобиле, управляемом его другом Мохаммедом Амиром.</b> Инцидент произошёл в полночь 2 июня 2024 года, когда автомобиль, в котором находились молодые люди, перевернулся после столкновения с припаркованной машиной. Заир, который ранее победил рак, был выброшен из автомобиля и скончался на месте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/beloved-husband-26-killed-friend-35054204\">MEN</a>",
+        "model_replacement_rejected": "fact_lock: 2 июня 2026",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-spent-5000-year-funding-alcohol-35054643-54d27ac624af",
         "post_check_passed": false
       },
       {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "requested_action": "patch",
-        "reason": "Дата события должна быть 15 декабря, как указано в источнике.",
-        "risk": "date",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "outside_gm_tickets-01",
-        "candidate_fingerprint": "event-event-don-toliver-nitrous-octane-world-tour-leg-2-2026-12-15-the-o2-feafdb958e4d",
-        "original_url_identity": "ticketmaster.co.uk/don-toliver-nitrous-octane-world-tour-london-15-12-2026/event/350064CBE4DFEAB6",
-        "original_html": "• <b>Don Toliver</b> — 15 декабря, The O2. Билеты и время указаны на официальной странице. <a href=\"https://ticketmaster.co.uk/don-toliver-nitrous-octane-world-tour-london-15-12-2026/event/350064CBE4DFEAB6\">Ticketmaster</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 3,
+        "line_index": 11,
         "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Избегание дублирования информации.",
-        "risk": "factual",
+        "reason": "Уточнение роли обвиняемых в соответствии с источником.",
+        "risk": "sensitive",
         "critical_error": true,
-        "critical_problem": "Эндрю Бернхэм указан как премьер-министр, что неверно. Он мэр Манчестера.",
+        "critical_problem": "Некорректное описание роли обвиняемых в деле.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cry86zpj7vy5o-9298526a23ba",
-        "original_url_identity": "bbc.com/news/articles/cry86zpj7vy5o",
-        "original_html": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию. <a href=\"https://bbc.co.uk/news/articles/cry86zpj7vy5o\">BBC Manchester</a>",
-        "verification": "structured fact already rendered correctly",
+        "method": "model_patch",
+        "plan_slot_id": "last_24h-09",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cke897p7n1e9o-0a7604697909",
+        "original_url_identity": "bbc.com/news/articles/cke897p7n1e9o",
+        "original_html": "• Девять мужчин предстают перед судом в Манчестерском королевском суде на Миншулл-стрит за предполагаемое участие в злоупотреблении женщиной, которую наркотизировал и изнасиловал её муж. <a href=\"https://bbc.co.uk/news/articles/cke897p7n1e9o\">BBC Manchester</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 15,
+        "line_index": 12,
         "section": "Общественный транспорт сегодня",
-        "requested_action": "strip",
-        "reason": "Информация о закрытии трамвайных линий устарела.",
-        "risk": "date",
+        "requested_action": "patch",
+        "reason": "Уменьшение чувствительности формулировки о травмах.",
+        "risk": "sensitive",
         "critical_error": true,
-        "critical_problem": "Дата события в прошлом, но представлена как предстоящее событие.",
+        "critical_problem": "Пострадавший был госпитализирован с потенциально изменяющими жизнь травмами, что требует осторожности в формулировке.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-04",
-        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-        "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "plan_slot_id": "transport-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-issue-update-after-emergency-35052170-7d926ccd9a91",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-after-emergency-35052170",
+        "original_html": "• National Rail: аварийный инцидент 12 декабря привел к остановке поездов между Манчестер Виктория и Стейлибриджем, пострадавший был госпитализирован с потенциально изменяющими жизнь травмами. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-after-emergency-35052170\">MEN</a>",
+        "model_replacement_rejected": "fact_lock: national rail",
         "backup_outcome": "no_eligible_backup",
         "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 18,
+        "line_index": 16,
         "section": "Футбол",
-        "requested_action": "strip",
-        "reason": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
+        "requested_action": "patch",
+        "reason": "Уточнение даты начала апелляции для согласования с источником.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Неверная информация о команде игрока.",
+        "critical_problem": "Две строки описывают одно и то же событие, но с разными датами начала апелляции.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-charges-appeal-live-35051067-8683a5c4fb19",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-charges-appeal-live-35051067",
+        "original_html": "• Апелляция \"Манчестер Сити\" по обвинениям в финансовых нарушениях началась в Центральном Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-charges-appeal-live-35051067\">MEN Manchester City</a>",
+        "model_replacement_rejected": "fact_lock: 14 декабря 2026",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-whats-on-music-nightlife-news-jungle-king-wayne-rooney-next-35055464-c9f9e7446c35",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 17,
+        "section": "Футбол",
+        "requested_action": "strip",
+        "reason": "Дублирует информацию из предыдущей строки с той же датой.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_by_replacement",
         "method": "reserve_replacement",
         "plan_slot_id": "football-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-bryan-mbeumo-gives-awkward-interview-35049791-fc7149732c2b",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791",
-        "original_html": "• Брайан Мбеумо дал короткое интервью после поражения Манчестер Юнайтед от Кристал Пэлас, выразив разочарование. <a href=\"https://manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791\">MEN Manchester United</a>",
-        "replacement_fingerprint": "url-theguardian-com-football-2026-dec-13-manchester-city-chelsea-arsenal-premier-league-title-race-16e9bdd1d4a3",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-waste-energy-enzo-marescas-115-35051628-d7cb54cf1872",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628",
+        "original_html": "• Апелляция \"Манчестер Сити\" против решения Премьер-лиги начинается 14 декабря 2026 года в Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628\">MEN Manchester City</a>",
+        "replacement_fingerprint": "url-theguardian-com-football-2026-dec-14-manchester-city-lawyer-lord-pannick-confident-appeal-premier-league-verdict-f9d20be6d62c",
         "post_check_passed": true
       },
       {
-        "line_index": 21,
+        "line_index": 24,
         "section": "Городской радар",
         "requested_action": "strip",
-        "reason": "Избегание дублирования информации.",
+        "reason": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Дублирование информации о Эндрю Бернхэме.",
+        "critical_problem": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "city_watch-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-angela-rayner-defends-andy-burnham-35049333-9bc79b4f8ed1",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/angela-rayner-defends-andy-burnham-35049333",
-        "original_html": "• Анджела Рейнер защитила Эндрю Бернхэма, заявив, что встречи с руководством Манчестер Сити являются нормальной частью его работы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/angela-rayner-defends-andy-burnham-35049333\">MEN</a>",
+        "plan_slot_id": "city_watch-06",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-andy-burnham-insists-man-city-35050845-100aa7033572",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/andy-burnham-insists-man-city-35050845",
+        "original_html": "• Энди Бернэм заявил, что встреча с представителями Манчестер Сити не повлияла на его критику финансовых правил Премьер-лиги. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/andy-burnham-insists-man-city-35050845\">MEN</a>",
         "backup_outcome": "no_eligible_backup",
-        "removal_reason": "duplicate_after_plan",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 26,
-        "section": "IT и бизнес",
+        "line_index": 17,
+        "section": "Футбол",
         "requested_action": "strip",
-        "reason": "Устаревшая информация о компании Peak.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Событие описано как произошедшее в 2021 году, но не указано, почему это актуально сейчас.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "tech_business-01",
-        "candidate_fingerprint": "url-businesscloud-co-uk-news-we-raised-75m-then-the-market-crashed-544447823eff",
-        "original_url_identity": "businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed",
-        "original_html": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. <a href=\"https://businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed\">BusinessCloud</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 10,
-        "section": "Свежие новости",
-        "requested_action": "replace",
-        "reason": "critical source fact dropped in translation: 'grooming' (sexual_offence/charge/verdict/victim) has no Russian rendering in the shipped line",
-        "risk": "translation",
-        "critical_error": true,
+        "reason": "Дублирование информации об апелляции \"Манчестер Сити\".",
+        "risk": "format",
+        "critical_error": false,
         "critical_problem": "",
-        "completeness_concept": "sexual_offence",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "last_24h-08",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-rochdale-grooming-gang-ringleader-taz-35043171-2f85c2f751cc",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
-        "original_html": "• Лидер банды сутенёров из Rochdale по прозвищу 'Таз' и его сообщники наконец-то предстанут перед судом в Манчестере 13 декабря 2026 года, спустя десятилетия после ужасных злоупотреблений. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171\">MEN</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "completeness_concept": "",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "football-02",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-waste-energy-enzo-marescas-115-35051628-d7cb54cf1872",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628",
+        "original_html": "• Апелляция \"Манчестер Сити\" против решения Премьер-лиги начинается 14 декабря 2026 года в Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628\">MEN Manchester City</a>",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-what-hes-been-35054163-a0793941a5b5",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::исправление неверного указания должности эндрю бернхэма.",
+        "group_key": "главная история дня::дата инцидента должна быть 2026 год, чтобы соответствовать текущей дате выпуска.",
         "actions": [
           {
-            "line_index": 3,
-            "section": "Свежие новости",
+            "line_index": 1,
+            "section": "Главная история дня",
             "requested_action": "patch",
-            "reason": "Исправление неверного указания должности Эндрю Бернхэма.",
-            "risk": "factual",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cry86zpj7vy5o-9298526a23ba",
-            "original_url_identity": "bbc.com/news/articles/cry86zpj7vy5o",
-            "original_html": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию. <a href=\"https://bbc.co.uk/news/articles/cry86zpj7vy5o\">BBC Manchester</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 3,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::дата события уже прошла, информация не актуальна.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "strip",
-            "reason": "Дата события уже прошла, информация не актуальна.",
-            "risk": "date",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-04",
-            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-            "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "unrenderable_line",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "футбол::брайан мбеумо является игроком кристал пэлас, а не манчестер юнайтед.",
-        "actions": [
-          {
-            "line_index": 18,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Брайан Мбеумо является игроком Кристал Пэлас, а не Манчестер Юнайтед.",
-            "risk": "factual",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-bryan-mbeumo-gives-awkward-interview-35049791-fc7149732c2b",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791",
-            "original_html": "• Брайан Мбеумо дал короткое интервью после поражения Манчестер Юнайтед от Кристал Пэлас, выразив разочарование. <a href=\"https://manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791\">MEN Manchester United</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 18,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::дата события не соответствует дню недели, указанному в источнике.",
-        "actions": [
-          {
-            "line_index": 23,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Дата события не соответствует дню недели, указанному в источнике.",
+            "reason": "Дата инцидента должна быть 2026 год, чтобы соответствовать текущей дате выпуска.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события указана как 14 декабря 2026 года, но в источнике говорится, что концерт состоялся в воскресенье, что не соответствует дате.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "city_watch-04",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cm20q7k41pv5o-26da91c521e0",
-            "original_url_identity": "bbc.com/news/articles/cm20q7k41pv5o",
-            "original_html": "• Группа The Lathums из Wigan вернулась в родной город для бесплатного концерта в Cotton Works Independent Street Market 14 декабря 2026 года, чтобы поддержать местное сообщество перед выходом своего благотворительного сингла. <a href=\"https://bbc.co.uk/news/articles/cm20q7k41pv5o\">BBC Manchester</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 23,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "it и бизнес::добавлено объяснение актуальности события для текущего времени.",
-        "actions": [
-          {
-            "line_index": 26,
-            "section": "IT и бизнес",
-            "requested_action": "patch",
-            "reason": "Добавлено объяснение актуальности события для текущего времени.",
-            "risk": "date",
-            "critical_error": false,
-            "critical_problem": "",
+            "critical_problem": "Дата инцидента указана как 2 июня 2024 года, что не соответствует текущей дате выпуска и может быть ошибкой.",
             "completeness_concept": "",
             "outcome": "unresolved",
-            "method": "model_patch",
-            "plan_slot_id": "tech_business-01",
-            "candidate_fingerprint": "url-businesscloud-co-uk-news-we-raised-75m-then-the-market-crashed-544447823eff",
-            "original_url_identity": "businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed",
-            "original_html": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. <a href=\"https://businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed\">BusinessCloud</a>",
+            "method": "reserve_replacement",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-beloved-husband-26-killed-friend-35054204-26803413ea02",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/beloved-husband-26-killed-friend-35054204",
+            "original_html": "<b>В результате ужасной аварии в Oldham погиб 26-летний Атиф Заир, который был пассажиром в автомобиле, управляемом его другом Мохаммедом Амиром.</b> Инцидент произошёл в полночь 2 июня 2024 года, когда автомобиль, в котором находились молодые люди, перевернулся после столкновения с припаркованной машиной. Заир, который ранее победил рак, был выброшен из автомобиля и скончался на месте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/beloved-husband-26-killed-friend-35054204\">MEN</a>",
+            "model_replacement_rejected": "fact_lock: 2 июня 2026",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-spent-5000-year-funding-alcohol-35054643-54d27ac624af",
             "post_check_passed": false
           }
         ],
         "outcome": "unresolved",
         "post_checks": [
           {
-            "line_index": 26,
+            "line_index": 1,
             "passed": false,
-            "detail": "final line missing"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "крупные концерты вне gm::дата события должна быть 15 декабря, как указано в источнике.",
-        "actions": [
-          {
-            "line_index": 31,
-            "section": "Крупные концерты вне GM",
-            "requested_action": "patch",
-            "reason": "Дата события должна быть 15 декабря, как указано в источнике.",
-            "risk": "date",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "outside_gm_tickets-01",
-            "candidate_fingerprint": "event-event-don-toliver-nitrous-octane-world-tour-leg-2-2026-12-15-the-o2-feafdb958e4d",
-            "original_url_identity": "ticketmaster.co.uk/don-toliver-nitrous-octane-world-tour-london-15-12-2026/event/350064CBE4DFEAB6",
-            "original_html": "• <b>Don Toliver</b> — 15 декабря, The O2. Билеты и время указаны на официальной странице. <a href=\"https://ticketmaster.co.uk/don-toliver-nitrous-octane-world-tour-london-15-12-2026/event/350064CBE4DFEAB6\">Ticketmaster</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 31,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "свежие новости::избегание дублирования информации",
-        "actions": [
-          {
-            "line_index": 3,
-            "section": "Свежие новости",
-            "requested_action": "patch",
-            "reason": "Избегание дублирования информации.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Эндрю Бернхэм указан как премьер-министр, что неверно. Он мэр Манчестера.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cry86zpj7vy5o-9298526a23ba",
-            "original_url_identity": "bbc.com/news/articles/cry86zpj7vy5o",
-            "original_html": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию. <a href=\"https://bbc.co.uk/news/articles/cry86zpj7vy5o\">BBC Manchester</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 3,
-            "passed": true,
-            "detail": "existing fact verified"
-          },
-          {
-            "check": "duplicate_identity",
-            "identity": "topic:civic:burnham rejects claims his man city dealings look dodgy|new story|2026 12 13",
-            "visible_count": 1,
-            "passed": true
+            "detail": "shared prose policy still fails"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий устарела.",
+        "group_key": "свежие новости::уточнение роли обвиняемых в соответствии с источником.",
         "actions": [
           {
-            "line_index": 15,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "strip",
-            "reason": "Информация о закрытии трамвайных линий устарела.",
-            "risk": "date",
+            "line_index": 11,
+            "section": "Свежие новости",
+            "requested_action": "patch",
+            "reason": "Уточнение роли обвиняемых в соответствии с источником.",
+            "risk": "sensitive",
             "critical_error": true,
-            "critical_problem": "Дата события в прошлом, но представлена как предстоящее событие.",
+            "critical_problem": "Некорректное описание роли обвиняемых в деле.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "last_24h-09",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cke897p7n1e9o-0a7604697909",
+            "original_url_identity": "bbc.com/news/articles/cke897p7n1e9o",
+            "original_html": "• Девять мужчин предстают перед судом в Манчестерском королевском суде на Миншулл-стрит за предполагаемое участие в злоупотреблении женщиной, которую наркотизировал и изнасиловал её муж. <a href=\"https://bbc.co.uk/news/articles/cke897p7n1e9o\">BBC Manchester</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 11,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::уменьшение чувствительности формулировки о травмах.",
+        "actions": [
+          {
+            "line_index": 12,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Уменьшение чувствительности формулировки о травмах.",
+            "risk": "sensitive",
+            "critical_error": true,
+            "critical_problem": "Пострадавший был госпитализирован с потенциально изменяющими жизнь травмами, что требует осторожности в формулировке.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-04",
-            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-            "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Траффорд Центр и Экклс) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "plan_slot_id": "transport-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-issue-update-after-emergency-35052170-7d926ccd9a91",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-after-emergency-35052170",
+            "original_html": "• National Rail: аварийный инцидент 12 декабря привел к остановке поездов между Манчестер Виктория и Стейлибриджем, пострадавший был госпитализирован с потенциально изменяющими жизнь травмами. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-after-emergency-35052170\">MEN</a>",
+            "model_replacement_rejected": "fact_lock: national rail",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -817,7 +452,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 15,
+            "line_index": 12,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -825,31 +460,32 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::неправильное упоминание брайана мбеумо в контексте манчестер юнайтед.",
+        "group_key": "футбол::уточнение даты начала апелляции для согласования с источником.",
         "actions": [
           {
-            "line_index": 18,
+            "line_index": 16,
             "section": "Футбол",
-            "requested_action": "strip",
-            "reason": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
+            "requested_action": "patch",
+            "reason": "Уточнение даты начала апелляции для согласования с источником.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Неверная информация о команде игрока.",
+            "critical_problem": "Две строки описывают одно и то же событие, но с разными датами начала апелляции.",
             "completeness_concept": "",
             "outcome": "resolved_by_replacement",
             "method": "reserve_replacement",
-            "plan_slot_id": "football-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-bryan-mbeumo-gives-awkward-interview-35049791-fc7149732c2b",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791",
-            "original_html": "• Брайан Мбеумо дал короткое интервью после поражения Манчестер Юнайтед от Кристал Пэлас, выразив разочарование. <a href=\"https://manchestereveningnews.co.uk/sport/football/bryan-mbeumo-gives-awkward-interview-35049791\">MEN Manchester United</a>",
-            "replacement_fingerprint": "url-theguardian-com-football-2026-dec-13-manchester-city-chelsea-arsenal-premier-league-title-race-16e9bdd1d4a3",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-charges-appeal-live-35051067-8683a5c4fb19",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-charges-appeal-live-35051067",
+            "original_html": "• Апелляция \"Манчестер Сити\" по обвинениям в финансовых нарушениях началась в Центральном Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-charges-appeal-live-35051067\">MEN Manchester City</a>",
+            "model_replacement_rejected": "fact_lock: 14 декабря 2026",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-whats-on-music-nightlife-news-jungle-king-wayne-rooney-next-35055464-c9f9e7446c35",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 18,
+            "line_index": 16,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -857,38 +493,37 @@
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::избегание дублирования информации",
+        "group_key": "футбол::дублирует информацию из предыдущей строки с той же датой",
         "actions": [
           {
-            "line_index": 21,
-            "section": "Городской радар",
+            "line_index": 17,
+            "section": "Футбол",
             "requested_action": "strip",
-            "reason": "Избегание дублирования информации.",
+            "reason": "Дублирует информацию из предыдущей строки с той же датой.",
             "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Дублирование информации о Эндрю Бернхэме.",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "city_watch-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-angela-rayner-defends-andy-burnham-35049333-9bc79b4f8ed1",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/angela-rayner-defends-andy-burnham-35049333",
-            "original_html": "• Анджела Рейнер защитила Эндрю Бернхэма, заявив, что встречи с руководством Манчестер Сити являются нормальной частью его работы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/angela-rayner-defends-andy-burnham-35049333\">MEN</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "duplicate_after_plan",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "football-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-waste-energy-enzo-marescas-115-35051628-d7cb54cf1872",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628",
+            "original_html": "• Апелляция \"Манчестер Сити\" против решения Премьер-лиги начинается 14 декабря 2026 года в Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628\">MEN Manchester City</a>",
+            "replacement_fingerprint": "url-theguardian-com-football-2026-dec-14-manchester-city-lawyer-lord-pannick-confident-appeal-premier-league-verdict-f9d20be6d62c",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_removal",
+        "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 21,
+            "line_index": 17,
             "passed": true,
-            "detail": "slot removed and source absent"
+            "detail": "post-check passed"
           },
           {
             "check": "duplicate_identity",
-            "identity": "topic:planning:manchester angela rayner defends andy burnham meeting manchester city bosses as normal part of the job|new story|2026 12 13",
+            "identity": "topic:incident:manchester waste of energy enzo maresca s 115 charges stance as man city appeal against premier league begins|starts today|2026 12 14",
             "visible_count": 0,
             "passed": true
           }
@@ -896,23 +531,23 @@
         "known_factual_error": true
       },
       {
-        "group_key": "it и бизнес::устаревшая информация о компании peak.",
+        "group_key": "городской радар::повторение информации о встрече энди бернхэма с представителями манчестер сити.",
         "actions": [
           {
-            "line_index": 26,
-            "section": "IT и бизнес",
+            "line_index": 24,
+            "section": "Городской радар",
             "requested_action": "strip",
-            "reason": "Устаревшая информация о компании Peak.",
-            "risk": "date",
+            "reason": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Событие описано как произошедшее в 2021 году, но не указано, почему это актуально сейчас.",
+            "critical_problem": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "tech_business-01",
-            "candidate_fingerprint": "url-businesscloud-co-uk-news-we-raised-75m-then-the-market-crashed-544447823eff",
-            "original_url_identity": "businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed",
-            "original_html": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. <a href=\"https://businesscloud.co.uk/news/we-raised-75m-then-the-market-crashed\">BusinessCloud</a>",
+            "plan_slot_id": "city_watch-06",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-andy-burnham-insists-man-city-35050845-100aa7033572",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/andy-burnham-insists-man-city-35050845",
+            "original_html": "• Энди Бернэм заявил, что встреча с представителями Манчестер Сити не повлияла на его критику финансовых правил Премьер-лиги. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/andy-burnham-insists-man-city-35050845\">MEN</a>",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -921,7 +556,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 26,
+            "line_index": 24,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -929,37 +564,42 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::critical source fact dropped in translation: 'grooming' (sexual_offence/charge/verdict/victim) has no russian rendering in the shipped line",
+        "group_key": "футбол::дублирование информации об апелляции \"манчестер сити\"",
         "actions": [
           {
-            "line_index": 10,
-            "section": "Свежие новости",
-            "requested_action": "replace",
-            "reason": "critical source fact dropped in translation: 'grooming' (sexual_offence/charge/verdict/victim) has no Russian rendering in the shipped line",
-            "risk": "translation",
-            "critical_error": true,
+            "line_index": 17,
+            "section": "Футбол",
+            "requested_action": "strip",
+            "reason": "Дублирование информации об апелляции \"Манчестер Сити\".",
+            "risk": "format",
+            "critical_error": false,
             "critical_problem": "",
-            "completeness_concept": "sexual_offence",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "last_24h-08",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-rochdale-grooming-gang-ringleader-taz-35043171-2f85c2f751cc",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
-            "original_html": "• Лидер банды сутенёров из Rochdale по прозвищу 'Таз' и его сообщники наконец-то предстанут перед судом в Манчестере 13 декабря 2026 года, спустя десятилетия после ужасных злоупотреблений. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171\">MEN</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
+            "completeness_concept": "",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "football-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-waste-energy-enzo-marescas-115-35051628-d7cb54cf1872",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628",
+            "original_html": "• Апелляция \"Манчестер Сити\" против решения Премьер-лиги начинается 14 декабря 2026 года в Лондоне. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/waste-energy-enzo-marescas-115-35051628\">MEN Manchester City</a>",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-what-hes-been-35054163-a0793941a5b5",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_removal",
+        "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 10,
+            "line_index": 17,
             "passed": true,
-            "detail": "slot removed and source absent"
+            "detail": "post-check passed"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:manchester waste of energy enzo maresca s 115 charges stance as man city appeal against premier league begins|starts today|2026 12 14",
+            "visible_count": 0,
+            "passed": true
           }
         ],
-        "known_factual_error": true
+        "known_factual_error": false
       }
     ],
     "refetch": {
@@ -967,27 +607,16 @@
       "improved": 0,
       "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 1,
-      "reports": [
-        {
-          "fingerprint": "event-event-don-toliver-nitrous-octane-world-tour-leg-2-2026-12-15-the-o2-feafdb958e4d",
-          "title": "DON TOLIVER: NITROUS - OCTANE WORLD TOUR LEG 2 — event 2026-12-15 — public sale 2026-06-26 12:00",
-          "status": "skipped",
-          "reason": "structured_ticket_candidate",
-          "url": "https://ticketmaster.co.uk/don-toliver-nitrous-octane-world-tour-london-15-12-2026/event/350064CBE4DFEAB6",
-          "candidate_evidence_chars": 343
-        }
-      ]
+      "skipped": 0
     },
-    "enrich_improved": 12,
-    "false_positive_existing_fact": 3,
-    "no_eligible_backup": 5,
-    "deterministic_rewrite_rejected": 1,
+    "enrich_improved": 7,
+    "deterministic_rewrite_rejected": 3,
+    "no_eligible_backup": 2,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 29,
-      "matched_lines": 29,
-      "applicable_lines": 2,
+      "checked_lines": 36,
+      "matched_lines": 36,
+      "applicable_lines": 3,
       "unmatched_lines": 0,
       "critical_omission_count": 0,
       "critical_omissions": [],
@@ -999,209 +628,132 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 29,
-      "resolved_in_place": 29,
-      "unresolved": 0,
-      "findings": []
+      "checked_lines": 36,
+      "resolved_in_place": 35,
+      "unresolved": 1,
+      "findings": [
+        {
+          "line_index": 1,
+          "section": "Главная история дня",
+          "outcome": "unresolved",
+          "code": "language_policy_defect",
+          "severity": "warning"
+        }
+      ]
     },
     "status": "unresolved"
   },
-  "notes": "Строка соответствует требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в указании должности Эндрю Бернхэма.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Исправлена ошибка в команде игрока Брайана Мбеумо.;",
+  "notes": "Дата инцидента была исправлена на 2026 год для соответствия контексту выпуска.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Уточнена роль обвиняемых в строке 11 для соответствия источнику.; Требуется корректировка формулировки о травмах в строке 12 для снижения чувствительности.; Исправлена дата нач",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 3,
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Дата инцидента указана как 2 июня 2024 года, что не соответствует текущей дате выпуска и может быть ошибкой.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 11,
         "section": "Свежие новости",
-        "problem": "Эндрю Бернхэм указан как премьер-министр, что неверно. Он мэр Манчестера.",
+        "problem": "Некорректное описание роли обвиняемых в деле.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Пострадавший был госпитализирован с потенциально изменяющими жизнь травмами, что требует осторожности в формулировке.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "problem": "Две строки описывают одно и то же событие, но с разными датами начала апелляции.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата события в прошлом, но представлена как предстоящее событие.",
-        "risk": "date",
+        "line_index": 24,
+        "section": "Городской радар",
+        "problem": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
+        "risk": "factual",
         "suggested_action": "strip"
       },
       {
-        "line_index": 18,
+        "line_index": 16,
         "section": "Футбол",
-        "problem": "Неверная информация о команде игрока.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 23,
-        "section": "Городской радар",
-        "problem": "Дата события указана как 14 декабря 2026 года, но в источнике говорится, что концерт состоялся в воскресенье, что не соответствует дате.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 26,
-        "section": "IT и бизнес",
-        "problem": "Событие описано как произошедшее в 2021 году, но не указано, почему это актуально сейчас.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "problem": "Дата события указана неверно.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "problem": "Дублирование информации о Эндрю Бернхэме.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Устаревшая информация о закрытии трамвайных линий.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 18,
-        "section": "Футбол",
-        "problem": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 21,
-        "section": "Городской радар",
-        "problem": "Дублирование информации о Эндрю Бернхэме.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 26,
-        "section": "IT и бизнес",
-        "problem": "Устаревшая информация о компании Peak.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "problem": "Недостаточная информация о концерте Don Toliver.",
+        "problem": "Дублирование информации об апелляции \"Манчестер Сити\".",
         "risk": "format",
-        "suggested_action": "repair"
+        "suggested_action": "strip"
       }
     ],
     "actions": [
       {
-        "line_index": 3,
+        "line_index": 1,
+        "section": "Главная история дня",
+        "action": "patch",
+        "replacement_text": "• В результате ужасной аварии в Oldham погиб 26-летний Атиф Заир, который был пассажиром в автомобиле, управляемом его другом Мохаммедом Амиром. Инцидент произошёл в полночь 2 июня 2026 года, когда автомобиль, в котором находились молодые люди, перевернулся после столкновения с припаркованной машиной. Заир, который ранее победил рак, был выброшен из автомобиля и скончался на месте.",
+        "reason": "Дата инцидента должна быть 2026 год, чтобы соответствовать текущей дате выпуска.",
+        "risk": "date"
+      },
+      {
+        "line_index": 11,
         "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Мэр Манчестера Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\", обнародовав список из 54 мероприятий, в которых он участвовал в качестве мэра. Эти встречи стали предметом обсуждения после того, как клуб был признан виновным в нарушении финансовых правил Премьер-лиги, с чем он не согласен и подал апелляцию.",
-        "reason": "Исправление неверного указания должности Эндрю Бернхэма.",
-        "risk": "factual"
+        "replacement_text": "• Девять мужчин предстают перед судом в Манчестерском королевском суде на Миншулл-стрит по обвинению в причастности к злоупотреблению женщиной, которую наркотизировал и изнасиловал её муж.",
+        "reason": "Уточнение роли обвиняемых в соответствии с источником.",
+        "risk": "sensitive"
       },
       {
-        "line_index": 15,
+        "line_index": 12,
         "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Дата события уже прошла, информация не актуальна.",
-        "risk": "date"
+        "action": "patch",
+        "replacement_text": "• National Rail: аварийный инцидент 12 декабря привел к остановке поездов между Манчестер Виктория и Стейлибриджем, один человек был госпитализирован.",
+        "reason": "Уменьшение чувствительности формулировки о травмах.",
+        "risk": "sensitive"
       },
       {
-        "line_index": 18,
+        "line_index": 16,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Брайан Мбеумо дал короткое интервью после поражения Кристал Пэлас от Манчестер Юнайтед, выразив разочарование.",
-        "reason": "Брайан Мбеумо является игроком Кристал Пэлас, а не Манчестер Юнайтед.",
+        "replacement_text": "• Апелляция \"Манчестер Сити\" по обвинениям в финансовых нарушениях началась 14 декабря 2026 года в Центральном Лондоне.",
+        "reason": "Уточнение даты начала апелляции для согласования с источником.",
         "risk": "factual"
       },
       {
-        "line_index": 23,
-        "section": "Городской радар",
-        "action": "patch",
-        "replacement_text": "• Группа The Lathums из Wigan вернулась в родной город для бесплатного концерта в Cotton Works Independent Street Market в воскресенье, чтобы поддержать местное сообщество перед выходом своего благотворительного сингла.",
-        "reason": "Дата события не соответствует дню недели, указанному в источнике.",
-        "risk": "date"
-      },
-      {
-        "line_index": 26,
-        "section": "IT и бизнес",
-        "action": "patch",
-        "replacement_text": "• Компания Peak из Манчестера привлекла $75 млн в раунде финансирования Series C в 2021 году, но столкнулась с трудностями из-за обрушения рынка. Недавно её основатель рассказал о текущих вызовах и планах на будущее.",
-        "reason": "Добавлено объяснение актуальности события для текущего времени.",
-        "risk": "date"
-      },
-      {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "action": "patch",
-        "replacement_text": "• Don Toliver — 15 декабря, The O2. Билеты и время указаны на официальной странице.",
-        "reason": "Дата события должна быть 15 декабря, как указано в источнике.",
-        "risk": "date"
-      },
-      {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• Премьер-министр Эндрю Бернхэм отверг обвинения в том, что его взаимодействия с Манчестер Сити выглядят подозрительно. Он заявил, что действовал с \"полной прозрачностью\".",
-        "reason": "Избегание дублирования информации.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "replacement_text": "",
-        "reason": "Информация о закрытии трамвайных линий устарела.",
-        "risk": "date"
-      },
-      {
-        "line_index": 18,
+        "line_index": 17,
         "section": "Футбол",
         "action": "strip",
-        "replacement_text": "",
-        "reason": "Неправильное упоминание Брайана Мбеумо в контексте Манчестер Юнайтед.",
+        "reason": "Дублирует информацию из предыдущей строки с той же датой.",
         "risk": "factual"
       },
       {
-        "line_index": 21,
+        "line_index": 24,
         "section": "Городской радар",
         "action": "strip",
-        "replacement_text": "",
-        "reason": "Избегание дублирования информации.",
+        "reason": "Повторение информации о встрече Энди Бернхэма с представителями Манчестер Сити.",
         "risk": "factual"
       },
       {
-        "line_index": 26,
-        "section": "IT и бизнес",
+        "line_index": 17,
+        "section": "Футбол",
         "action": "strip",
-        "replacement_text": "",
-        "reason": "Устаревшая информация о компании Peak.",
-        "risk": "date"
-      },
-      {
-        "line_index": 31,
-        "section": "Крупные концерты вне GM",
-        "action": "patch",
-        "replacement_text": "• Don Toliver — 15 декабря, The O2, Лондон. Билеты и время указаны на официальной странице.",
-        "reason": "Добавление географической информации.",
+        "reason": "Дублирование информации об апелляции \"Манчестер Сити\".",
         "risk": "format"
       }
     ],
     "warnings": [
-      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
-      "Устаревшая информация в разделе 'Общественный транспорт сегодня'."
+      "Отсутствие блока 'Что важно сегодня' и 'Еда, открытия и рынки' снижает полноту выпуска."
     ],
-    "notes": "Строка соответствует требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в указании должности Эндрю Бернхэма.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Исправлена ошибка в команде игрока Брайана Мбеумо.;",
+    "notes": "Дата инцидента была исправлена на 2026 год для соответствия контексту выпуска.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Уточнена роль обвиняемых в строке 11 для соответствия источнику.; Требуется корректировка формулировки о травмах в строке 12 для снижения чувствительности.; Исправлена дата нач",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "ok",
-      "chunk_count": 11,
+      "chunk_count": 10,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -1214,13 +766,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2674,
-          "duration_seconds": 1.022
+          "estimated_tokens": 2753,
+          "duration_seconds": 2.812
         },
         {
           "chunk_id": "chunk-02",
@@ -1237,8 +789,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2447,
-          "duration_seconds": 1.098
+          "estimated_tokens": 2487,
+          "duration_seconds": 1.253
         },
         {
           "chunk_id": "chunk-03",
@@ -1255,15 +807,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7295,
-          "duration_seconds": 3.163
+          "estimated_tokens": 7296,
+          "duration_seconds": 2.459
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            16
+            15
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -1273,33 +825,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4768,
-          "duration_seconds": 2.183
+          "estimated_tokens": 4352,
+          "duration_seconds": 2.558
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            17,
-            19
+            16,
+            18
           ],
           "sections": [
             "Футбол"
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
-          "action_count": 1,
+          "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3615,
-          "duration_seconds": 2.36
+          "estimated_tokens": 3590,
+          "duration_seconds": 3.077
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            20,
-            25
+            19,
+            29
           ],
           "sections": [
             "Городской радар"
@@ -1309,51 +861,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 5328,
-          "duration_seconds": 2.098
+          "estimated_tokens": 7810,
+          "duration_seconds": 2.669
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            26,
-            26
+            30,
+            32
           ],
           "sections": [
             "IT и бизнес"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2627,
-          "duration_seconds": 2.463
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            27,
-            29
-          ],
-          "sections": [
-            "Дальние анонсы"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3864,
-          "duration_seconds": 30.124
+          "estimated_tokens": 3645,
+          "duration_seconds": 20.273
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            30,
-            30
+            33,
+            36
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1363,33 +897,33 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2785,
-          "duration_seconds": 11.974
+          "estimated_tokens": 4239,
+          "duration_seconds": 28.349
+        },
+        {
+          "chunk_id": "chunk-09",
+          "status": "ok",
+          "line_range": [
+            37,
+            37
+          ],
+          "sections": [
+            "Крупные концерты вне GM"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2729,
+          "duration_seconds": 4.282
         },
         {
           "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            31,
-            31
-          ],
-          "sections": [
-            "Крупные концерты вне GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2735,
-          "duration_seconds": 5.82
-        },
-        {
-          "chunk_id": "chunk-11",
-          "status": "ok",
-          "line_range": [
-            32,
-            33
+            38,
+            38
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -1399,8 +933,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3363,
-          "duration_seconds": 13.168
+          "estimated_tokens": 2757,
+          "duration_seconds": 6.289
         }
       ],
       "reduce": {
@@ -1409,12 +943,12 @@
         "line_range": [],
         "sections": [],
         "decision": "repair_required",
-        "critical_error_count": 6,
-        "action_count": 6,
-        "warning_count": 2,
+        "critical_error_count": 1,
+        "action_count": 1,
+        "warning_count": 1,
         "error": "",
-        "estimated_tokens": 9810,
-        "duration_seconds": 26.595
+        "estimated_tokens": 10112,
+        "duration_seconds": 23.724
       },
       "max_workers": 3,
       "chunk_line_target": 12,
