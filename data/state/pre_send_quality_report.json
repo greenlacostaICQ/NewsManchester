@@ -1,115 +1,113 @@
 {
-  "status": "ok",
+  "status": "partial",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 4 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 2 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-16",
-  "pipeline_run_id": "20261216T080156+0000",
-  "digest_sha256": "4bd8d5a7afd2dade377e498e66da75e55411c290037eb954a71131bd2a22aed6",
-  "duration_seconds": 51.651,
-  "confidence": 0.85,
+  "run_date_london": "2026-12-17",
+  "pipeline_run_id": "20261217T080152+0000",
+  "digest_sha256": "c0ae976cec73b5e53ad83080c8133256adba9565ce4f355a9dda7b2946435450",
+  "duration_seconds": 75.172,
+  "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 1,
-      "section": "Главная история дня",
-      "problem": "Текст утверждает, что Абдельфатах Нурин признался в убийстве, что не подтверждено в источнике.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 5,
+      "line_index": 9,
       "section": "Свежие новости",
-      "problem": "Историческое событие представлено как актуальная новость.",
+      "problem": "Некорректное использование термина 'сиделка'.",
       "risk": "factual",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 14,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата события указана в прошлом, что может ввести в заблуждение.",
-      "risk": "date",
       "suggested_action": "repair"
     },
     {
       "line_index": 17,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата закрытия трамвайных линий указана как прошедшая, но это ошибка.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 20,
       "section": "Футбол",
-      "problem": "Неверная информация о клубе. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+      "problem": "Bradford City не является клубом из Премьер-лиги, что может вызвать путаницу.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 22,
+      "line_index": 28,
+      "section": "Выходные в GM",
+      "problem": "Macron Stadium находится в Болтоне, который не является частью Greater Manchester.",
+      "risk": "geo",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 34,
       "section": "Городской радар",
-      "problem": "Текст утверждает, что мужчина отрицает обвинения, но в источнике указано, что он признал вину по более чем 60 обвинениям.",
-      "risk": "factual",
+      "problem": "Упоминание Лидса в контексте Манчестера нарушает географический контракт.",
+      "risk": "geo",
       "suggested_action": "repair"
     },
     {
-      "line_index": 31,
-      "section": "IT и бизнес",
-      "problem": "Текст не отражает суть события, а только упоминает публикацию статьи.",
-      "risk": "factual",
+      "line_index": 39,
+      "section": "Билеты / Ticket Radar",
+      "problem": "Дата события указана неверно.",
+      "risk": "date",
       "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 1,
-      "section": "Главная история дня",
-      "action": "patch",
-      "replacement_text": "• Мать Дэниела Бёрка, британского экс-солдата, убитого в Украине, требует справедливости после того, как журналисты нашли подозреваемого в его убийстве, Абдельфатаха \"Адама\" Нурина, в Австралии. Бёрк, 36 лет, был застрелен в августе 2023 года, и его семья возмущена тем, что Нурин живёт открыто, несмотря на подозрения в его причастности к убийству.",
-      "reason": "Утверждение о признании в убийстве не подтверждено источником.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 5,
+      "line_index": 9,
       "section": "Свежие новости",
-      "action": "strip",
-      "reason": "Историческое событие 1989 года не является актуальной новостью.",
-      "risk": "factual",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 14,
-      "section": "Общественный транспорт сегодня",
       "action": "patch",
-      "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 декабря 2026 года по 1 января 2027 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты.",
-      "reason": "Дата события указана в прошлом, что может ввести в заблуждение.",
-      "risk": "date"
+      "replacement_text": "• Ассистент учителя из Бери, осуждённый за сексуальное насилие над мальчиком начальной школы, получил серьёзный удар в тюрьме.",
+      "reason": "Исправление неверного термина 'сиделка' на 'ассистент учителя'.",
+      "risk": "factual"
     },
     {
       "line_index": 17,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 декабря по 1 января 2027 года для замены рельсов. Пассажирам рекомендуется планировать альтернативные маршруты.",
+      "reason": "Дата закрытия трамвайных линий указана неверно, необходимо исправить на актуальную.",
+      "risk": "date"
+    },
+    {
+      "line_index": 20,
       "section": "Футбол",
-      "action": "replace",
-      "replacement_text": "• Маурисио Почеттино уволил 11 игроков из состава Челси в попытке справиться с кризисом в команде.",
-      "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
+      "action": "patch",
+      "replacement_text": "• Manchester City уверенно вышел в полуфинал Кубка Карабао, одержав победу над Bradford City со счетом 5:0. Это произошло на фоне продолжающейся апелляции по делу о нарушении финансовых правил.",
+      "reason": "Уточнение, что Bradford City не из Премьер-лиги, чтобы избежать путаницы.",
       "risk": "factual"
     },
     {
-      "line_index": 22,
+      "line_index": 28,
+      "section": "Выходные в GM",
+      "action": "strip",
+      "reason": "Macron Stadium находится в Болтоне, который не входит в географический охват GM.",
+      "risk": "geo",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 34,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Мужчина из Стокпорта, который более 20 лет подвергал свою жену наркотическому воздействию и насилию, признал вину по более чем 60 обвинениям, но отрицает некоторые утверждения в ходе судебного разбирательства, в котором участвуют девять других ответчиков.",
-      "reason": "Исправление фактической ошибки о признании вины.",
-      "risk": "factual"
+      "replacement_text": "• Агентство Scoop назначено для управления коммуникациями открытия новых магазинов Joe & The Juice, включая флагманский магазин в Манчестере.",
+      "reason": "Упоминание Лидса в контексте Манчестера нарушает географический контракт.",
+      "risk": "geo"
     },
     {
-      "line_index": 31,
-      "section": "IT и бизнес",
+      "line_index": 39,
+      "section": "Билеты / Ticket Radar",
       "action": "patch",
-      "replacement_text": "• В статье, опубликованной 16 декабря 2026 года, рассматривается история Манчестера как центра игровой индустрии и её влияние на развитие города.",
-      "reason": "Уточнение содержания статьи для лучшего понимания читателями.",
-      "risk": "factual"
+      "replacement_text": "• Hallé Orchestra — 18 декабря, Bridgewater Hall. Подробности о билетах и времени начала на официальной странице: https://bridgewater-hall.co.uk/whats-on/halle-181226",
+      "reason": "Дата события должна быть 18 декабря 2026 года.",
+      "risk": "date"
     }
   ],
   "warnings": [
-    "Отсутствует блок 'Что важно сегодня', что может снизить информативность выпуска.",
-    "Отсутствует блок 'Еда, открытия и рынки', что может снизить разнообразие контента.",
-    "Отсутствует блок 'Business/tech события для тебя', что может снизить интерес для бизнес-аудитории."
+    "judge reduce failed: parse_failed no parseable JSON"
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -118,30 +116,33 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 5,
-      "Футбол": 3,
-      "Городской радар": 8,
-      "IT и бизнес": 4,
-      "Билеты / Ticket Radar": 4,
+      "Общественный транспорт сегодня": 6,
+      "Что важно сегодня": 2,
+      "Футбол": 2,
+      "Выходные в GM": 7,
+      "Городской радар": 6,
+      "IT и бизнес": 1,
+      "Билеты / Ticket Radar": 5,
       "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 0,
+      "Что важно сегодня": 2,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 8,
-      "Билеты / Ticket Radar": 4,
+      "Городской радар": 6,
+      "Выходные в GM": 7,
+      "Билеты / Ticket Radar": 5,
       "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 0,
-      "Футбол": 3
+      "Футбол": 2
     },
-    "ticket_items": 5,
-    "core_items": 22,
+    "ticket_items": 6,
+    "core_items": 28,
     "writer_quality_counts": {
-      "included_candidates": 37,
-      "rendered_candidates": 36,
+      "included_candidates": 42,
+      "rendered_candidates": 41,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -152,27 +153,27 @@
       "removed_with_reason": 1
     },
     "source_health_counts": {
-      "ok": 100,
+      "ok": 104,
       "partial": 2,
-      "stale": 9,
-      "empty": 16,
+      "stale": 8,
+      "empty": 14,
       "failed": 4,
-      "zero_yield": 70,
+      "zero_yield": 72,
       "no_contribution_breakdown": {
         "fetch_failed": 4,
-        "all_rejected": 70,
-        "idle_no_items": 36
+        "all_rejected": 72,
+        "idle_no_items": 31
       },
       "zero_contribution_by_stage": {
-        "selected": 29,
-        "parsed": 36,
-        "written": 41,
+        "written": 40,
+        "parsed": 31,
+        "selected": 32,
         "fetched": 4
       },
-      "weekend_source_coverage_incidents": 61
+      "weekend_source_coverage_incidents": 55
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Что важно сегодня: 2 item(s), emergency floor 3",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
       "source failures: 4"
@@ -180,18 +181,16 @@
   },
   "deterministic_post_check": {
     "errors": [],
-    "warnings": [
-      "patch for line 1 has unchecked number/date token(s): 2023"
-    ],
+    "warnings": [],
     "can_apply_actions": true,
     "action_count": 6
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 36,
-    "matched_lines": 36,
+    "checked_lines": 41,
+    "matched_lines": 41,
     "applicable_lines": 1,
-    "unmatched_lines": 0,
+    "unmatched_lines": 3,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -203,153 +202,142 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 6,
-    "attempted": 4,
-    "applied": 4,
-    "model_patch_applied": 2,
+    "requested": 5,
+    "attempted": 2,
+    "applied": 2,
+    "model_patch_applied": 1,
     "deterministic_rewrite_used": 0,
     "reserve_replacement_used": 1,
-    "stripped": 1,
+    "stripped": 0,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 6,
+    "resolved": 5,
     "resolved_in_place": 4,
     "resolved_by_replacement": 1,
-    "resolved_by_removal": 1,
-    "fact_lock_rejected": 1,
-    "enrich_attempted": 6,
+    "resolved_by_removal": 0,
+    "fact_lock_rejected": 0,
+    "enrich_attempted": 5,
     "post_check_errors": [],
-    "geo_contract_rejected": [],
+    "geo_contract_rejected": [
+      {
+        "line_index": 34,
+        "section": "Городской радар",
+        "geo_scope": "gm",
+        "reason": "Упоминание Лидса в контексте Манчестера нарушает географический контракт.",
+        "gm_anchor_present": true
+      }
+    ],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
+        "line_index": 9,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Утверждение о признании в убийстве не подтверждено источником.",
+        "reason": "Исправление неверного термина 'сиделка' на 'ассистент учителя'.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Текст утверждает, что Абдельфатах Нурин признался в убийстве, что не подтверждено в источнике.",
+        "critical_problem": "Некорректное использование термина 'сиделка'.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "lead",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cqm2ldv3z3vgo-460aac333cb5",
-        "original_url_identity": "bbc.com/news/articles/cqm2ldv3z3vgo",
-        "original_html": "<b>Мать Дэниела Бёрка, британского экс-солдата, убитого в Украине, требует справедливости после того, как журналисты нашли подозреваемого в его убийстве, Абдельфатаха \"Адама\" Нурина, в Австралии.</b> Бёрк, 36 лет, был застрелен в августе 2023 года, и его семья возмущена тем, что Нурин живёт открыто, несмотря на признание в убийстве. <a href=\"https://bbc.co.uk/news/articles/cqm2ldv3z3vgo\">BBC Manchester</a>",
+        "plan_slot_id": "last_24h-07",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-bury-teaching-assistant-who-35066928-b8cd9fcb4182",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-bury-teaching-assistant-who-35066928",
+        "original_html": "• Сиделка из Бери, осуждённая за сексуальное насилие над мальчиком начальной школы, получила серьёзный удар в тюрьме. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-bury-teaching-assistant-who-35066928\">MEN Latest News</a>",
         "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 5,
-        "section": "Свежие новости",
-        "requested_action": "strip",
-        "reason": "Историческое событие 1989 года не является актуальной новостью.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Историческое событие представлено как актуальная новость.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-forgotten-corn-exchange-nightclub-briefly-35032481-77c8abdb6b93",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/forgotten-corn-exchange-nightclub-briefly-35032481",
-        "original_html": "• Ночной клуб Konspiracy, открывшийся в ноябре 1989 года под Корн-эксчендж, на короткое время стал серьезным соперником знаменитой Haçienda. Это заведение, возникшее после того, как рабочие нашли обрез в стенах, привлекло внимание благодаря своей альтернативной атмосфере и разнообразной музыкальной программе, включая выступления таких групп, как Joy Division. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/forgotten-corn-exchange-nightclub-briefly-35032481\">MEN</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-im-not-going-insane-knew-35061345-6ccaa5a5a135",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "patch",
-        "reason": "Дата события указана в прошлом, что может ввести в заблуждение.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана в прошлом, что может ввести в заблуждение.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-03",
-        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-        "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
-        "model_replacement_rejected": "fact_lock: 1 января 2027, 19 декабря 2026",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
         "line_index": 17,
-        "section": "Футбол",
-        "requested_action": "replace",
-        "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
-        "risk": "factual",
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Дата закрытия трамвайных линий указана неверно, необходимо исправить на актуальную.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Неверная информация о клубе. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+        "critical_problem": "Дата закрытия трамвайных линий указана как прошедшая, но это ошибка.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-mauricio-pochettino-man-united-transfers-35061247-ed9bc70bd521",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/mauricio-pochettino-man-united-transfers-35061247",
-        "original_html": "• Маурисио Почеттино уволил 11 игроков из состава Манчестер Юнайтед в попытке справиться с кризисом в команде. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/mauricio-pochettino-man-united-transfers-35061247\">MEN Manchester United</a>",
+        "plan_slot_id": "transport-06",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажирам рекомендуется планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       },
       {
-        "line_index": 22,
-        "section": "Городской радар",
+        "line_index": 20,
+        "section": "Футбол",
         "requested_action": "patch",
-        "reason": "Исправление фактической ошибки о признании вины.",
+        "reason": "Уточнение, что Bradford City не из Премьер-лиги, чтобы избежать путаницы.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Текст утверждает, что мужчина отрицает обвинения, но в источнике указано, что он признал вину по более чем 60 обвинениям.",
+        "critical_problem": "Bradford City не является клубом из Премьер-лиги, что может вызвать путаницу.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "city_watch-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-husband-who-drugged-abused-wife-35055505-2171c5cd750d",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-abused-wife-35055505",
-        "original_html": "• Мужчина из Стокпорта, который более 20 лет подвергал свою жену наркотическому воздействию и насилию, отрицает обвинения, выдвинутые в ходе судебного разбирательства, в котором участвуют девять других ответчиков. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-abused-wife-35055505\">MEN</a>",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-two-wins-away-35063568-c278493c435b",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-two-wins-away-35063568",
+        "original_html": "• Manchester City уверенно вышел в полуфинал Кубка Карабао, одержав победу над Bradford City со счетом 5:0, несмотря на продолжающуюся апелляцию по делу о нарушении финансовых правил. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-two-wins-away-35063568\">MEN Manchester City</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 31,
-        "section": "IT и бизнес",
-        "requested_action": "patch",
-        "reason": "Уточнение содержания статьи для лучшего понимания читателями.",
-        "risk": "factual",
+        "line_index": 28,
+        "section": "Выходные в GM",
+        "requested_action": "strip",
+        "reason": "Macron Stadium находится в Болтоне, который не входит в географический охват GM.",
+        "risk": "geo",
         "critical_error": true,
-        "critical_problem": "Текст не отражает суть события, а только упоминает публикацию статьи.",
+        "critical_problem": "Macron Stadium находится в Болтоне, который не является частью Greater Manchester.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "weekend_activities-04",
+        "candidate_fingerprint": "event-event-car-boot-directory-2026-12-20-0769f9d2999a",
+        "original_url_identity": "carbootdirectory.co.uk/listings/bolton-car-boot",
+        "original_html": "• 20 декабря в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
+        "replacement_fingerprint": "event-event-showstopper-at-christmas-2026-12-17-lowry-c8c1a97a8c35",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 39,
+        "section": "Билеты / Ticket Radar",
+        "requested_action": "patch",
+        "reason": "Дата события должна быть 18 декабря 2026 года.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события указана неверно.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "tech_business-04",
-        "candidate_fingerprint": "url-manchestermill-co-uk-24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world-4ac9bb380bd7",
-        "original_url_identity": "manchestermill.co.uk/24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world",
-        "original_html": "• В статье рассматривается история Манчестера как центра игровой индустрии, опубликованной 16 декабря 2026 года. <a href=\"https://manchestermill.co.uk/24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world\">The Mill</a>",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "ticket_radar-01",
+        "candidate_fingerprint": "event-event-hall-orchestra-christmas-cracker-friday-18-december-2026-2026-12-18-bridgewater-hall-0b28fef368e9",
+        "original_url_identity": "bridgewater-hall.co.uk/whats-on/halle-181226",
+        "original_html": "• <b>Hallé Orchestra</b> — 18 декабря, Bridgewater Hall. Подробности о билетах и времени начала на официальной странице. <a href=\"https://bridgewater-hall.co.uk/whats-on/halle-181226\">Bridgewater Hall</a>",
+        "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "главная история дня::утверждение о признании в убийстве не подтверждено источником.",
+        "group_key": "свежие новости::исправление неверного термина 'сиделка' на 'ассистент учителя'.",
         "actions": [
           {
-            "line_index": 1,
-            "section": "Главная история дня",
+            "line_index": 9,
+            "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Утверждение о признании в убийстве не подтверждено источником.",
+            "reason": "Исправление неверного термина 'сиделка' на 'ассистент учителя'.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Текст утверждает, что Абдельфатах Нурин признался в убийстве, что не подтверждено в источнике.",
+            "critical_problem": "Некорректное использование термина 'сиделка'.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "lead",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cqm2ldv3z3vgo-460aac333cb5",
-            "original_url_identity": "bbc.com/news/articles/cqm2ldv3z3vgo",
-            "original_html": "<b>Мать Дэниела Бёрка, британского экс-солдата, убитого в Украине, требует справедливости после того, как журналисты нашли подозреваемого в его убийстве, Абдельфатаха \"Адама\" Нурина, в Австралии.</b> Бёрк, 36 лет, был застрелен в августе 2023 года, и его семья возмущена тем, что Нурин живёт открыто, несмотря на признание в убийстве. <a href=\"https://bbc.co.uk/news/articles/cqm2ldv3z3vgo\">BBC Manchester</a>",
+            "plan_slot_id": "last_24h-07",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-bury-teaching-assistant-who-35066928-b8cd9fcb4182",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-bury-teaching-assistant-who-35066928",
+            "original_html": "• Сиделка из Бери, осуждённая за сексуальное насилие над мальчиком начальной школы, получила серьёзный удар в тюрьме. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-bury-teaching-assistant-who-35066928\">MEN Latest News</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -357,7 +345,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 1,
+            "line_index": 9,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -365,31 +353,94 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::историческое событие 1989 года не является актуальной новостью.",
+        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий указана неверно, необходимо исправить на актуальную.",
         "actions": [
           {
-            "line_index": 5,
-            "section": "Свежие новости",
-            "requested_action": "strip",
-            "reason": "Историческое событие 1989 года не является актуальной новостью.",
+            "line_index": 17,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Дата закрытия трамвайных линий указана неверно, необходимо исправить на актуальную.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата закрытия трамвайных линий указана как прошедшая, но это ошибка.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "transport-06",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажирам рекомендуется планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 17,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::уточнение, что bradford city не из премьер-лиги, чтобы избежать путаницы.",
+        "actions": [
+          {
+            "line_index": 20,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Уточнение, что Bradford City не из Премьер-лиги, чтобы избежать путаницы.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Историческое событие представлено как актуальная новость.",
+            "critical_problem": "Bradford City не является клубом из Премьер-лиги, что может вызвать путаницу.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-two-wins-away-35063568-c278493c435b",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-two-wins-away-35063568",
+            "original_html": "• Manchester City уверенно вышел в полуфинал Кубка Карабао, одержав победу над Bradford City со счетом 5:0, несмотря на продолжающуюся апелляцию по делу о нарушении финансовых правил. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-two-wins-away-35063568\">MEN Manchester City</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 20,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::macron stadium находится в болтоне, который не входит в географический охват gm.",
+        "actions": [
+          {
+            "line_index": 28,
+            "section": "Выходные в GM",
+            "requested_action": "strip",
+            "reason": "Macron Stadium находится в Болтоне, который не входит в географический охват GM.",
+            "risk": "geo",
+            "critical_error": true,
+            "critical_problem": "Macron Stadium находится в Болтоне, который не является частью Greater Manchester.",
             "completeness_concept": "",
             "outcome": "resolved_by_replacement",
             "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-forgotten-corn-exchange-nightclub-briefly-35032481-77c8abdb6b93",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/forgotten-corn-exchange-nightclub-briefly-35032481",
-            "original_html": "• Ночной клуб Konspiracy, открывшийся в ноябре 1989 года под Корн-эксчендж, на короткое время стал серьезным соперником знаменитой Haçienda. Это заведение, возникшее после того, как рабочие нашли обрез в стенах, привлекло внимание благодаря своей альтернативной атмосфере и разнообразной музыкальной программе, включая выступления таких групп, как Joy Division. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/forgotten-corn-exchange-nightclub-briefly-35032481\">MEN</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-im-not-going-insane-knew-35061345-6ccaa5a5a135",
+            "plan_slot_id": "weekend_activities-04",
+            "candidate_fingerprint": "event-event-car-boot-directory-2026-12-20-0769f9d2999a",
+            "original_url_identity": "carbootdirectory.co.uk/listings/bolton-car-boot",
+            "original_html": "• 20 декабря в Macron Stadium — Car Boot Directory. На площадке: автомобильная барахолка, для покупателей с 7:00, вход свободный, ремесленные товары, еда. <a href=\"https://carbootdirectory.co.uk/listings/bolton-car-boot\">Bolton Car Boot Sale</a>",
+            "replacement_fingerprint": "event-event-showstopper-at-christmas-2026-12-17-lowry-c8c1a97a8c35",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 5,
+            "line_index": 28,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -397,57 +448,23 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::дата события указана в прошлом, что может ввести в заблуждение.",
+        "group_key": "билеты / ticket radar::дата события должна быть 18 декабря 2026 года.",
         "actions": [
           {
-            "line_index": 14,
-            "section": "Общественный транспорт сегодня",
+            "line_index": 39,
+            "section": "Билеты / Ticket Radar",
             "requested_action": "patch",
-            "reason": "Дата события указана в прошлом, что может ввести в заблуждение.",
+            "reason": "Дата события должна быть 18 декабря 2026 года.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события указана в прошлом, что может ввести в заблуждение.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-03",
-            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-            "original_html": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 октября по 1 ноября 2026 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
-            "model_replacement_rejected": "fact_lock: 1 января 2027, 19 декабря 2026",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 14,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::маурисио почеттино является тренером челси, а не манчестер юнайтед.",
-        "actions": [
-          {
-            "line_index": 17,
-            "section": "Футбол",
-            "requested_action": "replace",
-            "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Неверная информация о клубе. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+            "critical_problem": "Дата события указана неверно.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-mauricio-pochettino-man-united-transfers-35061247-ed9bc70bd521",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/mauricio-pochettino-man-united-transfers-35061247",
-            "original_html": "• Маурисио Почеттино уволил 11 игроков из состава Манчестер Юнайтед в попытке справиться с кризисом в команде. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/mauricio-pochettino-man-united-transfers-35061247\">MEN Manchester United</a>",
+            "plan_slot_id": "ticket_radar-01",
+            "candidate_fingerprint": "event-event-hall-orchestra-christmas-cracker-friday-18-december-2026-2026-12-18-bridgewater-hall-0b28fef368e9",
+            "original_url_identity": "bridgewater-hall.co.uk/whats-on/halle-181226",
+            "original_html": "• <b>Hallé Orchestra</b> — 18 декабря, Bridgewater Hall. Подробности о билетах и времени начала на официальной странице. <a href=\"https://bridgewater-hall.co.uk/whats-on/halle-181226\">Bridgewater Hall</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -455,71 +472,9 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 17,
+            "line_index": 39,
             "passed": true,
             "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::исправление фактической ошибки о признании вины.",
-        "actions": [
-          {
-            "line_index": 22,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Исправление фактической ошибки о признании вины.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст утверждает, что мужчина отрицает обвинения, но в источнике указано, что он признал вину по более чем 60 обвинениям.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "city_watch-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-husband-who-drugged-abused-wife-35055505-2171c5cd750d",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-abused-wife-35055505",
-            "original_html": "• Мужчина из Стокпорта, который более 20 лет подвергал свою жену наркотическому воздействию и насилию, отрицает обвинения, выдвинутые в ходе судебного разбирательства, в котором участвуют девять других ответчиков. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/husband-who-drugged-abused-wife-35055505\">MEN</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 22,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "it и бизнес::уточнение содержания статьи для лучшего понимания читателями.",
-        "actions": [
-          {
-            "line_index": 31,
-            "section": "IT и бизнес",
-            "requested_action": "patch",
-            "reason": "Уточнение содержания статьи для лучшего понимания читателями.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст не отражает суть события, а только упоминает публикацию статьи.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "tech_business-04",
-            "candidate_fingerprint": "url-manchestermill-co-uk-24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world-4ac9bb380bd7",
-            "original_url_identity": "manchestermill.co.uk/24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world",
-            "original_html": "• В статье рассматривается история Манчестера как центра игровой индустрии, опубликованной 16 декабря 2026 года. <a href=\"https://manchestermill.co.uk/24-hour-pixel-people-when-manchester-was-the-gaming-centre-of-the-world\">The Mill</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 31,
-            "passed": true,
-            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
@@ -530,18 +485,26 @@
       "improved": 0,
       "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 0
+      "skipped": 1,
+      "reports": [
+        {
+          "fingerprint": "event-event-hall-orchestra-christmas-cracker-friday-18-december-2026-2026-12-18-bridgewater-hall-0b28fef368e9",
+          "title": "Hallé Orchestra - Christmas Cracker | Friday 18 December 2026",
+          "status": "skipped",
+          "reason": "structured_ticket_candidate",
+          "url": "https://bridgewater-hall.co.uk/whats-on/halle-181226",
+          "candidate_evidence_chars": 123
+        }
+      ]
     },
-    "enrich_improved": 6,
-    "false_positive_existing_fact": 2,
-    "deterministic_rewrite_rejected": 1,
-    "no_eligible_backup": 1,
+    "enrich_improved": 5,
+    "false_positive_existing_fact": 3,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 35,
-      "matched_lines": 35,
+      "checked_lines": 41,
+      "matched_lines": 41,
       "applicable_lines": 1,
-      "unmatched_lines": 0,
+      "unmatched_lines": 3,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -552,120 +515,118 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 35,
-      "resolved_in_place": 35,
+      "checked_lines": 44,
+      "resolved_in_place": 44,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Исправление необходимо для корректного отражения фактов из источника.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о клубе Konspiracy содержит историческую информацию, не соответствующую текущим событиям.; Исправлена дата закрытия трамвайных линий, чтобы избежать путаницы.; Ошибка в строке 17",
+  "notes": "Строка соответствует всем требованиям: география GM, актуальность события, корректное изложение фактов.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправление термина 'сиделка' на 'ассистент учителя' для точности информации.; Исправлена ошибка в дате закрытия трамвайных линий.; Обе строки соответс",
   "raw": {
     "decision": "repair_required",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
-        "problem": "Текст утверждает, что Абдельфатах Нурин признался в убийстве, что не подтверждено в источнике.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 5,
+        "line_index": 9,
         "section": "Свежие новости",
-        "problem": "Историческое событие представлено как актуальная новость.",
+        "problem": "Некорректное использование термина 'сиделка'.",
         "risk": "factual",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата события указана в прошлом, что может ввести в заблуждение.",
-        "risk": "date",
         "suggested_action": "repair"
       },
       {
         "line_index": 17,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата закрытия трамвайных линий указана как прошедшая, но это ошибка.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 20,
         "section": "Футбол",
-        "problem": "Неверная информация о клубе. Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+        "problem": "Bradford City не является клубом из Премьер-лиги, что может вызвать путаницу.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 22,
+        "line_index": 28,
+        "section": "Выходные в GM",
+        "problem": "Macron Stadium находится в Болтоне, который не является частью Greater Manchester.",
+        "risk": "geo",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 34,
         "section": "Городской радар",
-        "problem": "Текст утверждает, что мужчина отрицает обвинения, но в источнике указано, что он признал вину по более чем 60 обвинениям.",
-        "risk": "factual",
+        "problem": "Упоминание Лидса в контексте Манчестера нарушает географический контракт.",
+        "risk": "geo",
         "suggested_action": "repair"
       },
       {
-        "line_index": 31,
-        "section": "IT и бизнес",
-        "problem": "Текст не отражает суть события, а только упоминает публикацию статьи.",
-        "risk": "factual",
+        "line_index": 39,
+        "section": "Билеты / Ticket Radar",
+        "problem": "Дата события указана неверно.",
+        "risk": "date",
         "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 1,
-        "section": "Главная история дня",
-        "action": "patch",
-        "replacement_text": "• Мать Дэниела Бёрка, британского экс-солдата, убитого в Украине, требует справедливости после того, как журналисты нашли подозреваемого в его убийстве, Абдельфатаха \"Адама\" Нурина, в Австралии. Бёрк, 36 лет, был застрелен в августе 2023 года, и его семья возмущена тем, что Нурин живёт открыто, несмотря на подозрения в его причастности к убийству.",
-        "reason": "Утверждение о признании в убийстве не подтверждено источником.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 5,
+        "line_index": 9,
         "section": "Свежие новости",
-        "action": "strip",
-        "reason": "Историческое событие 1989 года не является актуальной новостью.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
         "action": "patch",
-        "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 декабря 2026 года по 1 января 2027 года для замены рельсов. Пассажиров просят планировать альтернативные маршруты.",
-        "reason": "Дата события указана в прошлом, что может ввести в заблуждение.",
-        "risk": "date"
+        "replacement_text": "• Ассистент учителя из Бери, осуждённый за сексуальное насилие над мальчиком начальной школы, получил серьёзный удар в тюрьме.",
+        "reason": "Исправление неверного термина 'сиделка' на 'ассистент учителя'.",
+        "risk": "factual"
       },
       {
         "line_index": 17,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Metrolink: трамвайные линии в Манчестере (Алтринчем, Trafford Центр и Eccles) будут полностью закрыты с 19 декабря по 1 января 2027 года для замены рельсов. Пассажирам рекомендуется планировать альтернативные маршруты.",
+        "reason": "Дата закрытия трамвайных линий указана неверно, необходимо исправить на актуальную.",
+        "risk": "date"
+      },
+      {
+        "line_index": 20,
         "section": "Футбол",
-        "action": "replace",
-        "replacement_text": "• Маурисио Почеттино уволил 11 игроков из состава Челси в попытке справиться с кризисом в команде.",
-        "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
+        "action": "patch",
+        "replacement_text": "• Manchester City уверенно вышел в полуфинал Кубка Карабао, одержав победу над Bradford City со счетом 5:0. Это произошло на фоне продолжающейся апелляции по делу о нарушении финансовых правил.",
+        "reason": "Уточнение, что Bradford City не из Премьер-лиги, чтобы избежать путаницы.",
         "risk": "factual"
       },
       {
-        "line_index": 22,
+        "line_index": 28,
+        "section": "Выходные в GM",
+        "action": "strip",
+        "reason": "Macron Stadium находится в Болтоне, который не входит в географический охват GM.",
+        "risk": "geo"
+      },
+      {
+        "line_index": 34,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Мужчина из Стокпорта, который более 20 лет подвергал свою жену наркотическому воздействию и насилию, признал вину по более чем 60 обвинениям, но отрицает некоторые утверждения в ходе судебного разбирательства, в котором участвуют девять других ответчиков.",
-        "reason": "Исправление фактической ошибки о признании вины.",
-        "risk": "factual"
+        "replacement_text": "• Агентство Scoop назначено для управления коммуникациями открытия новых магазинов Joe & The Juice, включая флагманский магазин в Манчестере.",
+        "reason": "Упоминание Лидса в контексте Манчестера нарушает географический контракт.",
+        "risk": "geo"
       },
       {
-        "line_index": 31,
-        "section": "IT и бизнес",
+        "line_index": 39,
+        "section": "Билеты / Ticket Radar",
         "action": "patch",
-        "replacement_text": "• В статье, опубликованной 16 декабря 2026 года, рассматривается история Манчестера как центра игровой индустрии и её влияние на развитие города.",
-        "reason": "Уточнение содержания статьи для лучшего понимания читателями.",
-        "risk": "factual"
+        "replacement_text": "• Hallé Orchestra — 18 декабря, Bridgewater Hall. Подробности о билетах и времени начала на официальной странице: https://bridgewater-hall.co.uk/whats-on/halle-181226",
+        "reason": "Дата события должна быть 18 декабря 2026 года.",
+        "risk": "date"
       }
     ],
     "warnings": [
-      "Отсутствует блок 'Что важно сегодня', что может снизить информативность выпуска.",
-      "Отсутствует блок 'Еда, открытия и рынки', что может снизить разнообразие контента.",
-      "Отсутствует блок 'Business/tech события для тебя', что может снизить интерес для бизнес-аудитории."
+      "judge reduce failed: parse_failed no parseable JSON"
     ],
-    "notes": "Исправление необходимо для корректного отражения фактов из источника.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о клубе Konspiracy содержит историческую информацию, не соответствующую текущим событиям.; Исправлена дата закрытия трамвайных линий, чтобы избежать путаницы.; Ошибка в строке 17",
+    "notes": "Строка соответствует всем требованиям: география GM, актуальность события, корректное изложение фактов.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправление термина 'сиделка' на 'ассистент учителя' для точности информации.; Исправлена ошибка в дате закрытия трамвайных линий.; Обе строки соответс",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "ok",
-      "chunk_count": 9,
+      "status": "partial",
+      "chunk_count": 11,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -678,13 +639,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2637,
-          "duration_seconds": 2.683
+          "estimated_tokens": 2671,
+          "duration_seconds": 1.101
         },
         {
           "chunk_id": "chunk-02",
@@ -701,8 +662,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2488,
-          "duration_seconds": 1.125
+          "estimated_tokens": 2453,
+          "duration_seconds": 1.022
         },
         {
           "chunk_id": "chunk-03",
@@ -719,15 +680,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7192,
-          "duration_seconds": 2.005
+          "estimated_tokens": 7070,
+          "duration_seconds": 2.162
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            16
+            17
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -737,15 +698,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4686,
-          "duration_seconds": 2.051
+          "estimated_tokens": 5134,
+          "duration_seconds": 2.234
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            17,
+            18,
             19
+          ],
+          "sections": [
+            "Что важно сегодня"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3227,
+          "duration_seconds": 0.805
+        },
+        {
+          "chunk_id": "chunk-06",
+          "status": "ok",
+          "line_range": [
+            20,
+            21
           ],
           "sections": [
             "Футбол"
@@ -755,15 +734,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3612,
-          "duration_seconds": 2.342
+          "estimated_tokens": 3152,
+          "duration_seconds": 1.982
         },
         {
-          "chunk_id": "chunk-06",
+          "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            20,
-            27
+            22,
+            31
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 6883,
+          "duration_seconds": 42.866
+        },
+        {
+          "chunk_id": "chunk-08",
+          "status": "ok",
+          "line_range": [
+            32,
+            37
           ],
           "sections": [
             "Городской радар"
@@ -773,51 +770,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6150,
-          "duration_seconds": 2.279
+          "estimated_tokens": 5257,
+          "duration_seconds": 27.201
         },
         {
-          "chunk_id": "chunk-07",
+          "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            28,
-            31
+            38,
+            38
           ],
           "sections": [
             "IT и бизнес"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 4240,
-          "duration_seconds": 15.221
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            32,
-            35
-          ],
-          "sections": [
-            "Билеты / Ticket Radar"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4616,
-          "duration_seconds": 22.213
+          "estimated_tokens": 2714,
+          "duration_seconds": 0.798
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            36,
-            36
+            39,
+            43
+          ],
+          "sections": [
+            "Билеты / Ticket Radar"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 5101,
+          "duration_seconds": 7.027
+        },
+        {
+          "chunk_id": "chunk-11",
+          "status": "ok",
+          "line_range": [
+            44,
+            44
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -827,22 +824,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2758,
-          "duration_seconds": 1.717
+          "estimated_tokens": 2768,
+          "duration_seconds": 5.276
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "ok",
+        "status": "parse_failed",
         "line_range": [],
         "sections": [],
-        "decision": "warn",
+        "decision": "",
         "critical_error_count": 0,
         "action_count": 0,
-        "warning_count": 3,
-        "error": "",
-        "estimated_tokens": 9628,
-        "duration_seconds": 22.116
+        "warning_count": 0,
+        "error": "no parseable JSON",
+        "estimated_tokens": 10252,
+        "duration_seconds": 27.125
       },
       "max_workers": 3,
       "chunk_line_target": 12,
