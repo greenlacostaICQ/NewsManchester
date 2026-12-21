@@ -2,122 +2,173 @@
   "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 5 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair left 2 known factual operation(s) unresolved; delivery continues as degraded",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-20",
-  "pipeline_run_id": "20261220T080142+0000",
-  "digest_sha256": "b290dc4a55eb598ffcff9422fa4664b3603f24bc3dd263696a1d00f37e138ce7",
-  "duration_seconds": 71.004,
+  "run_date_london": "2026-12-21",
+  "pipeline_run_id": "20261221T080211+0000",
+  "digest_sha256": "e6141fd2b00dc7ceb59b1fa378af2c6cdfaffddfc01bbf93ed86cc902781d53b",
+  "duration_seconds": 50.66,
   "confidence": 0.9,
   "critical_errors": [
     {
       "line_index": 1,
       "section": "Главная история дня",
-      "problem": "Текст не упоминает, что Карл Браун был найден мертвым спустя два месяца после инцидента.",
+      "problem": "Субъект события не из Greater Manchester, что нарушает geo_scope.",
+      "risk": "geo",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 3,
+      "section": "Свежие новости",
+      "problem": "Дата аварии указана неверно. 19 декабря — это пятница, а не суббота.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 5,
+      "section": "Свежие новости",
+      "problem": "Упоминание о том, что Сара Дейви отбывала срок за убийство, не соответствует фактам.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 6,
-      "section": "Свежие новости",
-      "problem": "Энди Бернэм не является премьер-министром, он мэр Большого Манчестера.",
+      "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 16,
+      "section": "Футбол",
+      "problem": "Текст утверждает, что матч уже сыгран, но источник говорит о предстоящем матче.",
       "risk": "factual",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 24,
+      "section": "Городской радар",
+      "problem": "Дата судебного процесса указана как 19 декабря 2026 года, но это не соответствует текущей дате выпуска.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Событие в Пакистане не соответствует географическому контракту GM.",
+      "risk": "geo",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 3,
+      "section": "Свежие новости",
+      "problem": "Дата аварии на M6 указана неверно, так как 19 декабря — это пятница, а не суббота.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата закрытия трамвайных линий указана неверно, так как 19 октября по 1 ноября 2026 года уже прошло.",
+      "risk": "date",
       "suggested_action": "repair"
     },
     {
       "line_index": 16,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата события в прошлом, не актуальна для текущего выпуска.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 20,
       "section": "Футбол",
-      "problem": "Дата матча указана неверно.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 28,
-      "section": "Выходные в GM",
-      "problem": "Дата мероприятия указана неверно. Указана дата 20 декабря, но в источнике указано, что мероприятие проходит с 10 мая.",
-      "risk": "date",
+      "problem": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+      "risk": "format",
       "suggested_action": "strip"
-    },
-    {
-      "line_index": 31,
-      "section": "Городской радар",
-      "problem": "Текст вводит в заблуждение, связывая признание мужа с делом девяти мужчин, что может быть неправильно истолковано.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 40,
-      "section": "Билеты / Ticket Radar",
-      "risk": "translation",
-      "problem": "critical source fact dropped in translation: 'Dead' (death/who/what) has no Russian rendering in the shipped line",
-      "suggested_action": "repair",
-      "completeness_concept": "death"
     }
   ],
   "actions": [
     {
       "line_index": 1,
       "section": "Главная история дня",
-      "action": "patch",
-      "replacement_text": "• Коронер выразил серьезные опасения после того, как полиция и медики не отреагировали на звонок 999 о 43-летнем Карле Брауне, который угрожал покончить с собой, сидя на мосту в Urmston. Его тело было найдено спустя два месяца после того, как он прыгнул в Манчестерский судоходный канал, несмотря на явные просьбы его сестры о помощи, когда она сообщила о его ухудшающемся психическом состоянии.",
-      "reason": "Добавить информацию о том, что тело Карла Брауна было найдено спустя два месяца после инцидента.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 6,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• Мэр Большого Манчестера Энди Бернэм в эксклюзивном интервью M.E.N. обсудил свою 10-летнюю программу реформ, направленную на улучшение жизни в таких местах, как Олдхэм. Он подчеркнул, что Уэстминстер часто игнорирует регионы, и его план включает в себя отмену Палаты лордов, запрет на использование телефонов в начальных школах и 60 миллиардов фунтов на решение жилищного кризиса. Эти меры должны помочь вернуть контроль местным сообществам и улучшить качество жизни.",
-      "reason": "Исправление фактической ошибки о должности Энди Бернэма.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 16,
-      "section": "Общественный транспорт сегодня",
       "action": "strip",
-      "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
-      "risk": "date",
+      "reason": "Событие произошло в Пакистане, и субъект не из Greater Manchester, что нарушает требования geo_scope.",
+      "risk": "geo",
       "replacement_text": ""
     },
     {
-      "line_index": 20,
-      "section": "Футбол",
+      "line_index": 3,
+      "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Манчестер Юнайтед встретится с Арсеналом 20 декабря 2026 года, стремясь улучшить свои позиции в Премьер-лиге перед январским трансферным окном.",
-      "reason": "Дата матча должна совпадать с информацией из источника.",
+      "replacement_text": "• В результате аварии на M6, произошедшей в пятницу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось.",
+      "reason": "Исправление даты на правильный день недели.",
       "risk": "date"
     },
     {
-      "line_index": 28,
-      "section": "Выходные в GM",
+      "line_index": 5,
+      "section": "Свежие новости",
+      "action": "patch",
+      "replacement_text": "• В эксклюзивном интервью с Manchester Evening News Сара Дейви, мать трагически погибшего Престона, рассказала о моменте, когда ей сообщили о его смерти. Она поделилась воспоминаниями о том, как в июне 2022 года в больнице Wythenshawe она впервые увидела своего сына, который был \"абсолютно удивительным\" и \"никогда не плакал\", кроме как во время переодевания. Сара провела с Престоном всего пять дней, прежде чем он был передан в опеку.",
+      "reason": "Удаление неверной информации о судимости.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 15,
+      "section": "Общественный транспорт сегодня",
       "action": "strip",
-      "reason": "Дата мероприятия не соответствует информации из источника.",
+      "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
       "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 31,
+      "line_index": 16,
+      "section": "Футбол",
+      "action": "patch",
+      "replacement_text": "• Манчестер Юнайтед встретится с Арсеналом в важном матче Премьер-лиги, который может вывести их из зоны вылета перед Рождеством.",
+      "reason": "Исправление фактической ошибки: матч ещё не сыгран.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 24,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Прокуроры завершили свое дело в суде над девятью мужчинами, обвиняемыми в сексуальных преступлениях. Судебный процесс отложен до января.",
-      "reason": "Уточнение, чтобы избежать путаницы с признанием мужа.",
-      "risk": "factual"
+      "replacement_text": "• В Манчестере продолжается судебный процесс над девятью мужчинами, обвиняемыми в сексуальных преступлениях против женщины. Это произошло после того, как её муж признался в том, что подсыпал ей наркотики и насиловал её более 20 лет. Суд проходит 20 декабря 2026 года.",
+      "reason": "Дата судебного процесса должна соответствовать текущей дате выпуска.",
+      "risk": "date"
+    },
+    {
+      "line_index": 1,
+      "section": "Главная история дня",
+      "action": "strip",
+      "reason": "Событие в Пакистане не соответствует географическому контракту GM.",
+      "risk": "geo",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 3,
+      "section": "Свежие новости",
+      "action": "patch",
+      "replacement_text": "• В результате аварии на M6, произошедшей в пятницу, 18 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком.",
+      "reason": "Исправление даты аварии на M6.",
+      "risk": "date"
+    },
+    {
+      "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 декабря по 1 января 2027 года для проведения инженерных работ.",
+      "reason": "Исправление даты закрытия трамвайных линий.",
+      "risk": "date"
+    },
+    {
+      "line_index": 16,
+      "section": "Футбол",
+      "action": "strip",
+      "reason": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+      "risk": "format",
+      "replacement_text": ""
     }
   ],
   "warnings": [
-    "Секция 'Что важно сегодня' содержит только 1 элемент, что ниже минимального порога в 3 элемента.",
-    "Секции 'Еда, открытия и рынки' и 'Business/tech события для тебя' полностью отсутствуют, что нарушает продуктовую полноту.",
-    "line 40 drops source number/date fact(s): 3rd february 2027"
+    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+    "Отсутствие блока 'Еда, открытия и рынки' снижает полноту выпуска."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -126,125 +177,109 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 5,
-      "Что важно сегодня": 1,
+      "Общественный транспорт сегодня": 4,
       "Футбол": 3,
-      "Выходные в GM": 6,
-      "Городской радар": 8,
-      "IT и бизнес": 1,
-      "Билеты / Ticket Radar": 4,
-      "Русскоязычные концерты и стендап UK": 2
+      "Городской радар": 9,
+      "Билеты / Ticket Radar": 3,
+      "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
+      "Что важно сегодня": 0,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 8,
-      "Выходные в GM": 6,
-      "Билеты / Ticket Radar": 4,
-      "Русскоязычные концерты и стендап UK": 2,
+      "Городской радар": 9,
+      "Билеты / Ticket Radar": 3,
+      "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 6,
-    "core_items": 29,
+    "ticket_items": 4,
+    "core_items": 23,
     "writer_quality_counts": {
-      "included_candidates": 44,
-      "rendered_candidates": 41,
+      "included_candidates": 33,
+      "rendered_candidates": 31,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
-      "dropped_missing_draft_line": 1,
+      "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 1,
-      "replaced_from_plan_backup": 1,
+      "dropped_low_quality": 2,
+      "replaced_from_plan_backup": 0,
       "removed_with_reason": 2
     },
     "source_health_counts": {
-      "ok": 99,
+      "ok": 88,
       "partial": 2,
       "stale": 12,
-      "empty": 14,
-      "failed": 5,
-      "zero_yield": 72,
+      "empty": 22,
+      "failed": 7,
+      "zero_yield": 67,
       "no_contribution_breakdown": {
-        "fetch_failed": 5,
-        "all_rejected": 72,
-        "idle_no_items": 34
+        "fetch_failed": 7,
+        "all_rejected": 67,
+        "idle_no_items": 45
       },
       "zero_contribution_by_stage": {
-        "written": 39,
-        "selected": 33,
-        "parsed": 34,
-        "fetched": 5
+        "written": 41,
+        "selected": 26,
+        "parsed": 45,
+        "fetched": 7
       },
-      "weekend_source_coverage_incidents": 56
+      "weekend_source_coverage_incidents": 61
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Что важно сегодня: 0 item(s), emergency floor 3",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 5"
+      "source failures: 7"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 1 has unchecked number/date token(s): 43",
-      "patch for line 6 has unchecked number/date token(s): 60"
+      "patch for line 3 has unchecked number/date token(s): 2:10",
+      "multiple actions target line 1",
+      "multiple actions target line 3",
+      "multiple actions target line 15",
+      "multiple actions target line 16"
     ],
     "can_apply_actions": true,
-    "action_count": 6
+    "action_count": 10
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 41,
-    "matched_lines": 41,
-    "applicable_lines": 5,
-    "unmatched_lines": 2,
-    "critical_omission_count": 1,
-    "critical_omissions": [
-      {
-        "line_index": 40,
-        "source_url_key": "manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00",
-        "concept": "death",
-        "obligation": "who/what",
-        "source_hit": "Dead"
-      }
-    ],
-    "noncritical_omissions": [
-      {
-        "line_index": 40,
-        "dropped": [
-          "3rd february 2027"
-        ]
-      }
-    ],
+    "checked_lines": 31,
+    "matched_lines": 31,
+    "applicable_lines": 6,
+    "unmatched_lines": 0,
+    "critical_omission_count": 0,
+    "critical_omissions": [],
+    "noncritical_omissions": [],
     "recovered": 0,
-    "pulled_for_rework": 1,
+    "pulled_for_rework": 0,
     "still_missing": 0
   },
   "repair_executor": {
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 7,
-    "attempted": 5,
-    "applied": 5,
+    "requested": 10,
+    "attempted": 7,
+    "applied": 7,
     "model_patch_applied": 2,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 1,
+    "reserve_replacement_used": 3,
     "stripped": 2,
-    "unresolved": 0,
-    "blocking_unresolved": 0,
+    "unresolved": 3,
+    "blocking_unresolved": 2,
     "resolved": 7,
     "resolved_in_place": 4,
     "resolved_by_replacement": 1,
     "resolved_by_removal": 2,
-    "fact_lock_rejected": 0,
-    "enrich_attempted": 7,
+    "fact_lock_rejected": 1,
+    "enrich_attempted": 10,
     "post_check_errors": [],
     "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
@@ -252,188 +287,339 @@
       {
         "line_index": 1,
         "section": "Главная история дня",
-        "requested_action": "patch",
-        "reason": "Добавить информацию о том, что тело Карла Брауна было найдено спустя два месяца после инцидента.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Текст не упоминает, что Карл Браун был найден мертвым спустя два месяца после инцидента.",
+        "requested_action": "strip",
+        "reason": "Событие произошло в Пакистане, и субъект не из Greater Manchester, что нарушает требования geo_scope.",
+        "risk": "geo",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
+        "outcome": "unresolved",
+        "method": "reserve_replacement",
         "plan_slot_id": "lead",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-paramedics-didnt-respond-999-35068130-33ec614f41a1",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/police-paramedics-didnt-respond-999-35068130",
-        "original_html": "<b>Коронер выразил серьезные опасения после того, как полиция и медики не отреагировали на звонок 999 о 43-летнем Карле Брауне, который угрожал покончить с собой, сидя на мосту в Urmston.</b> Его тело было найдено спустя два месяца после того, как он прыгнул в Манчестерский судоходный канал, несмотря на явные просьбы его сестры о помощи, когда она сообщила о его ухудшающемся психическом состоянии. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/police-paramedics-didnt-respond-999-35068130\">MEN Latest News</a>",
-        "post_check_passed": true
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-people-custody-pakistan-murder-35081732-af92087740d1",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732",
+        "original_html": "<b>В Пакистане задержаны два человека в рамках расследования убийства 24-летнего Сайеда Мусайяба Аббаса, который погиб во время свадебных торжеств.</b> Инцидент произошёл в Лаламуза, Пенджаб, в понедельник, 14 декабря, когда он пытался уладить конфликт на улице. По словам родственников, он был сбит автомобилем, когда вышел из зала, чтобы помочь. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732\">MEN Latest News</a>",
+        "replacement_fingerprint": "url-aboutmanchester-co-uk-gmp-to-set-up-4m-unit-to-protect-andy-burnham-while-in-greater-manchester-da6854e92ce7",
+        "post_check_passed": false
       },
       {
-        "line_index": 6,
+        "line_index": 3,
         "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Исправление фактической ошибки о должности Энди Бернэма.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Энди Бернэм не является премьер-министром, он мэр Большого Манчестера.",
+        "reason": "Исправление даты на правильный день недели.",
+        "risk": "date",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "last_24h-04",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-westminster-habit-looking-past-places-35078951-b96414ac0d02",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/westminster-habit-looking-past-places-35078951",
-        "original_html": "• Премьер-министр Энди Бернэм в эксклюзивном интервью M.E.N. обсудил свою 10-летнюю программу реформ, направленную на улучшение жизни в таких местах, как Олдхэм. Он подчеркнул, что Уэстминстер часто игнорирует регионы, и его план включает в себя отмену Палаты лордов, запрет на использование телефонов в начальных школах и 60 миллиардов фунтов на решение жилищного кризиса. Эти меры должны помочь вернуть контроль местным сообществам и улучшить качество жизни. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/westminster-habit-looking-past-places-35078951\">MEN Latest News</a>",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-men-dead-after-broken-35080973-03ec808a4ce5",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973",
+        "original_html": "• В результате аварии на M6, произошедшей в субботу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973\">MEN</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 16,
+        "line_index": 5,
+        "section": "Свежие новости",
+        "requested_action": "patch",
+        "reason": "Удаление неверной информации о судимости.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Упоминание о том, что Сара Дейви отбывала срок за убийство, не соответствует фактам.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "last_24h-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-watch-full-interview-preston-daveys-35082719-26a6403595b8",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/watch-full-interview-preston-daveys-35082719",
+        "original_html": "• В эксклюзивном интервью с Manchester Evening News Сара Дейви, мать трагически погибшего Престона, рассказала о моменте, когда ей сообщили о его смерти. Она поделилась воспоминаниями о том, как в июне 2022 года в больнице Wythenshawe она впервые увидела своего сына, который был \"абсолютно удивительным\" и \"никогда не плакал\", кроме как во время переодевания. Сара, отбывшая срок за убийство, провела с Престоном всего пять дней, прежде чем он был передан в опеку. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/watch-full-interview-preston-daveys-35082719\">MEN</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 15,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
+        "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
         "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события в прошлом, не актуальна для текущего выпуска.",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-05",
+        "plan_slot_id": "transport-04",
         "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
         "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
         "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
         "backup_outcome": "no_eligible_backup",
+        "removal_reason": "unrenderable_line",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "requested_action": "patch",
+        "reason": "Исправление фактической ошибки: матч ещё не сыгран.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-news-live-arsenal-35080575-c17b360164b0",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575",
+        "original_html": "• Манчестер Юнайтед сыграл с Арсеналом в важном матче Премьер-лиги, который мог бы вывести их из зоны вылета перед Рождеством. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575\">MEN Manchester United</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 24,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Дата судебного процесса должна соответствовать текущей дате выпуска.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата судебного процесса указана как 19 декабря 2026 года, но это не соответствует текущей дате выпуска.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "city_watch-07",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-everything-heard-seventh-week-trial-35076761-f1d1bda9413d",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/everything-heard-seventh-week-trial-35076761",
+        "original_html": "• В Манчестере продолжается судебный процесс над девятью мужчинами, обвиняемыми в сексуальных преступлениях против женщины. Это произошло после того, как её муж признался в том, что подсыпал ей наркотики и насиловал её более 20 лет. Суд проходит 19 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/everything-heard-seventh-week-trial-35076761\">MEN</a>",
+        "model_replacement_rejected": "fact_lock: 20 декабря 2026",
+        "backup_outcome": "no_eligible_backup",
         "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 20,
-        "section": "Футбол",
+        "line_index": 1,
+        "section": "Главная история дня",
+        "requested_action": "strip",
+        "reason": "Событие в Пакистане не соответствует географическому контракту GM.",
+        "risk": "geo",
+        "critical_error": true,
+        "critical_problem": "Субъект события не из Greater Manchester, что нарушает geo_scope.",
+        "completeness_concept": "",
+        "outcome": "unresolved",
+        "method": "reserve_replacement",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-people-custody-pakistan-murder-35081732-af92087740d1",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732",
+        "original_html": "<b>В Пакистане задержаны два человека в рамках расследования убийства 24-летнего Сайеда Мусайяба Аббаса, который погиб во время свадебных торжеств.</b> Инцидент произошёл в Лаламуза, Пенджаб, в понедельник, 14 декабря, когда он пытался уладить конфликт на улице. По словам родственников, он был сбит автомобилем, когда вышел из зала, чтобы помочь. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732\">MEN Latest News</a>",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-we-thought-wed-treated-equals-35067485-31220d27700d",
+        "post_check_passed": false
+      },
+      {
+        "line_index": 3,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Дата матча должна совпадать с информацией из источника.",
+        "reason": "Исправление даты аварии на M6.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата матча указана неверно.",
+        "critical_problem": "Дата аварии указана неверно. 19 декабря — это пятница, а не суббота.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-arsenal-news-live-35072705-a96ca2c48e7f",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-arsenal-news-live-35072705",
-        "original_html": "• Манчестер Юнайтед встретится с Арсеналом 19 декабря 2026 года, стремясь улучшить свои позиции в Премьер-лиге перед январским трансферным окном. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-arsenal-news-live-35072705\">MEN Manchester United</a>",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-men-dead-after-broken-35080973-03ec808a4ce5",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973",
+        "original_html": "• В результате аварии на M6, произошедшей в субботу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973\">MEN</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       },
       {
-        "line_index": 28,
-        "section": "Выходные в GM",
-        "requested_action": "strip",
-        "reason": "Дата мероприятия не соответствует информации из источника.",
+        "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Исправление даты закрытия трамвайных линий.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата мероприятия указана неверно. Указана дата 20 декабря, но в источнике указано, что мероприятие проходит с 10 мая.",
+        "critical_problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+        "completeness_concept": "",
+        "outcome": "unresolved",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "transport-04",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": false
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+        "risk": "format",
+        "critical_error": true,
+        "critical_problem": "Текст утверждает, что матч уже сыгран, но источник говорит о предстоящем матче.",
         "completeness_concept": "",
         "outcome": "resolved_by_replacement",
         "method": "reserve_replacement",
-        "plan_slot_id": "weekend_activities-04",
-        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-        "original_html": "• 20 декабря — автомобильная барахолка Burnage RFC. Вход свободный, мероприятие подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-        "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2026-12-20-a0471208a8e7",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 31,
-        "section": "Городской радар",
-        "requested_action": "patch",
-        "reason": "Уточнение, чтобы избежать путаницы с признанием мужа.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Текст вводит в заблуждение, связывая признание мужа с делом девяти мужчин, что может быть неправильно истолковано.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "city_watch-04",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prosecutors-close-case-trial-nine-35075096-bebfb48d5d42",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prosecutors-close-case-trial-nine-35075096",
-        "original_html": "• Прокуроры завершили свое дело в суде над девятью мужчинами, обвиняемыми в сексуальных преступлениях, после того как муж признал, что подсыпал наркотики и изнасиловал свою жену. Судебный процесс отложен до января. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prosecutors-close-case-trial-nine-35075096\">MEN</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 40,
-        "section": "Билеты / Ticket Radar",
-        "requested_action": "replace",
-        "reason": "critical source fact dropped in translation: 'Dead' (death/who/what) has no Russian rendering in the shipped line",
-        "risk": "translation",
-        "critical_error": true,
-        "critical_problem": "",
-        "completeness_concept": "death",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "ticket_radar-03",
-        "candidate_fingerprint": "event-event-dead-poet-society-3rd-february-2027-2027-02-03-manchester-academy-2bf2d47274b1",
-        "original_url_identity": "manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00",
-        "original_html": "• <b>Dead Poet Society</b> — 3 февраля, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00\">Manchester Academy</a>",
-        "deterministic_rewrite_rejected": "post_check: critical concept still absent: death, replacement drops death",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-news-live-arsenal-35080575-c17b360164b0",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575",
+        "original_html": "• Манчестер Юнайтед сыграл с Арсеналом в важном матче Премьер-лиги, который мог бы вывести их из зоны вылета перед Рождеством. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575\">MEN Manchester United</a>",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-rejects-idea-manchester-35082758-7353eea0296b",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "главная история дня::добавить информацию о том, что тело карла брауна было найдено спустя два месяца после инцидента.",
+        "group_key": "главная история дня::событие произошло в пакистане, и субъект не из greater manchester, что нарушает требования geo_scope.",
         "actions": [
           {
             "line_index": 1,
             "section": "Главная история дня",
-            "requested_action": "patch",
-            "reason": "Добавить информацию о том, что тело Карла Брауна было найдено спустя два месяца после инцидента.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст не упоминает, что Карл Браун был найден мертвым спустя два месяца после инцидента.",
+            "requested_action": "strip",
+            "reason": "Событие произошло в Пакистане, и субъект не из Greater Manchester, что нарушает требования geo_scope.",
+            "risk": "geo",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
+            "outcome": "unresolved",
+            "method": "reserve_replacement",
             "plan_slot_id": "lead",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-paramedics-didnt-respond-999-35068130-33ec614f41a1",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/police-paramedics-didnt-respond-999-35068130",
-            "original_html": "<b>Коронер выразил серьезные опасения после того, как полиция и медики не отреагировали на звонок 999 о 43-летнем Карле Брауне, который угрожал покончить с собой, сидя на мосту в Urmston.</b> Его тело было найдено спустя два месяца после того, как он прыгнул в Манчестерский судоходный канал, несмотря на явные просьбы его сестры о помощи, когда она сообщила о его ухудшающемся психическом состоянии. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/police-paramedics-didnt-respond-999-35068130\">MEN Latest News</a>",
-            "post_check_passed": true
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-people-custody-pakistan-murder-35081732-af92087740d1",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732",
+            "original_html": "<b>В Пакистане задержаны два человека в рамках расследования убийства 24-летнего Сайеда Мусайяба Аббаса, который погиб во время свадебных торжеств.</b> Инцидент произошёл в Лаламуза, Пенджаб, в понедельник, 14 декабря, когда он пытался уладить конфликт на улице. По словам родственников, он был сбит автомобилем, когда вышел из зала, чтобы помочь. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732\">MEN Latest News</a>",
+            "replacement_fingerprint": "url-aboutmanchester-co-uk-gmp-to-set-up-4m-unit-to-protect-andy-burnham-while-in-greater-manchester-da6854e92ce7",
+            "post_check_passed": false
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "unresolved",
         "post_checks": [
           {
             "line_index": 1,
-            "passed": true,
-            "detail": "post-check passed"
+            "passed": false,
+            "detail": "shared prose policy still fails"
           }
         ],
-        "known_factual_error": true
+        "known_factual_error": false
       },
       {
-        "group_key": "свежие новости::исправление фактической ошибки о должности энди бернэма.",
+        "group_key": "свежие новости::исправление даты на правильный день недели.",
         "actions": [
           {
-            "line_index": 6,
+            "line_index": 3,
             "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Исправление фактической ошибки о должности Энди Бернэма.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Энди Бернэм не является премьер-министром, он мэр Большого Манчестера.",
+            "reason": "Исправление даты на правильный день недели.",
+            "risk": "date",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
-            "plan_slot_id": "last_24h-04",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-westminster-habit-looking-past-places-35078951-b96414ac0d02",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/westminster-habit-looking-past-places-35078951",
-            "original_html": "• Премьер-министр Энди Бернэм в эксклюзивном интервью M.E.N. обсудил свою 10-летнюю программу реформ, направленную на улучшение жизни в таких местах, как Олдхэм. Он подчеркнул, что Уэстминстер часто игнорирует регионы, и его план включает в себя отмену Палаты лордов, запрет на использование телефонов в начальных школах и 60 миллиардов фунтов на решение жилищного кризиса. Эти меры должны помочь вернуть контроль местным сообществам и улучшить качество жизни. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/westminster-habit-looking-past-places-35078951\">MEN Latest News</a>",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-men-dead-after-broken-35080973-03ec808a4ce5",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973",
+            "original_html": "• В результате аварии на M6, произошедшей в субботу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973\">MEN</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 6,
+            "line_index": 3,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "свежие новости::удаление неверной информации о судимости.",
+        "actions": [
+          {
+            "line_index": 5,
+            "section": "Свежие новости",
+            "requested_action": "patch",
+            "reason": "Удаление неверной информации о судимости.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Упоминание о том, что Сара Дейви отбывала срок за убийство, не соответствует фактам.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "last_24h-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-watch-full-interview-preston-daveys-35082719-26a6403595b8",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/watch-full-interview-preston-daveys-35082719",
+            "original_html": "• В эксклюзивном интервью с Manchester Evening News Сара Дейви, мать трагически погибшего Престона, рассказала о моменте, когда ей сообщили о его смерти. Она поделилась воспоминаниями о том, как в июне 2022 года в больнице Wythenshawe она впервые увидела своего сына, который был \"абсолютно удивительным\" и \"никогда не плакал\", кроме как во время переодевания. Сара, отбывшая срок за убийство, провела с Престоном всего пять дней, прежде чем он был передан в опеку. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/watch-full-interview-preston-daveys-35082719\">MEN</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 5,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+        "actions": [
+          {
+            "line_index": 15,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "strip",
+            "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+            "risk": "date",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-04",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "unrenderable_line",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 15,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "футбол::исправление фактической ошибки: матч ещё не сыгран.",
+        "actions": [
+          {
+            "line_index": 16,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Исправление фактической ошибки: матч ещё не сыгран.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-news-live-arsenal-35080575-c17b360164b0",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575",
+            "original_html": "• Манчестер Юнайтед сыграл с Арсеналом в важном матче Премьер-лиги, который мог бы вывести их из зоны вылета перед Рождеством. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575\">MEN Manchester United</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 16,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -441,23 +627,24 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::событие завершилось в прошлом и не имеет отношения к текущей дате.",
+        "group_key": "городской радар::дата судебного процесса должна соответствовать текущей дате выпуска.",
         "actions": [
           {
-            "line_index": 16,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "strip",
-            "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
+            "line_index": 24,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Дата судебного процесса должна соответствовать текущей дате выпуска.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события в прошлом, не актуальна для текущего выпуска.",
+            "critical_problem": "Дата судебного процесса указана как 19 декабря 2026 года, но это не соответствует текущей дате выпуска.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-05",
-            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
-            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
-            "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "plan_slot_id": "city_watch-07",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-everything-heard-seventh-week-trial-35076761-f1d1bda9413d",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/everything-heard-seventh-week-trial-35076761",
+            "original_html": "• В Манчестере продолжается судебный процесс над девятью мужчинами, обвиняемыми в сексуальных преступлениях против женщины. Это произошло после того, как её муж признался в том, что подсыпал ей наркотики и насиловал её более 20 лет. Суд проходит 19 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/everything-heard-seventh-week-trial-35076761\">MEN</a>",
+            "model_replacement_rejected": "fact_lock: 20 декабря 2026",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -466,7 +653,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 16,
+            "line_index": 24,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -474,23 +661,55 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::дата матча должна совпадать с информацией из источника.",
+        "group_key": "главная история дня::событие в пакистане не соответствует географическому контракту gm.",
         "actions": [
           {
-            "line_index": 20,
-            "section": "Футбол",
+            "line_index": 1,
+            "section": "Главная история дня",
+            "requested_action": "strip",
+            "reason": "Событие в Пакистане не соответствует географическому контракту GM.",
+            "risk": "geo",
+            "critical_error": true,
+            "critical_problem": "Субъект события не из Greater Manchester, что нарушает geo_scope.",
+            "completeness_concept": "",
+            "outcome": "unresolved",
+            "method": "reserve_replacement",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-people-custody-pakistan-murder-35081732-af92087740d1",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732",
+            "original_html": "<b>В Пакистане задержаны два человека в рамках расследования убийства 24-летнего Сайеда Мусайяба Аббаса, который погиб во время свадебных торжеств.</b> Инцидент произошёл в Лаламуза, Пенджаб, в понедельник, 14 декабря, когда он пытался уладить конфликт на улице. По словам родственников, он был сбит автомобилем, когда вышел из зала, чтобы помочь. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-people-custody-pakistan-murder-35081732\">MEN Latest News</a>",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-we-thought-wed-treated-equals-35067485-31220d27700d",
+            "post_check_passed": false
+          }
+        ],
+        "outcome": "unresolved",
+        "post_checks": [
+          {
+            "line_index": 1,
+            "passed": false,
+            "detail": "shared prose policy still fails"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "свежие новости::исправление даты аварии на m6.",
+        "actions": [
+          {
+            "line_index": 3,
+            "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Дата матча должна совпадать с информацией из источника.",
+            "reason": "Исправление даты аварии на M6.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата матча указана неверно.",
+            "critical_problem": "Дата аварии указана неверно. 19 декабря — это пятница, а не суббота.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-arsenal-news-live-35072705-a96ca2c48e7f",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-arsenal-news-live-35072705",
-            "original_html": "• Манчестер Юнайтед встретится с Арсеналом 19 декабря 2026 года, стремясь улучшить свои позиции в Премьер-лиге перед январским трансферным окном. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-arsenal-news-live-35072705\">MEN Manchester United</a>",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-two-men-dead-after-broken-35080973-03ec808a4ce5",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973",
+            "original_html": "• В результате аварии на M6, произошедшей в субботу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/two-men-dead-after-broken-35080973\">MEN</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -498,7 +717,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 20,
+            "line_index": 3,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -506,99 +725,71 @@
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::дата мероприятия не соответствует информации из источника.",
+        "group_key": "общественный транспорт сегодня::исправление даты закрытия трамвайных линий.",
         "actions": [
           {
-            "line_index": 28,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Дата мероприятия не соответствует информации из источника.",
+            "line_index": 15,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Исправление даты закрытия трамвайных линий.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата мероприятия указана неверно. Указана дата 20 декабря, но в источнике указано, что мероприятие проходит с 10 мая.",
+            "critical_problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+            "completeness_concept": "",
+            "outcome": "unresolved",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "transport-04",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": false
+          }
+        ],
+        "outcome": "unresolved",
+        "post_checks": [
+          {
+            "line_index": 15,
+            "passed": false,
+            "detail": "kept line missing or moved"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::дублирование информации о матче манчестер юнайтед и арсенала",
+        "actions": [
+          {
+            "line_index": 16,
+            "section": "Футбол",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+            "risk": "format",
+            "critical_error": true,
+            "critical_problem": "Текст утверждает, что матч уже сыгран, но источник говорит о предстоящем матче.",
             "completeness_concept": "",
             "outcome": "resolved_by_replacement",
             "method": "reserve_replacement",
-            "plan_slot_id": "weekend_activities-04",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-            "original_html": "• 20 декабря — автомобильная барахолка Burnage RFC. Вход свободный, мероприятие подходит для всей семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-            "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2026-12-20-a0471208a8e7",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-news-live-arsenal-35080575-c17b360164b0",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575",
+            "original_html": "• Манчестер Юнайтед сыграл с Арсеналом в важном матче Премьер-лиги, который мог бы вывести их из зоны вылета перед Рождеством. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-united-news-live-arsenal-35080575\">MEN Manchester United</a>",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-rejects-idea-manchester-35082758-7353eea0296b",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 28,
+            "line_index": 16,
             "passed": true,
             "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::уточнение, чтобы избежать путаницы с признанием мужа.",
-        "actions": [
+          },
           {
-            "line_index": 31,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Уточнение, чтобы избежать путаницы с признанием мужа.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст вводит в заблуждение, связывая признание мужа с делом девяти мужчин, что может быть неправильно истолковано.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "city_watch-04",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prosecutors-close-case-trial-nine-35075096-bebfb48d5d42",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prosecutors-close-case-trial-nine-35075096",
-            "original_html": "• Прокуроры завершили свое дело в суде над девятью мужчинами, обвиняемыми в сексуальных преступлениях, после того как муж признал, что подсыпал наркотики и изнасиловал свою жену. Судебный процесс отложен до января. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prosecutors-close-case-trial-nine-35075096\">MEN</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 31,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "билеты / ticket radar::critical source fact dropped in translation: 'dead' (death/who/what) has no russian rendering in the shipped line",
-        "actions": [
-          {
-            "line_index": 40,
-            "section": "Билеты / Ticket Radar",
-            "requested_action": "replace",
-            "reason": "critical source fact dropped in translation: 'Dead' (death/who/what) has no Russian rendering in the shipped line",
-            "risk": "translation",
-            "critical_error": true,
-            "critical_problem": "",
-            "completeness_concept": "death",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "ticket_radar-03",
-            "candidate_fingerprint": "event-event-dead-poet-society-3rd-february-2027-2027-02-03-manchester-academy-2bf2d47274b1",
-            "original_url_identity": "manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00",
-            "original_html": "• <b>Dead Poet Society</b> — 3 февраля, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00\">Manchester Academy</a>",
-            "deterministic_rewrite_rejected": "post_check: critical concept still absent: death, replacement drops death",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 40,
-            "passed": true,
-            "detail": "slot removed and source absent"
+            "check": "duplicate_identity",
+            "identity": "story:manchester united|news|manchester|follow up|2026 12 20",
+            "visible_count": 0,
+            "passed": true
           }
         ],
         "known_factual_error": true
@@ -609,29 +800,18 @@
       "improved": 0,
       "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 1,
-      "reports": [
-        {
-          "fingerprint": "event-event-dead-poet-society-3rd-february-2027-2027-02-03-manchester-academy-2bf2d47274b1",
-          "title": "Dead Poet Society - 3rd February 2027",
-          "status": "skipped",
-          "reason": "structured_ticket_candidate",
-          "url": "https://manchesteracademy.net/order/gateway/13380807/dead-poet-society-manchester-academy-2-2027-02-03-19-30-00",
-          "candidate_evidence_chars": 1175
-        }
-      ]
+      "skipped": 0
     },
-    "enrich_improved": 7,
+    "enrich_improved": 10,
+    "false_positive_existing_fact": 3,
     "no_eligible_backup": 2,
-    "false_positive_existing_fact": 2,
-    "deterministic_rewrite_built": 1,
-    "deterministic_post_check_rejected": 1,
+    "deterministic_rewrite_rejected": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 39,
-      "matched_lines": 39,
+      "checked_lines": 29,
+      "matched_lines": 29,
       "applicable_lines": 4,
-      "unmatched_lines": 2,
+      "unmatched_lines": 0,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -642,14 +822,22 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 41,
-      "resolved_in_place": 41,
-      "unresolved": 0,
-      "findings": []
+      "checked_lines": 29,
+      "resolved_in_place": 28,
+      "unresolved": 1,
+      "findings": [
+        {
+          "line_index": 1,
+          "section": "Главная история дня",
+          "outcome": "unresolved",
+          "code": "language_policy_defect",
+          "severity": "warning"
+        }
+      ]
     },
-    "status": "resolved"
+    "status": "unresolved"
   },
-  "notes": "Требуется добавить информацию о нахождении тела Карла Брауна спустя два месяца после инцидента.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в должности Энди Бернэма. Остальные строки безопасны.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Строка корректно о",
+  "notes": "Событие не соответствует требованиям geo_scope для блока 'Главная история дня'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлены ошибки в датах и фактах для строк 3 и 5.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в строке 16: матч ещё не состоялся, требуется и",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
@@ -657,103 +845,161 @@
       {
         "line_index": 1,
         "section": "Главная история дня",
-        "problem": "Текст не упоминает, что Карл Браун был найден мертвым спустя два месяца после инцидента.",
+        "problem": "Субъект события не из Greater Manchester, что нарушает geo_scope.",
+        "risk": "geo",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Дата аварии указана неверно. 19 декабря — это пятница, а не суббота.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 5,
+        "section": "Свежие новости",
+        "problem": "Упоминание о том, что Сара Дейви отбывала срок за убийство, не соответствует фактам.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 6,
-        "section": "Свежие новости",
-        "problem": "Энди Бернэм не является премьер-министром, он мэр Большого Манчестера.",
+        "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+        "risk": "date",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "problem": "Текст утверждает, что матч уже сыгран, но источник говорит о предстоящем матче.",
         "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 24,
+        "section": "Городской радар",
+        "problem": "Дата судебного процесса указана как 19 декабря 2026 года, но это не соответствует текущей дате выпуска.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Событие в Пакистане не соответствует географическому контракту GM.",
+        "risk": "geo",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Дата аварии на M6 указана неверно, так как 19 декабря — это пятница, а не суббота.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата закрытия трамвайных линий указана неверно, так как 19 октября по 1 ноября 2026 года уже прошло.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
         "line_index": 16,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата события в прошлом, не актуальна для текущего выпуска.",
-        "risk": "date",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 20,
         "section": "Футбол",
-        "problem": "Дата матча указана неверно.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 28,
-        "section": "Выходные в GM",
-        "problem": "Дата мероприятия указана неверно. Указана дата 20 декабря, но в источнике указано, что мероприятие проходит с 10 мая.",
-        "risk": "date",
+        "problem": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+        "risk": "format",
         "suggested_action": "strip"
-      },
-      {
-        "line_index": 31,
-        "section": "Городской радар",
-        "problem": "Текст вводит в заблуждение, связывая признание мужа с делом девяти мужчин, что может быть неправильно истолковано.",
-        "risk": "factual",
-        "suggested_action": "repair"
       }
     ],
     "actions": [
       {
         "line_index": 1,
         "section": "Главная история дня",
+        "action": "strip",
+        "reason": "Событие произошло в Пакистане, и субъект не из Greater Manchester, что нарушает требования geo_scope.",
+        "risk": "geo"
+      },
+      {
+        "line_index": 3,
+        "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Коронер выразил серьезные опасения после того, как полиция и медики не отреагировали на звонок 999 о 43-летнем Карле Брауне, который угрожал покончить с собой, сидя на мосту в Urmston. Его тело было найдено спустя два месяца после того, как он прыгнул в Манчестерский судоходный канал, несмотря на явные просьбы его сестры о помощи, когда она сообщила о его ухудшающемся психическом состоянии.",
-        "reason": "Добавить информацию о том, что тело Карла Брауна было найдено спустя два месяца после инцидента.",
+        "replacement_text": "• В результате аварии на M6, произошедшей в пятницу, 19 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком. Инцидент произошел около 2:10 утра, когда фургон Citroen Relay, остановившийся на обочине с дымом, был наехан Mercedes HGV. Полиция и экстренные службы прибыли на место происшествия, но, к сожалению, спасти мужчин не удалось.",
+        "reason": "Исправление даты на правильный день недели.",
+        "risk": "date"
+      },
+      {
+        "line_index": 5,
+        "section": "Свежие новости",
+        "action": "patch",
+        "replacement_text": "• В эксклюзивном интервью с Manchester Evening News Сара Дейви, мать трагически погибшего Престона, рассказала о моменте, когда ей сообщили о его смерти. Она поделилась воспоминаниями о том, как в июне 2022 года в больнице Wythenshawe она впервые увидела своего сына, который был \"абсолютно удивительным\" и \"никогда не плакал\", кроме как во время переодевания. Сара провела с Престоном всего пять дней, прежде чем он был передан в опеку.",
+        "reason": "Удаление неверной информации о судимости.",
         "risk": "factual"
       },
       {
-        "line_index": 6,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• Мэр Большого Манчестера Энди Бернэм в эксклюзивном интервью M.E.N. обсудил свою 10-летнюю программу реформ, направленную на улучшение жизни в таких местах, как Олдхэм. Он подчеркнул, что Уэстминстер часто игнорирует регионы, и его план включает в себя отмену Палаты лордов, запрет на использование телефонов в начальных школах и 60 миллиардов фунтов на решение жилищного кризиса. Эти меры должны помочь вернуть контроль местным сообществам и улучшить качество жизни.",
-        "reason": "Исправление фактической ошибки о должности Энди Бернэма.",
-        "risk": "factual"
+        "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Дата закрытия трамвайных линий указана неверно, так как она уже прошла.",
+        "risk": "date"
       },
       {
         "line_index": 16,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
-        "risk": "date"
-      },
-      {
-        "line_index": 20,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Манчестер Юнайтед встретится с Арсеналом 20 декабря 2026 года, стремясь улучшить свои позиции в Премьер-лиге перед январским трансферным окном.",
-        "reason": "Дата матча должна совпадать с информацией из источника.",
-        "risk": "date"
+        "replacement_text": "• Манчестер Юнайтед встретится с Арсеналом в важном матче Премьер-лиги, который может вывести их из зоны вылета перед Рождеством.",
+        "reason": "Исправление фактической ошибки: матч ещё не сыгран.",
+        "risk": "factual"
       },
       {
-        "line_index": 28,
-        "section": "Выходные в GM",
-        "action": "strip",
-        "reason": "Дата мероприятия не соответствует информации из источника.",
-        "risk": "date"
-      },
-      {
-        "line_index": 31,
+        "line_index": 24,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Прокуроры завершили свое дело в суде над девятью мужчинами, обвиняемыми в сексуальных преступлениях. Судебный процесс отложен до января.",
-        "reason": "Уточнение, чтобы избежать путаницы с признанием мужа.",
-        "risk": "factual"
+        "replacement_text": "• В Манчестере продолжается судебный процесс над девятью мужчинами, обвиняемыми в сексуальных преступлениях против женщины. Это произошло после того, как её муж признался в том, что подсыпал ей наркотики и насиловал её более 20 лет. Суд проходит 20 декабря 2026 года.",
+        "reason": "Дата судебного процесса должна соответствовать текущей дате выпуска.",
+        "risk": "date"
+      },
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
+        "action": "strip",
+        "reason": "Событие в Пакистане не соответствует географическому контракту GM.",
+        "risk": "geo"
+      },
+      {
+        "line_index": 3,
+        "section": "Свежие новости",
+        "action": "patch",
+        "replacement_text": "• В результате аварии на M6, произошедшей в пятницу, 18 декабря, два человека погибли, когда их сломавшийся фургон был сбит грузовиком.",
+        "reason": "Исправление даты аварии на M6.",
+        "risk": "date"
+      },
+      {
+        "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 декабря по 1 января 2027 года для проведения инженерных работ.",
+        "reason": "Исправление даты закрытия трамвайных линий.",
+        "risk": "date"
+      },
+      {
+        "line_index": 16,
+        "section": "Футбол",
+        "action": "strip",
+        "reason": "Дублирование информации о матче Манчестер Юнайтед и Арсенала.",
+        "risk": "format"
       }
     ],
     "warnings": [
-      "Секция 'Что важно сегодня' содержит только 1 элемент, что ниже минимального порога в 3 элемента.",
-      "Секции 'Еда, открытия и рынки' и 'Business/tech события для тебя' полностью отсутствуют, что нарушает продуктовую полноту."
+      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+      "Отсутствие блока 'Еда, открытия и рынки' снижает полноту выпуска."
     ],
-    "notes": "Требуется добавить информацию о нахождении тела Карла Брауна спустя два месяца после инцидента.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в должности Энди Бернэма. Остальные строки безопасны.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Строка корректно о",
+    "notes": "Событие не соответствует требованиям geo_scope для блока 'Главная история дня'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлены ошибки в датах и фактах для строк 3 и 5.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в строке 16: матч ещё не состоялся, требуется и",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "ok",
-      "chunk_count": 11,
+      "chunk_count": 8,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -771,8 +1017,8 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2768,
-          "duration_seconds": 2.795
+          "estimated_tokens": 2761,
+          "duration_seconds": 3.19
         },
         {
           "chunk_id": "chunk-02",
@@ -789,8 +1035,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2452,
-          "duration_seconds": 1.479
+          "estimated_tokens": 2488,
+          "duration_seconds": 1.761
         },
         {
           "chunk_id": "chunk-03",
@@ -803,19 +1049,19 @@
             "Свежие новости"
           ],
           "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "critical_error_count": 2,
+          "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7158,
-          "duration_seconds": 3.115
+          "estimated_tokens": 7264,
+          "duration_seconds": 7.266
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            16
+            15
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -825,33 +1071,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4672,
-          "duration_seconds": 2.119
+          "estimated_tokens": 4260,
+          "duration_seconds": 2.724
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            17,
-            17
-          ],
-          "sections": [
-            "Что важно сегодня"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2692,
-          "duration_seconds": 1.229
-        },
-        {
-          "chunk_id": "chunk-06",
-          "status": "ok",
-          "line_range": [
-            18,
-            20
+            16,
+            18
           ],
           "sections": [
             "Футбол"
@@ -861,33 +1089,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3606,
-          "duration_seconds": 2.163
+          "estimated_tokens": 3652,
+          "duration_seconds": 3.569
         },
         {
-          "chunk_id": "chunk-07",
+          "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            21,
-            28
-          ],
-          "sections": [
-            "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 6240,
-          "duration_seconds": 27.4
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            29,
-            36
+            19,
+            27
           ],
           "sections": [
             "Городской радар"
@@ -897,33 +1107,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6256,
-          "duration_seconds": 40.93
+          "estimated_tokens": 6726,
+          "duration_seconds": 4.147
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            37,
-            37
-          ],
-          "sections": [
-            "IT и бизнес"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2668,
-          "duration_seconds": 1.199
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
-            38,
-            41
+            28,
+            30
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -933,15 +1125,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4406,
-          "duration_seconds": 1.985
+          "estimated_tokens": 3715,
+          "duration_seconds": 9.584
         },
         {
-          "chunk_id": "chunk-11",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            42,
-            43
+            31,
+            31
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -951,8 +1143,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3371,
-          "duration_seconds": 7.42
+          "estimated_tokens": 2771,
+          "duration_seconds": 1.348
         }
       ],
       "reduce": {
@@ -960,13 +1152,13 @@
         "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "warn",
-        "critical_error_count": 0,
-        "action_count": 0,
+        "decision": "repair_required",
+        "critical_error_count": 4,
+        "action_count": 4,
         "warning_count": 2,
         "error": "",
-        "estimated_tokens": 10303,
-        "duration_seconds": 22.776
+        "estimated_tokens": 9600,
+        "duration_seconds": 29.714
       },
       "max_workers": 3,
       "chunk_line_target": 12,
