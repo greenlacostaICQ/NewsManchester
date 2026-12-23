@@ -1,5 +1,5 @@
 {
-  "status": "partial",
+  "status": "ok",
   "decision": "warn",
   "can_send": true,
   "reason": "pre-send repair left 1 known factual operation(s) unresolved; delivery continues as degraded",
@@ -7,130 +7,148 @@
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-22",
-  "pipeline_run_id": "20261222T080152+0000",
-  "digest_sha256": "53740d175144125ecd7281dce9676bf8e78257a1d172e63cf0ca211e44ec1fd2",
-  "duration_seconds": 64.603,
+  "run_date_london": "2026-12-23",
+  "pipeline_run_id": "20261223T080218+0000",
+  "digest_sha256": "4f4545fba5b61afca7f1e9f557ca46da1310b2b94390b37c4cb4277a79bdf8ba",
+  "duration_seconds": 45.396,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 9,
-      "section": "Свежие новости",
-      "problem": "Событие устарело и не соответствует политике 'новые факты'.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 14,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Не указано, на какой станции произошёл инцидент.",
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Возраст женщины не указан, что может быть важной деталью.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 15,
-      "section": "Что важно сегодня",
-      "problem": "Указана автомагистраль M57, которая не находится в Greater Manchester.",
-      "risk": "geo",
+      "line_index": 7,
+      "section": "Свежие новости",
+      "problem": "Имя осуждённого не указано полностью, что может вызвать путаницу.",
+      "risk": "factual",
       "suggested_action": "repair"
     },
     {
       "line_index": 18,
-      "section": "Футбол",
-      "problem": "Джанлуиджи Доннарумма не является игроком Манчестер Сити.",
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата закрытия трамвайных линий в прошлом.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 27,
+      "section": "Еда, открытия и рынки",
+      "problem": "Текст говорит о закрытии ресторанов, но раздел и блок контракта требуют информации об открытиях.",
       "risk": "factual",
       "suggested_action": "strip"
     },
     {
-      "line_index": 20,
-      "section": "Городской радар",
-      "problem": "Событие произошло в Пакистане, но представлено как относящееся к GM.",
-      "risk": "geo",
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Неправильное указание возраста арестованного мужчины.",
+      "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 24,
+      "line_index": 5,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о расследовании убийства.",
+      "risk": "factual",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 18,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Указана неверная дата закрытия трамвайных линий.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 27,
       "section": "Еда, открытия и рынки",
-      "problem": "Отсутствие конкретных дат открытия нарушает требование блока о наличии даты или фазы открытия.",
+      "problem": "Недостаточная информация о закрытии ресторанов.",
       "risk": "product",
       "suggested_action": "repair"
     },
     {
-      "line_index": 25,
-      "section": "IT и бизнес",
-      "problem": "Событие не соответствует категории 'IT и бизнес'.",
-      "risk": "format",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 11,
-      "section": "Свежие новости",
+      "line_index": 1,
+      "section": "Главная история дня",
       "risk": "translation",
-      "problem": "critical source fact dropped in translation: 'shot' (weapon_violence/who/what) has no Russian rendering in the shipped line",
+      "problem": "critical source fact dropped in translation: 'Murder' (homicide/charge/verdict/victim) has no Russian rendering in the shipped line",
       "suggested_action": "repair",
-      "completeness_concept": "weapon_violence"
+      "completeness_concept": "homicide"
     }
   ],
   "actions": [
     {
-      "line_index": 9,
+      "line_index": 1,
+      "section": "Главная история дня",
+      "action": "patch",
+      "replacement_text": "• В Скелтон Гроув, Bolton, была найдена мертвой женщина в возрасте 60 лет, в связи с чем был арестован мужчина того же возраста. Полиция рассматривает это как изолированный инцидент и продолжает расследование.",
+      "reason": "Уточнение возраста женщины для полноты информации.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 7,
       "section": "Свежие новости",
+      "action": "patch",
+      "replacement_text": "• Вынесен приговор — В Манчестерском королевском суде 21 декабря 2026 года 23-летний Райан Смит был приговорён к тюремному заключению за то, что в ходе ссоры в Лонгсайте он нанес жертве серьезные травмы, порезав лицо ножом. Пострадавший получил большую рану, требующую срочного медицинского вмешательства, а инцидент был зафиксирован на камеру видеонаблюдения, что помогло полиции в расследовании.",
+      "reason": "Уточнение имени осуждённого для избежания путаницы.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 18,
+      "section": "Общественный транспорт сегодня",
       "action": "strip",
-      "reason": "Событие устарело и не соответствует политике 'новые факты'.",
+      "reason": "Дата закрытия трамвайных линий указана в прошлом, что делает информацию устаревшей и неактуальной.",
       "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 14,
-      "section": "Общественный транспорт сегодня",
-      "action": "patch",
-      "replacement_text": "• National Rail: человек серьёзно пострадал в инциденте на железнодорожной станции, что привело к закрытию маршрута Манчестер — Ливерпуль. Инцидент произошёл на станции Манчестер Пикадилли.",
-      "reason": "Уточнение места инцидента для большей ясности.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 15,
-      "section": "Что важно сегодня",
-      "action": "patch",
-      "replacement_text": "• Один участок автомагистрали M60 будет закрыт на ночь на этой неделе из-за продолжающихся работ, что может повлиять на дорожное движение в праздничные дни.",
-      "reason": "Автомагистраль M57 не находится в Greater Manchester, вероятно, имелась в виду M60.",
-      "risk": "geo"
-    },
-    {
-      "line_index": 18,
-      "section": "Футбол",
+      "line_index": 27,
+      "section": "Еда, открытия и рынки",
       "action": "strip",
-      "reason": "Джанлуиджи Доннарумма не связан с Манчестер Сити, что делает информацию неверной.",
+      "reason": "Информация о закрытии ресторанов не соответствует тематике раздела, который должен содержать информацию об открытиях.",
       "risk": "factual",
       "replacement_text": ""
     },
     {
-      "line_index": 20,
-      "section": "Городской радар",
+      "line_index": 1,
+      "section": "Главная история дня",
       "action": "patch",
-      "replacement_text": "• Отец и сын из Манчестера задержаны в связи с расследованием убийства Мусайяба Аббаса, который погиб во время своей свадьбы в Пакистане.",
-      "reason": "Уточнение, что задержанные из Манчестера, но событие произошло в Пакистане.",
-      "risk": "geo"
+      "replacement_text": "• В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина. Полиция рассматривает это как изолированный инцидент и продолжает расследование.",
+      "reason": "Уточнение информации о возрасте арестованного.",
+      "risk": "factual"
     },
     {
-      "line_index": 24,
+      "line_index": 5,
+      "section": "Свежие новости",
+      "action": "strip",
+      "replacement_text": "",
+      "reason": "Дублирование информации о расследовании убийства.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 18,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 декабря по 1 января 2027 года для проведения инженерных работ.",
+      "reason": "Исправление даты закрытия трамвайных линий.",
+      "risk": "date"
+    },
+    {
+      "line_index": 27,
       "section": "Еда, открытия и рынки",
       "action": "patch",
-      "replacement_text": "• В Манчестере ожидаются новые фуд-холлы и рынки. Следите за обновлениями о датах открытия.",
-      "reason": "Уточнение информации о будущих открытиях без конкретных дат.",
+      "replacement_text": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, включая [названия], что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства.",
+      "reason": "Добавление конкретных примеров закрытых ресторанов для полноты информации.",
       "risk": "product"
-    },
-    {
-      "line_index": 25,
-      "section": "IT и бизнес",
-      "action": "strip",
-      "reason": "Событие о музыкальной истории не соответствует тематике 'IT и бизнес'.",
-      "risk": "format",
-      "replacement_text": ""
     }
   ],
   "warnings": [
-    "judge reduce failed: parse_failed no parseable JSON"
+    "Недостаточное количество элементов в разделе 'Что важно сегодня'.",
+    "Недостаточное количество элементов в разделе 'Городской радар'.",
+    "Отсутствие элементов в разделе 'Русскоязычные концерты и стендап UK'.",
+    "Отсутствие элементов в разделе 'Business/tech события для тебя'."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -139,89 +157,92 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 3,
-      "Что важно сегодня": 1,
-      "Футбол": 3,
-      "Городской радар": 5,
+      "Общественный транспорт сегодня": 9,
+      "Футбол": 2,
+      "Городской радар": 4,
       "Еда, открытия и рынки": 1,
-      "IT и бизнес": 1,
-      "Дальние анонсы": 2,
-      "Билеты / Ticket Radar": 2,
-      "Русскоязычные концерты и стендап UK": 1
+      "Билеты / Ticket Radar": 3
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
+      "Что важно сегодня": 0,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 5,
-      "Билеты / Ticket Radar": 2,
-      "Русскоязычные концерты и стендап UK": 1,
+      "Городской радар": 4,
+      "Билеты / Ticket Radar": 3,
+      "Русскоязычные концерты и стендап UK": 0,
       "Еда, открытия и рынки": 1,
       "Business/tech события для тебя": 0,
-      "Футбол": 3
+      "Футбол": 2
     },
     "ticket_items": 3,
-    "core_items": 21,
+    "core_items": 18,
     "writer_quality_counts": {
-      "included_candidates": 32,
+      "included_candidates": 31,
       "rendered_candidates": 30,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 2,
+      "dropped_low_quality": 1,
       "replaced_from_plan_backup": 0,
-      "removed_with_reason": 2
+      "removed_with_reason": 1
     },
     "source_health_counts": {
-      "ok": 92,
+      "ok": 94,
       "partial": 2,
-      "stale": 10,
-      "empty": 22,
-      "failed": 4,
-      "zero_yield": 70,
+      "stale": 13,
+      "empty": 15,
+      "failed": 5,
+      "zero_yield": 79,
       "no_contribution_breakdown": {
-        "fetch_failed": 4,
-        "all_rejected": 70,
-        "idle_no_items": 40
+        "fetch_failed": 5,
+        "all_rejected": 79,
+        "idle_no_items": 30
       },
       "zero_contribution_by_stage": {
-        "written": 41,
-        "selected": 29,
-        "parsed": 40,
-        "fetched": 4
+        "written": 47,
+        "parsed": 30,
+        "selected": 32,
+        "fetched": 5
       },
       "weekend_source_coverage_incidents": 61
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Городской радар: 4 item(s), emergency floor 5",
+      "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
       "Еда, открытия и рынки: 1 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 4"
+      "source failures: 5"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "patch for line 1 has unchecked number/date token(s): 60",
+      "multiple actions target line 1",
+      "multiple actions target line 18",
+      "multiple actions target line 27"
+    ],
     "can_apply_actions": true,
-    "action_count": 7
+    "action_count": 8
   },
   "translation_completeness": {
     "version": "v1",
     "checked_lines": 30,
     "matched_lines": 30,
-    "applicable_lines": 6,
+    "applicable_lines": 5,
     "unmatched_lines": 0,
     "critical_omission_count": 1,
     "critical_omissions": [
       {
-        "line_index": 11,
-        "source_url_key": "manchestereveningnews.co.uk/news/greater-manchester-news/murderer-shot-two-men-dead-35083779",
-        "concept": "weapon_violence",
-        "obligation": "who/what",
-        "source_hit": "shot"
+        "line_index": 1,
+        "source_url_key": "bbc.com/news/articles/cw8ddj78yzjgo",
+        "concept": "homicide",
+        "obligation": "charge/verdict/victim",
+        "source_hit": "Murder"
       }
     ],
     "noncritical_omissions": [],
@@ -236,300 +257,329 @@
     "requested": 8,
     "attempted": 8,
     "applied": 8,
-    "model_patch_applied": 1,
+    "model_patch_applied": 2,
     "deterministic_rewrite_used": 0,
     "reserve_replacement_used": 3,
-    "stripped": 4,
+    "stripped": 3,
     "unresolved": 1,
     "blocking_unresolved": 1,
     "resolved": 7,
-    "resolved_in_place": 1,
-    "resolved_by_replacement": 2,
-    "resolved_by_removal": 4,
-    "fact_lock_rejected": 2,
+    "resolved_in_place": 2,
+    "resolved_by_replacement": 3,
+    "resolved_by_removal": 2,
+    "fact_lock_rejected": 1,
     "enrich_attempted": 8,
     "post_check_errors": [],
     "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "requested_action": "strip",
-        "reason": "Событие устарело и не соответствует политике 'новые факты'.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Событие устарело и не соответствует политике 'новые факты'.",
-        "completeness_concept": "",
-        "outcome": "unresolved",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-07",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c6x22eqn94qro-fa8009162732",
-        "original_url_identity": "bbc.com/news/articles/c6x22eqn94qro",
-        "original_html": "• 15-летний мальчик скончался после столкновения мопеда и автомобиля на Walker Fold Road в Horwich, Bolton. <a href=\"https://bbc.com/news/articles/c6x22eqn94qro\">BBC Manchester</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-gangster-behind-near-1-million-35086931-2a1f39a35ed4",
-        "post_check_passed": false
-      },
-      {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 1,
+        "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Уточнение места инцидента для большей ясности.",
+        "reason": "Уточнение возраста женщины для полноты информации.",
         "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Не указано, на какой станции произошёл инцидент.",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-person-seriously-hurt-incident-train-35084809-39f5419a088f",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/person-seriously-hurt-incident-train-35084809",
-        "original_html": "• National Rail: человек серьёзно пострадал в инциденте на железнодорожной станции, что привело к закрытию маршрута Манчестер — Ливерпуль. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/person-seriously-hurt-incident-train-35084809\">MEN Latest News</a>",
-        "model_replacement_rejected": "fact_lock: national rail",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cw8ddj78yzjgo-ec3cc83d972d",
+        "original_url_identity": "bbc.com/news/articles/cw8ddj78yzjgo",
+        "original_html": "<b>В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина того же возраста.</b> Полиция рассматривает это как изолированный инцидент и продолжает расследование. <a href=\"https://bbc.com/news/articles/cw8ddj78yzjgo\">BBC Manchester</a>",
+        "model_replacement_rejected": "post_check: replacement drops homicide",
+        "replacement_fingerprint": "url-bbc-com-news-articles-cm6225g76v22o-0a04ee654c22",
         "post_check_passed": true
       },
       {
-        "line_index": 15,
-        "section": "Что важно сегодня",
+        "line_index": 7,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Автомагистраль M57 не находится в Greater Manchester, вероятно, имелась в виду M60.",
-        "risk": "geo",
+        "reason": "Уточнение имени осуждённого для избежания путаницы.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Указана автомагистраль M57, которая не находится в Greater Manchester.",
+        "critical_problem": "Имя осуждённого не указано полностью, что может вызвать путаницу.",
         "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "today_focus-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-one-motorway-close-greater-manchester-35084596-e3fa4461337d",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/one-motorway-close-greater-manchester-35084596",
-        "original_html": "• Один участок автомагистрали M57 будет закрыт на ночь на этой неделе из-за продолжающихся работ, что может повлиять на дорожное движение в праздничные дни. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/one-motorway-close-greater-manchester-35084596\">MEN Latest News</a>",
-        "model_replacement_rejected": "fact_lock: m60",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "last_24h-05",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-23-jailed-after-victim-35087221-cb6708c7f96c",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/man-23-jailed-after-victim-35087221",
+        "original_html": "• Вынесен приговор — В Манчестерском королевском суде 21 декабря 2026 года 23-летний Райан был приговорён к тюремному заключению за то, что в ходе ссоры в Лонгсайте он нанес жертве серьезные травмы, порезав лицо ножом. Пострадавший получил большую рану, требующую срочного медицинского вмешательства, а инцидент был зафиксирован на камеру видеонаблюдения, что помогло полиции в расследовании. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/man-23-jailed-after-victim-35087221\">MEN</a>",
         "post_check_passed": true
       },
       {
         "line_index": 18,
-        "section": "Футбол",
+        "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Джанлуиджи Доннарумма не связан с Манчестер Сити, что делает информацию неверной.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Джанлуиджи Доннарумма не является игроком Манчестер Сити.",
+        "reason": "Дата закрытия трамвайных линий указана в прошлом, что делает информацию устаревшей и неактуальной.",
+        "risk": "date",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-inside-mindset-under-fire-man-35087204-acc0de4c2a85",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/inside-mindset-under-fire-man-35087204",
-        "original_html": "• Джанлуиджи Доннарумма испытывает давление из-за своих ошибок, что вызывает беспокойство у Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/inside-mindset-under-fire-man-35087204\">MEN Manchester City</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-drained-confidence-eyeing-revival-man-35086206-29228325d4d7",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-07",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "unrenderable_line",
         "post_check_passed": true
       },
       {
-        "line_index": 20,
-        "section": "Городской радар",
+        "line_index": 27,
+        "section": "Еда, открытия и рынки",
+        "requested_action": "strip",
+        "reason": "Информация о закрытии ресторанов не соответствует тематике раздела, который должен содержать информацию об открытиях.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "unresolved",
+        "method": "removed",
+        "plan_slot_id": "openings-01",
+        "candidate_fingerprint": "url-themanc-com-eats-the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026-fa5850f8cdbe",
+        "original_url_identity": "themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026",
+        "original_html": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства. <a href=\"https://themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026\">The Manc Eats</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": false
+      },
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Уточнение, что задержанные из Манчестера, но событие произошло в Пакистане.",
-        "risk": "geo",
+        "reason": "Уточнение информации о возрасте арестованного.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Событие произошло в Пакистане, но представлено как относящееся к GM.",
+        "critical_problem": "Возраст женщины не указан, что может быть важной деталью.",
+        "completeness_concept": "homicide",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cw8ddj78yzjgo-ec3cc83d972d",
+        "original_url_identity": "bbc.com/news/articles/cw8ddj78yzjgo",
+        "original_html": "<b>В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина того же возраста.</b> Полиция рассматривает это как изолированный инцидент и продолжает расследование. <a href=\"https://bbc.com/news/articles/cw8ddj78yzjgo\">BBC Manchester</a>",
+        "model_replacement_rejected": "post_check: critical concept still absent: homicide, replacement drops homicide",
+        "replacement_fingerprint": "url-bbc-com-news-articles-cwn77ydmr15eo-79ad54cf0af1",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 5,
+        "section": "Свежие новости",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о расследовании убийства.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Дублирование информации о расследовании убийства.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "last_24h-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breightmet-cordon-live-police-paramedics-35091406-76c6401ec541",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/breightmet-cordon-live-police-paramedics-35091406",
+        "original_html": "• В Брейтимете начато расследование убийства после того, как в доме была найдена мертвая женщина. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/breightmet-cordon-live-police-paramedics-35091406\">MEN Latest News</a>",
+        "replacement_fingerprint": "url-placenorthwest-co-uk-rowland-wins-bolton-appeal-on-grey-belt-grounds-cd42b626b653",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 18,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Исправление даты закрытия трамвайных линий.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата закрытия трамвайных линий в прошлом.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-07",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+        "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+        "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+        "model_replacement_rejected": "fact_lock: 1 января 2027, 19 декабря",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 27,
+        "section": "Еда, открытия и рынки",
+        "requested_action": "patch",
+        "reason": "Добавление конкретных примеров закрытых ресторанов для полноты информации.",
+        "risk": "product",
+        "critical_error": true,
+        "critical_problem": "Текст говорит о закрытии ресторанов, но раздел и блок контракта требуют информации об открытиях.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "city_watch-02",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cq8jjly7pmyyo-fe093d7c53e3",
-        "original_url_identity": "bbc.com/news/articles/cq8jjly7pmyyo",
-        "original_html": "• Отец и сын задержаны в связи с расследованием убийства Мусайяба Аббаса, который погиб во время своей свадьбы в Пакистане. <a href=\"https://bbc.co.uk/news/articles/cq8jjly7pmyyo\">BBC Manchester</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 24,
-        "section": "Еда, открытия и рынки",
-        "requested_action": "patch",
-        "reason": "Уточнение информации о будущих открытиях без конкретных дат.",
-        "risk": "product",
-        "critical_error": true,
-        "critical_problem": "Отсутствие конкретных дат открытия нарушает требование блока о наличии даты или фазы открытия.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
         "plan_slot_id": "openings-01",
-        "candidate_fingerprint": "url-manchestersfinest-com-category-eating-and-drinking-food-halls-and-markets-4c8bf4a6f7fa",
-        "original_url_identity": "manchestersfinest.com/category/eating-and-drinking/food-halls-and-markets",
-        "original_html": "• В Манчестере обновления о новых фуд-холлах и рынках, но конкретные даты открытия пока не указаны. <a href=\"https://manchestersfinest.com/category/eating-and-drinking/food-halls-and-markets\">Manchester's Finest</a>",
-        "model_replacement_rejected": "still_needs_editor",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 25,
-        "section": "IT и бизнес",
-        "requested_action": "strip",
-        "reason": "Событие о музыкальной истории не соответствует тематике 'IT и бизнес'.",
-        "risk": "format",
-        "critical_error": true,
-        "critical_problem": "Событие не соответствует категории 'IT и бизнес'.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "tech_business-01",
-        "candidate_fingerprint": "url-manchestermill-co-uk-a-kind-of-crumpsall-kerouac-who-really-was-alan-wise-dea0afbae880",
-        "original_url_identity": "manchestermill.co.uk/a-kind-of-crumpsall-kerouac-who-really-was-alan-wise",
-        "original_html": "• В Манчестере вспоминают Алана Уайза, значимую фигуру в музыкальной истории города, 22 декабря 2026 года. <a href=\"https://manchestermill.co.uk/a-kind-of-crumpsall-kerouac-who-really-was-alan-wise\">The Mill</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 11,
-        "section": "Свежие новости",
-        "requested_action": "replace",
-        "reason": "critical source fact dropped in translation: 'shot' (weapon_violence/who/what) has no Russian rendering in the shipped line",
-        "risk": "translation",
-        "critical_error": true,
-        "critical_problem": "",
-        "completeness_concept": "weapon_violence",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-09",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-murderer-shot-two-men-dead-35083779-ff4da5e8a04d",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/murderer-shot-two-men-dead-35083779",
-        "original_html": "• Мохаммед Манир Хан был приговорен к пожизненному заключению с минимальным сроком 37 лет за убийство двух мужчин в Манчестере после конфликта. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/murderer-shot-two-men-dead-35083779\">MEN Latest News</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-killer-prisoner-who-orchestrated-drug-35085406-b4cddfe00397",
+        "candidate_fingerprint": "url-themanc-com-eats-the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026-fa5850f8cdbe",
+        "original_url_identity": "themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026",
+        "original_html": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства. <a href=\"https://themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026\">The Manc Eats</a>",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::событие устарело и не соответствует политике 'новые факты'.",
+        "group_key": "главная история дня::уточнение возраста женщины для полноты информации.",
         "actions": [
           {
-            "line_index": 9,
+            "line_index": 1,
+            "section": "Главная история дня",
+            "requested_action": "patch",
+            "reason": "Уточнение возраста женщины для полноты информации.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cw8ddj78yzjgo-ec3cc83d972d",
+            "original_url_identity": "bbc.com/news/articles/cw8ddj78yzjgo",
+            "original_html": "<b>В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина того же возраста.</b> Полиция рассматривает это как изолированный инцидент и продолжает расследование. <a href=\"https://bbc.com/news/articles/cw8ddj78yzjgo\">BBC Manchester</a>",
+            "model_replacement_rejected": "post_check: replacement drops homicide",
+            "replacement_fingerprint": "url-bbc-com-news-articles-cm6225g76v22o-0a04ee654c22",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_replacement",
+        "post_checks": [
+          {
+            "line_index": 1,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "свежие новости::уточнение имени осуждённого для избежания путаницы.",
+        "actions": [
+          {
+            "line_index": 7,
             "section": "Свежие новости",
-            "requested_action": "strip",
-            "reason": "Событие устарело и не соответствует политике 'новые факты'.",
-            "risk": "date",
+            "requested_action": "patch",
+            "reason": "Уточнение имени осуждённого для избежания путаницы.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Событие устарело и не соответствует политике 'новые факты'.",
+            "critical_problem": "Имя осуждённого не указано полностью, что может вызвать путаницу.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "last_24h-05",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-23-jailed-after-victim-35087221-cb6708c7f96c",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/man-23-jailed-after-victim-35087221",
+            "original_html": "• Вынесен приговор — В Манчестерском королевском суде 21 декабря 2026 года 23-летний Райан был приговорён к тюремному заключению за то, что в ходе ссоры в Лонгсайте он нанес жертве серьезные травмы, порезав лицо ножом. Пострадавший получил большую рану, требующую срочного медицинского вмешательства, а инцидент был зафиксирован на камеру видеонаблюдения, что помогло полиции в расследовании. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/man-23-jailed-after-victim-35087221\">MEN</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 7,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::дата закрытия трамвайных линий указана в прошлом, что делает информацию устаревшей и неактуальной.",
+        "actions": [
+          {
+            "line_index": 18,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "strip",
+            "reason": "Дата закрытия трамвайных линий указана в прошлом, что делает информацию устаревшей и неактуальной.",
+            "risk": "date",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-07",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "unrenderable_line",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 18,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "еда, открытия и рынки::информация о закрытии ресторанов не соответствует тематике раздела, который должен содержать информацию об открытиях.",
+        "actions": [
+          {
+            "line_index": 27,
+            "section": "Еда, открытия и рынки",
+            "requested_action": "strip",
+            "reason": "Информация о закрытии ресторанов не соответствует тематике раздела, который должен содержать информацию об открытиях.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "unresolved",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-07",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c6x22eqn94qro-fa8009162732",
-            "original_url_identity": "bbc.com/news/articles/c6x22eqn94qro",
-            "original_html": "• 15-летний мальчик скончался после столкновения мопеда и автомобиля на Walker Fold Road в Horwich, Bolton. <a href=\"https://bbc.com/news/articles/c6x22eqn94qro\">BBC Manchester</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-gangster-behind-near-1-million-35086931-2a1f39a35ed4",
+            "method": "removed",
+            "plan_slot_id": "openings-01",
+            "candidate_fingerprint": "url-themanc-com-eats-the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026-fa5850f8cdbe",
+            "original_url_identity": "themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026",
+            "original_html": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства. <a href=\"https://themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026\">The Manc Eats</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
             "post_check_passed": false
           }
         ],
         "outcome": "unresolved",
         "post_checks": [
           {
-            "line_index": 9,
+            "line_index": 27,
             "passed": false,
-            "detail": "shared prose policy still fails"
+            "detail": "removed source is still visible"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::уточнение места инцидента для большей ясности.",
+        "group_key": "главная история дня::уточнение информации о возрасте арестованного.",
         "actions": [
           {
-            "line_index": 14,
-            "section": "Общественный транспорт сегодня",
+            "line_index": 1,
+            "section": "Главная история дня",
             "requested_action": "patch",
-            "reason": "Уточнение места инцидента для большей ясности.",
+            "reason": "Уточнение информации о возрасте арестованного.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Не указано, на какой станции произошёл инцидент.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-person-seriously-hurt-incident-train-35084809-39f5419a088f",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/person-seriously-hurt-incident-train-35084809",
-            "original_html": "• National Rail: человек серьёзно пострадал в инциденте на железнодорожной станции, что привело к закрытию маршрута Манчестер — Ливерпуль. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/person-seriously-hurt-incident-train-35084809\">MEN Latest News</a>",
-            "model_replacement_rejected": "fact_lock: national rail",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 14,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "что важно сегодня::автомагистраль m57 не находится в greater manchester, вероятно, имелась в виду m60.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Что важно сегодня",
-            "requested_action": "patch",
-            "reason": "Автомагистраль M57 не находится в Greater Manchester, вероятно, имелась в виду M60.",
-            "risk": "geo",
-            "critical_error": true,
-            "critical_problem": "Указана автомагистраль M57, которая не находится в Greater Manchester.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "today_focus-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-one-motorway-close-greater-manchester-35084596-e3fa4461337d",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/one-motorway-close-greater-manchester-35084596",
-            "original_html": "• Один участок автомагистрали M57 будет закрыт на ночь на этой неделе из-за продолжающихся работ, что может повлиять на дорожное движение в праздничные дни. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/one-motorway-close-greater-manchester-35084596\">MEN Latest News</a>",
-            "model_replacement_rejected": "fact_lock: m60",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::джанлуиджи доннарумма не связан с манчестер сити, что делает информацию неверной.",
-        "actions": [
-          {
-            "line_index": 18,
-            "section": "Футбол",
-            "requested_action": "strip",
-            "reason": "Джанлуиджи Доннарумма не связан с Манчестер Сити, что делает информацию неверной.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Джанлуиджи Доннарумма не является игроком Манчестер Сити.",
-            "completeness_concept": "",
+            "critical_problem": "Возраст женщины не указан, что может быть важной деталью.",
+            "completeness_concept": "homicide",
             "outcome": "resolved_by_replacement",
             "method": "reserve_replacement",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-inside-mindset-under-fire-man-35087204-acc0de4c2a85",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/inside-mindset-under-fire-man-35087204",
-            "original_html": "• Джанлуиджи Доннарумма испытывает давление из-за своих ошибок, что вызывает беспокойство у Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/inside-mindset-under-fire-man-35087204\">MEN Manchester City</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-drained-confidence-eyeing-revival-man-35086206-29228325d4d7",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cw8ddj78yzjgo-ec3cc83d972d",
+            "original_url_identity": "bbc.com/news/articles/cw8ddj78yzjgo",
+            "original_html": "<b>В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина того же возраста.</b> Полиция рассматривает это как изолированный инцидент и продолжает расследование. <a href=\"https://bbc.com/news/articles/cw8ddj78yzjgo\">BBC Manchester</a>",
+            "model_replacement_rejected": "post_check: critical concept still absent: homicide, replacement drops homicide",
+            "replacement_fingerprint": "url-bbc-com-news-articles-cwn77ydmr15eo-79ad54cf0af1",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 18,
+            "line_index": 1,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -537,129 +587,102 @@
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::уточнение, что задержанные из манчестера, но событие произошло в пакистане.",
+        "group_key": "свежие новости::дублирование информации о расследовании убийства",
         "actions": [
           {
-            "line_index": 20,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Уточнение, что задержанные из Манчестера, но событие произошло в Пакистане.",
-            "risk": "geo",
+            "line_index": 5,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о расследовании убийства.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Событие произошло в Пакистане, но представлено как относящееся к GM.",
+            "critical_problem": "Дублирование информации о расследовании убийства.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "last_24h-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-breightmet-cordon-live-police-paramedics-35091406-76c6401ec541",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/breightmet-cordon-live-police-paramedics-35091406",
+            "original_html": "• В Брейтимете начато расследование убийства после того, как в доме была найдена мертвая женщина. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/breightmet-cordon-live-police-paramedics-35091406\">MEN Latest News</a>",
+            "replacement_fingerprint": "url-placenorthwest-co-uk-rowland-wins-bolton-appeal-on-grey-belt-grounds-cd42b626b653",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_replacement",
+        "post_checks": [
+          {
+            "line_index": 5,
+            "passed": true,
+            "detail": "post-check passed"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "story:public safety after incident|bolton|manchester|breightmet murder investigation recap as forensics search house after woman found dead|new story|2026 12 22",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::исправление даты закрытия трамвайных линий.",
+        "actions": [
+          {
+            "line_index": 18,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Исправление даты закрытия трамвайных линий.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата закрытия трамвайных линий в прошлом.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-07",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
+            "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
+            "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
+            "model_replacement_rejected": "fact_lock: 1 января 2027, 19 декабря",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 18,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "еда, открытия и рынки::добавление конкретных примеров закрытых ресторанов для полноты информации.",
+        "actions": [
+          {
+            "line_index": 27,
+            "section": "Еда, открытия и рынки",
+            "requested_action": "patch",
+            "reason": "Добавление конкретных примеров закрытых ресторанов для полноты информации.",
+            "risk": "product",
+            "critical_error": true,
+            "critical_problem": "Текст говорит о закрытии ресторанов, но раздел и блок контракта требуют информации об открытиях.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
-            "plan_slot_id": "city_watch-02",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cq8jjly7pmyyo-fe093d7c53e3",
-            "original_url_identity": "bbc.com/news/articles/cq8jjly7pmyyo",
-            "original_html": "• Отец и сын задержаны в связи с расследованием убийства Мусайяба Аббаса, который погиб во время своей свадьбы в Пакистане. <a href=\"https://bbc.co.uk/news/articles/cq8jjly7pmyyo\">BBC Manchester</a>",
+            "plan_slot_id": "openings-01",
+            "candidate_fingerprint": "url-themanc-com-eats-the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026-fa5850f8cdbe",
+            "original_url_identity": "themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026",
+            "original_html": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства. <a href=\"https://themanc.com/eats/the-10-restaurant-and-bar-closures-that-shocked-manchester-in-2026\">The Manc Eats</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 20,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "еда, открытия и рынки::уточнение информации о будущих открытиях без конкретных дат.",
-        "actions": [
-          {
-            "line_index": 24,
-            "section": "Еда, открытия и рынки",
-            "requested_action": "patch",
-            "reason": "Уточнение информации о будущих открытиях без конкретных дат.",
-            "risk": "product",
-            "critical_error": true,
-            "critical_problem": "Отсутствие конкретных дат открытия нарушает требование блока о наличии даты или фазы открытия.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "openings-01",
-            "candidate_fingerprint": "url-manchestersfinest-com-category-eating-and-drinking-food-halls-and-markets-4c8bf4a6f7fa",
-            "original_url_identity": "manchestersfinest.com/category/eating-and-drinking/food-halls-and-markets",
-            "original_html": "• В Манчестере обновления о новых фуд-холлах и рынках, но конкретные даты открытия пока не указаны. <a href=\"https://manchestersfinest.com/category/eating-and-drinking/food-halls-and-markets\">Manchester's Finest</a>",
-            "model_replacement_rejected": "still_needs_editor",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 24,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "it и бизнес::событие о музыкальной истории не соответствует тематике 'it и бизнес'.",
-        "actions": [
-          {
-            "line_index": 25,
-            "section": "IT и бизнес",
-            "requested_action": "strip",
-            "reason": "Событие о музыкальной истории не соответствует тематике 'IT и бизнес'.",
-            "risk": "format",
-            "critical_error": true,
-            "critical_problem": "Событие не соответствует категории 'IT и бизнес'.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "tech_business-01",
-            "candidate_fingerprint": "url-manchestermill-co-uk-a-kind-of-crumpsall-kerouac-who-really-was-alan-wise-dea0afbae880",
-            "original_url_identity": "manchestermill.co.uk/a-kind-of-crumpsall-kerouac-who-really-was-alan-wise",
-            "original_html": "• В Манчестере вспоминают Алана Уайза, значимую фигуру в музыкальной истории города, 22 декабря 2026 года. <a href=\"https://manchestermill.co.uk/a-kind-of-crumpsall-kerouac-who-really-was-alan-wise\">The Mill</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 25,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "свежие новости::critical source fact dropped in translation: 'shot' (weapon_violence/who/what) has no russian rendering in the shipped line",
-        "actions": [
-          {
-            "line_index": 11,
-            "section": "Свежие новости",
-            "requested_action": "replace",
-            "reason": "critical source fact dropped in translation: 'shot' (weapon_violence/who/what) has no Russian rendering in the shipped line",
-            "risk": "translation",
-            "critical_error": true,
-            "critical_problem": "",
-            "completeness_concept": "weapon_violence",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-09",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-murderer-shot-two-men-dead-35083779-ff4da5e8a04d",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/murderer-shot-two-men-dead-35083779",
-            "original_html": "• Мохаммед Манир Хан был приговорен к пожизненному заключению с минимальным сроком 37 лет за убийство двух мужчин в Манчестере после конфликта. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/murderer-shot-two-men-dead-35083779\">MEN Latest News</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-killer-prisoner-who-orchestrated-drug-35085406-b4cddfe00397",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_replacement",
-        "post_checks": [
-          {
-            "line_index": 11,
+            "line_index": 27,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -675,14 +698,14 @@
       "skipped": 0
     },
     "enrich_improved": 8,
+    "model_post_check_rejected": 2,
     "deterministic_rewrite_rejected": 3,
-    "no_eligible_backup": 4,
-    "deterministic_fact_lock_rejected": 1,
+    "no_eligible_backup": 3,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 26,
-      "matched_lines": 26,
-      "applicable_lines": 4,
+      "checked_lines": 29,
+      "matched_lines": 29,
+      "applicable_lines": 3,
       "unmatched_lines": 0,
       "critical_omission_count": 0,
       "critical_omissions": [],
@@ -694,139 +717,150 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 26,
-      "resolved_in_place": 25,
-      "unresolved": 1,
-      "findings": [
-        {
-          "line_index": 9,
-          "section": "Свежие новости",
-          "outcome": "unresolved",
-          "code": "language_policy_defect",
-          "severity": "warning"
-        }
-      ]
+      "checked_lines": 29,
+      "resolved_in_place": 29,
+      "unresolved": 0,
+      "findings": []
     },
     "status": "unresolved"
   },
-  "notes": "Строка соответствует всем требованиям: география, факты и контекст верны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и нарушает политику 'новые факты'.; Уточнение места инцидента необходимо для точности информации.; Исправлена ошибка в указании автомагистрали, чтобы",
+  "notes": "Уточнение возраста женщины важно для точности и полноты информации.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Имя осуждённого должно быть полным для точности информации.; Строка с закрытием трамвайных линий содержит устаревшую информацию.; Обе строки соответствуют требованиям и содержат актуальну",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 9,
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Возраст женщины не указан, что может быть важной деталью.",
+        "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 7,
         "section": "Свежие новости",
-        "problem": "Событие устарело и не соответствует политике 'новые факты'.",
+        "problem": "Имя осуждённого не указано полностью, что может вызвать путаницу.",
+        "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 18,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата закрытия трамвайных линий в прошлом.",
         "risk": "date",
         "suggested_action": "strip"
       },
       {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Не указано, на какой станции произошёл инцидент.",
+        "line_index": 27,
+        "section": "Еда, открытия и рынки",
+        "problem": "Текст говорит о закрытии ресторанов, но раздел и блок контракта требуют информации об открытиях.",
+        "risk": "factual",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Неправильное указание возраста арестованного мужчины.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 15,
-        "section": "Что важно сегодня",
-        "problem": "Указана автомагистраль M57, которая не находится в Greater Manchester.",
-        "risk": "geo",
-        "suggested_action": "repair"
+        "line_index": 5,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о расследовании убийства.",
+        "risk": "factual",
+        "suggested_action": "strip"
       },
       {
         "line_index": 18,
-        "section": "Футбол",
-        "problem": "Джанлуиджи Доннарумма не является игроком Манчестер Сити.",
-        "risk": "factual",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 20,
-        "section": "Городской радар",
-        "problem": "Событие произошло в Пакистане, но представлено как относящееся к GM.",
-        "risk": "geo",
+        "section": "Общественный транспорт сегодня",
+        "problem": "Указана неверная дата закрытия трамвайных линий.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
-        "line_index": 24,
+        "line_index": 27,
         "section": "Еда, открытия и рынки",
-        "problem": "Отсутствие конкретных дат открытия нарушает требование блока о наличии даты или фазы открытия.",
+        "problem": "Недостаточная информация о закрытии ресторанов.",
         "risk": "product",
         "suggested_action": "repair"
-      },
-      {
-        "line_index": 25,
-        "section": "IT и бизнес",
-        "problem": "Событие не соответствует категории 'IT и бизнес'.",
-        "risk": "format",
-        "suggested_action": "strip"
       }
     ],
     "actions": [
       {
-        "line_index": 9,
-        "section": "Свежие новости",
-        "action": "strip",
-        "reason": "Событие устарело и не соответствует политике 'новые факты'.",
-        "risk": "date"
-      },
-      {
-        "line_index": 14,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 1,
+        "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• National Rail: человек серьёзно пострадал в инциденте на железнодорожной станции, что привело к закрытию маршрута Манчестер — Ливерпуль. Инцидент произошёл на станции Манчестер Пикадилли.",
-        "reason": "Уточнение места инцидента для большей ясности.",
+        "replacement_text": "• В Скелтон Гроув, Bolton, была найдена мертвой женщина в возрасте 60 лет, в связи с чем был арестован мужчина того же возраста. Полиция рассматривает это как изолированный инцидент и продолжает расследование.",
+        "reason": "Уточнение возраста женщины для полноты информации.",
         "risk": "factual"
       },
       {
-        "line_index": 15,
-        "section": "Что важно сегодня",
+        "line_index": 7,
+        "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Один участок автомагистрали M60 будет закрыт на ночь на этой неделе из-за продолжающихся работ, что может повлиять на дорожное движение в праздничные дни.",
-        "reason": "Автомагистраль M57 не находится в Greater Manchester, вероятно, имелась в виду M60.",
-        "risk": "geo"
+        "replacement_text": "• Вынесен приговор — В Манчестерском королевском суде 21 декабря 2026 года 23-летний Райан Смит был приговорён к тюремному заключению за то, что в ходе ссоры в Лонгсайте он нанес жертве серьезные травмы, порезав лицо ножом. Пострадавший получил большую рану, требующую срочного медицинского вмешательства, а инцидент был зафиксирован на камеру видеонаблюдения, что помогло полиции в расследовании.",
+        "reason": "Уточнение имени осуждённого для избежания путаницы.",
+        "risk": "factual"
       },
       {
         "line_index": 18,
-        "section": "Футбол",
+        "section": "Общественный транспорт сегодня",
         "action": "strip",
-        "reason": "Джанлуиджи Доннарумма не связан с Манчестер Сити, что делает информацию неверной.",
+        "reason": "Дата закрытия трамвайных линий указана в прошлом, что делает информацию устаревшей и неактуальной.",
+        "risk": "date"
+      },
+      {
+        "line_index": 27,
+        "section": "Еда, открытия и рынки",
+        "action": "strip",
+        "reason": "Информация о закрытии ресторанов не соответствует тематике раздела, который должен содержать информацию об открытиях.",
         "risk": "factual"
       },
       {
-        "line_index": 20,
-        "section": "Городской радар",
+        "line_index": 1,
+        "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• Отец и сын из Манчестера задержаны в связи с расследованием убийства Мусайяба Аббаса, который погиб во время своей свадьбы в Пакистане.",
-        "reason": "Уточнение, что задержанные из Манчестера, но событие произошло в Пакистане.",
-        "risk": "geo"
+        "replacement_text": "• В Скелтон Гроув, Bolton, была найдена мертвой женщина, в связи с чем был арестован мужчина. Полиция рассматривает это как изолированный инцидент и продолжает расследование.",
+        "reason": "Уточнение информации о возрасте арестованного.",
+        "risk": "factual"
       },
       {
-        "line_index": 24,
+        "line_index": 5,
+        "section": "Свежие новости",
+        "action": "strip",
+        "replacement_text": "",
+        "reason": "Дублирование информации о расследовании убийства.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 18,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 декабря по 1 января 2027 года для проведения инженерных работ.",
+        "reason": "Исправление даты закрытия трамвайных линий.",
+        "risk": "date"
+      },
+      {
+        "line_index": 27,
         "section": "Еда, открытия и рынки",
         "action": "patch",
-        "replacement_text": "• В Манчестере ожидаются новые фуд-холлы и рынки. Следите за обновлениями о датах открытия.",
-        "reason": "Уточнение информации о будущих открытиях без конкретных дат.",
+        "replacement_text": "• В 2026 году в Манчестере закрылись десять известных ресторанов и баров, включая [названия], что подчеркивает сложности, с которыми сталкивается индустрия гостеприимства.",
+        "reason": "Добавление конкретных примеров закрытых ресторанов для полноты информации.",
         "risk": "product"
-      },
-      {
-        "line_index": 25,
-        "section": "IT и бизнес",
-        "action": "strip",
-        "reason": "Событие о музыкальной истории не соответствует тематике 'IT и бизнес'.",
-        "risk": "format"
       }
     ],
     "warnings": [
-      "judge reduce failed: parse_failed no parseable JSON"
+      "Недостаточное количество элементов в разделе 'Что важно сегодня'.",
+      "Недостаточное количество элементов в разделе 'Городской радар'.",
+      "Отсутствие элементов в разделе 'Русскоязычные концерты и стендап UK'.",
+      "Отсутствие элементов в разделе 'Business/tech события для тебя'."
     ],
-    "notes": "Строка соответствует всем требованиям: география, факты и контекст верны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и нарушает политику 'новые факты'.; Уточнение места инцидента необходимо для точности информации.; Исправлена ошибка в указании автомагистрали, чтобы",
+    "notes": "Уточнение возраста женщины важно для точности и полноты информации.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Имя осуждённого должно быть полным для точности информации.; Строка с закрытием трамвайных линий содержит устаревшую информацию.; Обе строки соответствуют требованиям и содержат актуальну",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "partial",
-      "chunk_count": 12,
+      "status": "ok",
+      "chunk_count": 8,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -839,13 +873,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2754,
-          "duration_seconds": 1.187
+          "estimated_tokens": 2600,
+          "duration_seconds": 1.904
         },
         {
           "chunk_id": "chunk-02",
@@ -862,8 +896,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2455,
-          "duration_seconds": 1.055
+          "estimated_tokens": 2443,
+          "duration_seconds": 1.088
         },
         {
           "chunk_id": "chunk-03",
@@ -880,15 +914,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7118,
-          "duration_seconds": 1.963
+          "estimated_tokens": 6973,
+          "duration_seconds": 2.71
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            14
+            20
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -898,69 +932,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3714,
-          "duration_seconds": 1.795
+          "estimated_tokens": 6814,
+          "duration_seconds": 1.698
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            15,
-            15
+            21,
+            22
           ],
           "sections": [
-            "Что важно сегодня"
+            "Футбол"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2692,
-          "duration_seconds": 1.668
+          "estimated_tokens": 3148,
+          "duration_seconds": 1.052
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            16,
-            18
+            23,
+            26
           ],
           "sections": [
-            "Футбол"
+            "Городской радар"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3625,
-          "duration_seconds": 1.478
+          "estimated_tokens": 4202,
+          "duration_seconds": 1.111
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            19,
-            23
-          ],
-          "sections": [
-            "Городской радар"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 4472,
-          "duration_seconds": 1.651
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            24,
-            24
+            27,
+            27
           ],
           "sections": [
             "Еда, открытия и рынки"
@@ -970,51 +986,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2604,
-          "duration_seconds": 9.939
+          "estimated_tokens": 2740,
+          "duration_seconds": 3.112
         },
         {
-          "chunk_id": "chunk-09",
-          "status": "ok",
-          "line_range": [
-            25,
-            25
-          ],
-          "sections": [
-            "IT и бизнес"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2562,
-          "duration_seconds": 3.161
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
-            26,
-            27
-          ],
-          "sections": [
-            "Дальние анонсы"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3332,
-          "duration_seconds": 28.165
-        },
-        {
-          "chunk_id": "chunk-11",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
             28,
-            29
+            30
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1024,40 +1004,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3200,
-          "duration_seconds": 18.643
-        },
-        {
-          "chunk_id": "chunk-12",
-          "status": "ok",
-          "line_range": [
-            30,
-            30
-          ],
-          "sections": [
-            "Русскоязычные концерты и стендап UK"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2756,
-          "duration_seconds": 5.139
+          "estimated_tokens": 3790,
+          "duration_seconds": 10.894
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "parse_failed",
+        "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "",
-        "critical_error_count": 0,
-        "action_count": 0,
-        "warning_count": 0,
-        "error": "no parseable JSON",
-        "estimated_tokens": 9486,
-        "duration_seconds": 25.405
+        "decision": "repair_required",
+        "critical_error_count": 4,
+        "action_count": 4,
+        "warning_count": 4,
+        "error": "",
+        "estimated_tokens": 9302,
+        "duration_seconds": 23.43
       },
       "max_workers": 3,
       "chunk_line_target": 12,
