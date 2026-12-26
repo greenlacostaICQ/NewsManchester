@@ -1,144 +1,98 @@
 {
-  "status": "ok",
+  "status": "partial",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair left 1 known factual operation(s) unresolved; delivery continues as degraded",
+  "reason": "pre-send repair executor applied 2 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-25",
-  "pipeline_run_id": "20261225T080158+0000",
-  "digest_sha256": "2b8967294b694b4844ed4ad6a140b9276ab9bbe4ef08e50edb362727f3415204",
-  "duration_seconds": 43.036,
+  "run_date_london": "2026-12-26",
+  "pipeline_run_id": "20261226T080159+0000",
+  "digest_sha256": "a3c8599f598ff8a7aac4b53adce8f882f89b96050d731316771bc96a5b7f27e6",
+  "duration_seconds": 47.881,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 5,
+      "line_index": 4,
       "section": "Свежие новости",
-      "problem": "Текст утверждает, что подозреваемая сбила владельца автомобиля, что не соответствует источнику.",
+      "problem": "Некорректное указание даты получения статуса города Salford.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 14,
+      "line_index": 8,
       "section": "Общественный транспорт сегодня",
       "problem": "Дата события в прошлом, не актуально для текущего выпуска.",
       "risk": "date",
       "suggested_action": "strip"
     },
     {
-      "line_index": 17,
-      "section": "Футбол",
-      "problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 26,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно. В карточке указано 27 декабря, но в источнике дата начала 10 мая 2027 года.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 3,
-      "section": "Свежие новости",
-      "problem": "Missing critical news item.",
-      "risk": "product",
-      "suggested_action": "repair"
-    },
-    {
       "line_index": 12,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Outdated information about Metrolink closure.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 15,
       "section": "Футбол",
-      "problem": "Inaccurate information about Manchester United's position.",
+      "problem": "Неверная информация о тренере Манчестер Юнайтед.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 18,
+      "line_index": 20,
       "section": "Выходные в GM",
-      "problem": "Missing lead event for the weekend.",
-      "risk": "product",
+      "problem": "Дата события указана неверно.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 21,
+      "section": "Городской радар",
+      "problem": "Неправильная дата основания клуба.",
+      "risk": "factual",
       "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 5,
+      "line_index": 4,
       "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Полиция ищет женщину, которая может помочь в расследовании кражи нескольких кроликов с адреса на улице Чапман в Манчестере. По данным правоохранителей, подозреваемая пришла за кроликами после просмотра объявления на Facebook Marketplace, но уехала, не оплатив покупку.",
-      "reason": "Утверждение о сбитии владельца автомобиля не подтверждается источником.",
+      "replacement_text": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе.",
+      "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
       "risk": "factual"
     },
     {
-      "line_index": 14,
+      "line_index": 8,
       "section": "Общественный транспорт сегодня",
       "action": "strip",
-      "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+      "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
       "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 17,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Маурисио Почеттино столкнулся с трудностями на своем посту в Челси, где он начал работать в ноябре.",
-      "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 26,
-      "section": "Выходные в GM",
-      "action": "patch",
-      "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
-      "reason": "Дата события в карточке не соответствует дате в источнике.",
-      "risk": "date"
-    },
-    {
-      "line_index": 3,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• В Рочдейле завершилась кампания «Белая лента» 2026 года, которая длилась 16 дней и включала множество мероприятий, направленных на борьбу с насилием в отношении женщин.",
-      "reason": "Ensure coverage of significant local campaign.",
-      "risk": "product"
-    },
-    {
       "line_index": 12,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "replacement_text": "",
-      "reason": "Remove outdated Metrolink closure information.",
-      "risk": "date"
-    },
-    {
-      "line_index": 15,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Манчестер Юнайтед находится в середине таблицы Премьер-лиги в Рождество и готовится к важному трансферному окну в январе.",
-      "reason": "Correct Manchester United's league position.",
+      "replacement_text": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице.",
+      "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
       "risk": "factual"
     },
     {
-      "line_index": 18,
+      "line_index": 20,
       "section": "Выходные в GM",
+      "action": "strip",
+      "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
+      "risk": "date",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 21,
+      "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• В Манчестере пройдет рождественский фестиваль с 25 по 27 декабря, включающий концерты, ярмарки и семейные развлечения.",
-      "reason": "Add lead event for the weekend.",
-      "risk": "product"
+      "replacement_text": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере в 2022 году, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения.",
+      "reason": "Исправление даты основания клуба на 2022 год.",
+      "risk": "factual"
     }
   ],
   "warnings": [
-    "Missing 'Что важно сегодня' section, which is critical for daily briefing.",
-    "Low coverage in 'Городской радар', below emergency floor."
+    "judge reduce failed: parse_failed no parseable JSON"
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -146,20 +100,22 @@
     "input_section_counts_before_judge": {
       "Главная история дня": 1,
       "Погода": 1,
-      "Свежие новости": 9,
-      "Общественный транспорт сегодня": 3,
+      "Свежие новости": 2,
+      "Общественный транспорт сегодня": 4,
+      "Что важно сегодня": 1,
       "Футбол": 3,
-      "Выходные в GM": 7,
+      "Выходные в GM": 6,
       "Городской радар": 4,
+      "Дальние анонсы": 3,
       "Билеты / Ticket Radar": 2
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 0,
-      "Свежие новости": 9,
+      "Что важно сегодня": 1,
+      "Свежие новости": 2,
       "Главная история дня": 1,
       "Городской радар": 4,
-      "Выходные в GM": 7,
+      "Выходные в GM": 6,
       "Билеты / Ticket Radar": 2,
       "Русскоязычные концерты и стендап UK": 0,
       "Еда, открытия и рынки": 0,
@@ -167,10 +123,10 @@
       "Футбол": 3
     },
     "ticket_items": 2,
-    "core_items": 25,
+    "core_items": 18,
     "writer_quality_counts": {
-      "included_candidates": 30,
-      "rendered_candidates": 30,
+      "included_candidates": 27,
+      "rendered_candidates": 27,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -181,27 +137,28 @@
       "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 92,
+      "ok": 93,
       "partial": 2,
-      "stale": 14,
-      "empty": 17,
+      "stale": 16,
+      "empty": 14,
       "failed": 5,
-      "zero_yield": 72,
+      "zero_yield": 78,
       "no_contribution_breakdown": {
         "fetch_failed": 5,
-        "all_rejected": 72,
-        "idle_no_items": 33
+        "all_rejected": 78,
+        "idle_no_items": 29
       },
       "zero_contribution_by_stage": {
-        "written": 41,
-        "parsed": 33,
-        "selected": 31,
+        "written": 44,
+        "parsed": 29,
+        "selected": 34,
         "fetched": 5
       },
-      "weekend_source_coverage_incidents": 54
+      "weekend_source_coverage_incidents": 56
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Что важно сегодня: 1 item(s), emergency floor 3",
+      "Свежие новости: 2 item(s), emergency floor 6",
       "Городской радар: 4 item(s), emergency floor 5",
       "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
@@ -211,15 +168,17 @@
   },
   "deterministic_post_check": {
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "patch for line 4 has unchecked number/date token(s): 1925, 1926, 21"
+    ],
     "can_apply_actions": true,
-    "action_count": 8
+    "action_count": 5
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 30,
-    "matched_lines": 30,
-    "applicable_lines": 4,
+    "checked_lines": 27,
+    "matched_lines": 27,
+    "applicable_lines": 1,
     "unmatched_lines": 2,
     "critical_omission_count": 0,
     "critical_omissions": [],
@@ -232,55 +191,55 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 8,
-    "attempted": 6,
-    "applied": 5,
-    "model_patch_applied": 3,
+    "requested": 5,
+    "attempted": 3,
+    "applied": 2,
+    "model_patch_applied": 0,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 0,
-    "stripped": 2,
-    "unresolved": 1,
-    "blocking_unresolved": 1,
-    "resolved": 7,
-    "resolved_in_place": 5,
-    "resolved_by_replacement": 0,
-    "resolved_by_removal": 2,
-    "fact_lock_rejected": 1,
-    "enrich_attempted": 7,
+    "reserve_replacement_used": 1,
+    "stripped": 1,
+    "unresolved": 0,
+    "blocking_unresolved": 0,
+    "resolved": 5,
+    "resolved_in_place": 3,
+    "resolved_by_replacement": 1,
+    "resolved_by_removal": 1,
+    "fact_lock_rejected": 0,
+    "enrich_attempted": 5,
     "post_check_errors": [],
     "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 5,
+        "line_index": 4,
         "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Утверждение о сбитии владельца автомобиля не подтверждается источником.",
+        "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Текст утверждает, что подозреваемая сбила владельца автомобиля, что не соответствует источнику.",
+        "critical_problem": "Некорректное указание даты получения статуса города Salford.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-03",
-        "candidate_fingerprint": "url-aboutmanchester-co-uk-police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address-4988151be4ac",
-        "original_url_identity": "aboutmanchester.co.uk/police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address",
-        "original_html": "• Полиция ищет женщину, которая может помочь в расследовании кражи нескольких кроликов с адреса на улице Чапман в Манчестере. По данным правоохранителей, подозреваемая пришла за кроликами после просмотра объявления на Facebook Marketplace, но, уехав, сбила владельца автомобиля, не оплатив покупку. <a href=\"https://aboutmanchester.co.uk/police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address\">About Manchester News</a>",
-        "verification": "structured fact already rendered correctly",
+        "plan_slot_id": "last_24h-02",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-first-man-put-salford-city-35103889-28ed31702c4c",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889",
+        "original_html": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889\">MEN</a>",
+        "verification": "judge correction matches the existing visible facts",
         "post_check_passed": true
       },
       {
-        "line_index": 14,
+        "line_index": 8,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+        "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
         "risk": "date",
         "critical_error": true,
         "critical_problem": "Дата события в прошлом, не актуально для текущего выпуска.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-03",
+        "plan_slot_id": "transport-04",
         "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
         "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
         "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -289,139 +248,87 @@
         "post_check_passed": true
       },
       {
-        "line_index": 17,
+        "line_index": 12,
         "section": "Футбол",
         "requested_action": "patch",
-        "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
+        "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-mauricio-pochettino-spurs-35056620-f932aa15711f",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-mauricio-pochettino-spurs-35056620",
-        "original_html": "• Маурисио Почеттино столкнулся с трудностями на своем посту в Манчестер Юнайтед, где он начал работать в ноябре. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-mauricio-pochettino-spurs-35056620\">MEN Manchester United</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 26,
-        "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Дата события в карточке не соответствует дате в источнике.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана неверно. В карточке указано 27 декабря, но в источнике дата начала 10 мая 2027 года.",
+        "critical_problem": "Неверная информация о тренере Манчестер Юнайтед.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "weekend_activities-04",
-        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-        "original_html": "• 27 декабря — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "plan_slot_id": "football-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-signing-35084334-966078b33cd4",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334",
+        "original_html": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда под руководством Маурисио Почеттино нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334\">MEN Manchester United</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       },
       {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "requested_action": "patch",
-        "reason": "Ensure coverage of significant local campaign.",
-        "risk": "product",
-        "critical_error": true,
-        "critical_problem": "Missing critical news item.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-rochdale-gov-uk-news-article-710-rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy-0b0aea924029",
-        "original_url_identity": "rochdale.gov.uk/news/article/710/rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy",
-        "original_html": "• В Рочдейле завершилась кампания «Белая лента» 2026 года, которая длилась 16 дней и включала множество мероприятий, направленных на борьбу с насилием в отношении женщин. Кампания стартовала в Рочдейл Таун Холле и объединила более десятка местных организаций, включая благотворительные фонды и школы, что подчеркивает важность вовлечения молодежи в решение этой проблемы. Важным моментом стало участие студентов из Falinge Park High School, которые выступили с речью о насилии против женщин и девочек. <a href=\"https://rochdale.gov.uk/news/article/710/rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy\">Rochdale Council</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 12,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 20,
+        "section": "Выходные в GM",
         "requested_action": "strip",
-        "reason": "Remove outdated Metrolink closure information.",
+        "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Outdated information about Metrolink closure.",
+        "critical_problem": "Дата события указана неверно.",
         "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cvwyyge52j8wo-52f8364c063d",
-        "original_url_identity": "bbc.com/news/articles/cvwyyge52j8wo",
-        "original_html": "• National Rail: пассажиры на поездах TransPennine Express столкнутся с серьёзными сбоями в движении в канун Рождества из-за забастовки, с ограниченным количеством поездов и без замещающих автобусов. <a href=\"https://bbc.co.uk/news/articles/cvwyyge52j8wo\">BBC Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "weekend_activities-03",
+        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+        "original_html": "• 27 декабря — автомобильная барахолка в Burnage RFC. Вход свободный, подходит для семей. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "replacement_fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
         "post_check_passed": true
       },
       {
-        "line_index": 15,
-        "section": "Футбол",
+        "line_index": 21,
+        "section": "Городской радар",
         "requested_action": "patch",
-        "reason": "Correct Manchester United's league position.",
+        "reason": "Исправление даты основания клуба на 2022 год.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Inaccurate information about Manchester United's position.",
+        "critical_problem": "Неправильная дата основания клуба.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-window-35083299-025fd0920f3d",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-window-35083299",
-        "original_html": "• Манчестер Юнайтед находится на дне таблицы Премьер-лиги в Рождество и готовится к важному трансферному окну в январе. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-window-35083299\">MEN Manchester United</a>",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "city_watch-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cwkggnznmd3no-8cca7fe489c9",
+        "original_url_identity": "bbc.com/news/articles/cwkggnznmd3no",
+        "original_html": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере четыре года назад, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб, запущенный в 2022 году, предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения. <a href=\"https://bbc.co.uk/news/articles/cwkggnznmd3no\">BBC Manchester</a>",
+        "verification": "structured fact already rendered correctly",
         "post_check_passed": true
-      },
-      {
-        "line_index": 18,
-        "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Add lead event for the weekend.",
-        "risk": "product",
-        "critical_error": true,
-        "critical_problem": "Missing lead event for the weekend.",
-        "completeness_concept": "",
-        "outcome": "unresolved",
-        "method": "",
-        "plan_slot_id": "",
-        "candidate_fingerprint": "",
-        "original_url_identity": "",
-        "original_html": "<i>Фестивали и специальные события</i>",
-        "model_replacement_rejected": "fact_lock: 25, 27 декабря",
-        "post_check_passed": false
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::утверждение о сбитии владельца автомобиля не подтверждается источником.",
+        "group_key": "свежие новости::указанная дата получения статуса города salford должна быть проверена и исправлена.",
         "actions": [
           {
-            "line_index": 5,
+            "line_index": 4,
             "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Утверждение о сбитии владельца автомобиля не подтверждается источником.",
+            "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Текст утверждает, что подозреваемая сбила владельца автомобиля, что не соответствует источнику.",
+            "critical_problem": "Некорректное указание даты получения статуса города Salford.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-03",
-            "candidate_fingerprint": "url-aboutmanchester-co-uk-police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address-4988151be4ac",
-            "original_url_identity": "aboutmanchester.co.uk/police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address",
-            "original_html": "• Полиция ищет женщину, которая может помочь в расследовании кражи нескольких кроликов с адреса на улице Чапман в Манчестере. По данным правоохранителей, подозреваемая пришла за кроликами после просмотра объявления на Facebook Marketplace, но, уехав, сбила владельца автомобиля, не оплатив покупку. <a href=\"https://aboutmanchester.co.uk/police-want-to-speak-to-this-person-after-rabbits-stolen-from-manchester-address\">About Manchester News</a>",
-            "verification": "structured fact already rendered correctly",
+            "plan_slot_id": "last_24h-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-first-man-put-salford-city-35103889-28ed31702c4c",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889",
+            "original_html": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889\">MEN</a>",
+            "verification": "judge correction matches the existing visible facts",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 5,
+            "line_index": 4,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -429,20 +336,20 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+        "group_key": "общественный транспорт сегодня::событие завершилось в прошлом, не имеет отношения к текущей дате.",
         "actions": [
           {
-            "line_index": 14,
+            "line_index": 8,
             "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+            "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
             "risk": "date",
             "critical_error": true,
             "critical_problem": "Дата события в прошлом, не актуально для текущего выпуска.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-03",
+            "plan_slot_id": "transport-04",
             "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
             "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
             "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -454,7 +361,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 14,
+            "line_index": 8,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -462,54 +369,23 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::маурисио почеттино является тренером челси, а не манчестер юнайтед.",
+        "group_key": "футбол::неверная информация о тренере манчестер юнайтед. маурисио почеттино не является тренером команды.",
         "actions": [
           {
-            "line_index": 17,
+            "line_index": 12,
             "section": "Футбол",
             "requested_action": "patch",
-            "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
+            "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
             "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-mauricio-pochettino-spurs-35056620-f932aa15711f",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/manchester-united-mauricio-pochettino-spurs-35056620",
-            "original_html": "• Маурисио Почеттино столкнулся с трудностями на своем посту в Манчестер Юнайтед, где он начал работать в ноябре. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/manchester-united-mauricio-pochettino-spurs-35056620\">MEN Manchester United</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 17,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события в карточке не соответствует дате в источнике.",
-        "actions": [
-          {
-            "line_index": 26,
-            "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Дата события в карточке не соответствует дате в источнике.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана неверно. В карточке указано 27 декабря, но в источнике дата начала 10 мая 2027 года.",
+            "critical_problem": "Неверная информация о тренере Манчестер Юнайтед.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "weekend_activities-04",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-            "original_html": "• 27 декабря — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "plan_slot_id": "football-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-signing-35084334-966078b33cd4",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334",
+            "original_html": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда под руководством Маурисио Почеттино нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334\">MEN Manchester United</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -517,7 +393,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 26,
+            "line_index": 12,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -525,94 +401,31 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::ensure coverage of significant local campaign.",
+        "group_key": "выходные в gm::дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
         "actions": [
           {
-            "line_index": 3,
-            "section": "Свежие новости",
-            "requested_action": "patch",
-            "reason": "Ensure coverage of significant local campaign.",
-            "risk": "product",
-            "critical_error": true,
-            "critical_problem": "Missing critical news item.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-rochdale-gov-uk-news-article-710-rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy-0b0aea924029",
-            "original_url_identity": "rochdale.gov.uk/news/article/710/rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy",
-            "original_html": "• В Рочдейле завершилась кампания «Белая лента» 2026 года, которая длилась 16 дней и включала множество мероприятий, направленных на борьбу с насилием в отношении женщин. Кампания стартовала в Рочдейл Таун Холле и объединила более десятка местных организаций, включая благотворительные фонды и школы, что подчеркивает важность вовлечения молодежи в решение этой проблемы. Важным моментом стало участие студентов из Falinge Park High School, которые выступили с речью о насилии против женщин и девочек. <a href=\"https://rochdale.gov.uk/news/article/710/rochdale-borough-council-wraps-up-their-2026-white-ribbon-campaign-with-16-days-of-hope-and-energy\">Rochdale Council</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 3,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::remove outdated metrolink closure information.",
-        "actions": [
-          {
-            "line_index": 12,
-            "section": "Общественный транспорт сегодня",
+            "line_index": 20,
+            "section": "Выходные в GM",
             "requested_action": "strip",
-            "reason": "Remove outdated Metrolink closure information.",
+            "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Outdated information about Metrolink closure.",
+            "critical_problem": "Дата события указана неверно.",
             "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cvwyyge52j8wo-52f8364c063d",
-            "original_url_identity": "bbc.com/news/articles/cvwyyge52j8wo",
-            "original_html": "• National Rail: пассажиры на поездах TransPennine Express столкнутся с серьёзными сбоями в движении в канун Рождества из-за забастовки, с ограниченным количеством поездов и без замещающих автобусов. <a href=\"https://bbc.co.uk/news/articles/cvwyyge52j8wo\">BBC Manchester</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "weekend_activities-03",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+            "original_html": "• 27 декабря — автомобильная барахолка в Burnage RFC. Вход свободный, подходит для семей. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "replacement_fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_removal",
+        "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 12,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::correct manchester united's league position.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Correct Manchester United's league position.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Inaccurate information about Manchester United's position.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-window-35083299-025fd0920f3d",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-window-35083299",
-            "original_html": "• Манчестер Юнайтед находится на дне таблицы Премьер-лиги в Рождество и готовится к важному трансферному окну в январе. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-window-35083299\">MEN Manchester United</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 15,
+            "line_index": 20,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -620,33 +433,33 @@
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::add lead event for the weekend.",
+        "group_key": "городской радар::исправление даты основания клуба на 2022 год.",
         "actions": [
           {
-            "line_index": 18,
-            "section": "Выходные в GM",
+            "line_index": 21,
+            "section": "Городской радар",
             "requested_action": "patch",
-            "reason": "Add lead event for the weekend.",
-            "risk": "product",
+            "reason": "Исправление даты основания клуба на 2022 год.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Missing lead event for the weekend.",
+            "critical_problem": "Неправильная дата основания клуба.",
             "completeness_concept": "",
-            "outcome": "unresolved",
-            "method": "",
-            "plan_slot_id": "",
-            "candidate_fingerprint": "",
-            "original_url_identity": "",
-            "original_html": "<i>Фестивали и специальные события</i>",
-            "model_replacement_rejected": "fact_lock: 25, 27 декабря",
-            "post_check_passed": false
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "city_watch-01",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cwkggnznmd3no-8cca7fe489c9",
+            "original_url_identity": "bbc.com/news/articles/cwkggnznmd3no",
+            "original_html": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере четыре года назад, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб, запущенный в 2022 году, предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения. <a href=\"https://bbc.co.uk/news/articles/cwkggnznmd3no\">BBC Manchester</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
           }
         ],
-        "outcome": "unresolved",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 18,
-            "passed": false,
-            "detail": "final line missing"
+            "line_index": 21,
+            "passed": true,
+            "detail": "existing fact verified"
           }
         ],
         "known_factual_error": true
@@ -659,14 +472,14 @@
       "empty_or_not_better": 0,
       "skipped": 0
     },
-    "enrich_improved": 7,
-    "false_positive_existing_fact": 2,
-    "no_eligible_backup": 2,
+    "enrich_improved": 5,
+    "false_positive_existing_fact": 3,
+    "no_eligible_backup": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 28,
-      "matched_lines": 28,
-      "applicable_lines": 4,
+      "checked_lines": 26,
+      "matched_lines": 26,
+      "applicable_lines": 1,
       "unmatched_lines": 2,
       "critical_omission_count": 0,
       "critical_omissions": [],
@@ -678,149 +491,102 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 30,
-      "resolved_in_place": 30,
+      "checked_lines": 28,
+      "resolved_in_place": 28,
       "unresolved": 0,
       "findings": []
     },
-    "status": "unresolved"
+    "status": "resolved"
   },
-  "notes": "Строка соответствует всем требованиям: география, факты и юридическая точность соблюдены.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в описании инцидента с кражей кроликов.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в строке 17: Почеттино тренируе",
+  "notes": "Строка соответствует требованиям: событие в GM, актуально для сегодняшнего дня, информация о происшествии полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Проверьте дату получения статуса города Salford, чтобы избежать фактической ошибки.; Строка о закрытии трамвайных линий содержит устаревшую и",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 5,
+        "line_index": 4,
         "section": "Свежие новости",
-        "problem": "Текст утверждает, что подозреваемая сбила владельца автомобиля, что не соответствует источнику.",
+        "problem": "Некорректное указание даты получения статуса города Salford.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 14,
+        "line_index": 8,
         "section": "Общественный транспорт сегодня",
         "problem": "Дата события в прошлом, не актуально для текущего выпуска.",
         "risk": "date",
         "suggested_action": "strip"
       },
       {
-        "line_index": 17,
-        "section": "Футбол",
-        "problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 26,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно. В карточке указано 27 декабря, но в источнике дата начала 10 мая 2027 года.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "problem": "Missing critical news item.",
-        "risk": "product",
-        "suggested_action": "repair"
-      },
-      {
         "line_index": 12,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Outdated information about Metrolink closure.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 15,
         "section": "Футбол",
-        "problem": "Inaccurate information about Manchester United's position.",
+        "problem": "Неверная информация о тренере Манчестер Юнайтед.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 18,
+        "line_index": 20,
         "section": "Выходные в GM",
-        "problem": "Missing lead event for the weekend.",
-        "risk": "product",
+        "problem": "Дата события указана неверно.",
+        "risk": "date",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 21,
+        "section": "Городской радар",
+        "problem": "Неправильная дата основания клуба.",
+        "risk": "factual",
         "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 5,
+        "line_index": 4,
         "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Полиция ищет женщину, которая может помочь в расследовании кражи нескольких кроликов с адреса на улице Чапман в Манчестере. По данным правоохранителей, подозреваемая пришла за кроликами после просмотра объявления на Facebook Marketplace, но уехала, не оплатив покупку.",
-        "reason": "Утверждение о сбитии владельца автомобиля не подтверждается источником.",
+        "replacement_text": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе.",
+        "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
         "risk": "factual"
       },
       {
-        "line_index": 14,
+        "line_index": 8,
         "section": "Общественный транспорт сегодня",
         "action": "strip",
-        "reason": "Информация о закрытии трамвайных линий устарела, так как указанные даты уже прошли.",
+        "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
         "risk": "date"
-      },
-      {
-        "line_index": 17,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Маурисио Почеттино столкнулся с трудностями на своем посту в Челси, где он начал работать в ноябре.",
-        "reason": "Маурисио Почеттино является тренером Челси, а не Манчестер Юнайтед.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 26,
-        "section": "Выходные в GM",
-        "action": "patch",
-        "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
-        "reason": "Дата события в карточке не соответствует дате в источнике.",
-        "risk": "date"
-      },
-      {
-        "line_index": 3,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• В Рочдейле завершилась кампания «Белая лента» 2026 года, которая длилась 16 дней и включала множество мероприятий, направленных на борьбу с насилием в отношении женщин.",
-        "reason": "Ensure coverage of significant local campaign.",
-        "risk": "product"
       },
       {
         "line_index": 12,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "replacement_text": "",
-        "reason": "Remove outdated Metrolink closure information.",
-        "risk": "date"
-      },
-      {
-        "line_index": 15,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Манчестер Юнайтед находится в середине таблицы Премьер-лиги в Рождество и готовится к важному трансферному окну в январе.",
-        "reason": "Correct Manchester United's league position.",
+        "replacement_text": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице.",
+        "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
         "risk": "factual"
       },
       {
-        "line_index": 18,
+        "line_index": 20,
         "section": "Выходные в GM",
+        "action": "strip",
+        "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
+        "risk": "date"
+      },
+      {
+        "line_index": 21,
+        "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• В Манчестере пройдет рождественский фестиваль с 25 по 27 декабря, включающий концерты, ярмарки и семейные развлечения.",
-        "reason": "Add lead event for the weekend.",
-        "risk": "product"
+        "replacement_text": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере в 2022 году, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения.",
+        "reason": "Исправление даты основания клуба на 2022 год.",
+        "risk": "factual"
       }
     ],
     "warnings": [
-      "Missing 'Что важно сегодня' section, which is critical for daily briefing.",
-      "Low coverage in 'Городской радар', below emergency floor."
+      "judge reduce failed: parse_failed no parseable JSON"
     ],
-    "notes": "Строка соответствует всем требованиям: география, факты и юридическая точность соблюдены.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлена ошибка в описании инцидента с кражей кроликов.; Строка о закрытии трамвайных линий содержит устаревшую информацию.; Ошибка в строке 17: Почеттино тренируе",
+    "notes": "Строка соответствует требованиям: событие в GM, актуально для сегодняшнего дня, информация о происшествии полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Проверьте дату получения статуса города Salford, чтобы избежать фактической ошибки.; Строка о закрытии трамвайных линий содержит устаревшую и",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "ok",
-      "chunk_count": 8,
+      "status": "partial",
+      "chunk_count": 10,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -838,8 +604,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2645,
-          "duration_seconds": 1.248
+          "estimated_tokens": 2676,
+          "duration_seconds": 1.416
         },
         {
           "chunk_id": "chunk-02",
@@ -856,15 +622,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2444,
-          "duration_seconds": 1.191
+          "estimated_tokens": 2487,
+          "duration_seconds": 0.98
         },
         {
           "chunk_id": "chunk-03",
           "status": "ok",
           "line_range": [
             3,
-            11
+            4
           ],
           "sections": [
             "Свежие новости"
@@ -874,15 +640,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7112,
-          "duration_seconds": 2.33
+          "estimated_tokens": 3186,
+          "duration_seconds": 1.965
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
-            12,
-            14
+            5,
+            8
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -892,15 +658,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3711,
-          "duration_seconds": 1.607
+          "estimated_tokens": 4023,
+          "duration_seconds": 1.373
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            15,
-            17
+            9,
+            9
+          ],
+          "sections": [
+            "Что важно сегодня"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2682,
+          "duration_seconds": 0.955
+        },
+        {
+          "chunk_id": "chunk-06",
+          "status": "ok",
+          "line_range": [
+            10,
+            12
           ],
           "sections": [
             "Футбол"
@@ -910,15 +694,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3638,
-          "duration_seconds": 1.865
+          "estimated_tokens": 3838,
+          "duration_seconds": 1.787
         },
         {
-          "chunk_id": "chunk-06",
+          "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            18,
-            26
+            13,
+            20
           ],
           "sections": [
             "Выходные в GM"
@@ -928,33 +712,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6745,
-          "duration_seconds": 1.945
+          "estimated_tokens": 6124,
+          "duration_seconds": 1.675
         },
         {
-          "chunk_id": "chunk-07",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            27,
-            30
+            21,
+            24
           ],
           "sections": [
             "Городской радар"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 4144,
+          "duration_seconds": 20.191
+        },
+        {
+          "chunk_id": "chunk-09",
+          "status": "ok",
+          "line_range": [
+            25,
+            27
+          ],
+          "sections": [
+            "Дальние анонсы"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4246,
-          "duration_seconds": 13.076
+          "estimated_tokens": 3901,
+          "duration_seconds": 8.761
         },
         {
-          "chunk_id": "chunk-08",
+          "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            31,
-            32
+            28,
+            29
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -964,22 +766,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3244,
-          "duration_seconds": 3.362
+          "estimated_tokens": 3157,
+          "duration_seconds": 1.329
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "ok",
+        "status": "parse_failed",
         "line_range": [],
         "sections": [],
-        "decision": "repair_required",
-        "critical_error_count": 4,
-        "action_count": 4,
-        "warning_count": 2,
-        "error": "",
-        "estimated_tokens": 9174,
-        "duration_seconds": 23.302
+        "decision": "",
+        "critical_error_count": 0,
+        "action_count": 0,
+        "warning_count": 0,
+        "error": "no parseable JSON",
+        "estimated_tokens": 8352,
+        "duration_seconds": 20.948
       },
       "max_workers": 3,
       "chunk_line_target": 12,
