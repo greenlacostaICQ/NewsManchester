@@ -1,98 +1,115 @@
 {
-  "status": "partial",
+  "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 2 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair left 1 known factual operation(s) unresolved; delivery continues as degraded",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-26",
-  "pipeline_run_id": "20261226T080159+0000",
-  "digest_sha256": "a3c8599f598ff8a7aac4b53adce8f882f89b96050d731316771bc96a5b7f27e6",
-  "duration_seconds": 47.881,
+  "run_date_london": "2026-12-27",
+  "pipeline_run_id": "20261227T080153+0000",
+  "digest_sha256": "8b8fc3190985afddac52b47cbc65dbffcea928ec37bcb91517d4193037223cd9",
+  "duration_seconds": 43.442,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 4,
-      "section": "Свежие новости",
-      "problem": "Некорректное указание даты получения статуса города Salford.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 8,
+      "line_index": 14,
       "section": "Общественный транспорт сегодня",
-      "problem": "Дата события в прошлом, не актуально для текущего выпуска.",
+      "problem": "Дата события в прошлом, не актуальна для сегодняшнего выпуска.",
       "risk": "date",
       "suggested_action": "strip"
     },
     {
-      "line_index": 12,
-      "section": "Футбол",
-      "problem": "Неверная информация о тренере Манчестер Юнайтед.",
-      "risk": "factual",
+      "line_index": 25,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно. Указана дата 27 декабря 2026 года, но в источнике указана дата начала 10 мая 2027 года.",
+      "risk": "date",
       "suggested_action": "repair"
     },
     {
-      "line_index": 20,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно.",
-      "risk": "date",
-      "suggested_action": "strip"
+      "line_index": 28,
+      "section": "Городской радар",
+      "problem": "Карл Кропли был обвинен в убийстве, но это не подтверждено в источнике.",
+      "risk": "legal",
+      "suggested_action": "repair"
     },
     {
-      "line_index": 21,
+      "line_index": 10,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата закрытия стенда S в Стокпорте не указана, что может ввести в заблуждение.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "problem": "Отсутствует описание фестивалей и специальных событий.",
+      "risk": "product",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 28,
       "section": "Городской радар",
-      "problem": "Неправильная дата основания клуба.",
-      "risk": "factual",
+      "problem": "Упоминание обвинения в убийстве без указания статуса дела.",
+      "risk": "sensitive",
       "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 4,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе.",
-      "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 8,
+      "line_index": 14,
       "section": "Общественный транспорт сегодня",
       "action": "strip",
-      "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
+      "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
       "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 12,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице.",
-      "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 20,
+      "line_index": 25,
       "section": "Выходные в GM",
       "action": "strip",
-      "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
+      "reason": "Дата события не соответствует информации из источника, что может ввести читателей в заблуждение.",
       "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 21,
+      "line_index": 28,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере в 2022 году, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения.",
-      "reason": "Исправление даты основания клуба на 2022 год.",
-      "risk": "factual"
+      "replacement_text": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был арестован по подозрению в ее убийстве.",
+      "reason": "Уточнение статуса Карла Кропли как арестованного по подозрению, а не обвиняемого.",
+      "risk": "legal"
+    },
+    {
+      "line_index": 10,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Автобусы: на автовокзале Стокпорт закрыт стенд S до 27 декабря; некоторые школьные автобусные маршруты будут использовать альтернативный стенд.",
+      "reason": "Уточнение даты закрытия стенда для ясности.",
+      "risk": "date"
+    },
+    {
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "action": "patch",
+      "replacement_text": "Фестивали и специальные события: подробности отсутствуют, проверьте местные афиши.",
+      "reason": "Добавление информации для полноты раздела.",
+      "risk": "product"
+    },
+    {
+      "line_index": 28,
+      "section": "Городской радар",
+      "action": "patch",
+      "replacement_text": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь. Карл Кропли был арестован по подозрению в убийстве.",
+      "reason": "Уточнение статуса дела для корректности.",
+      "risk": "sensitive"
     }
   ],
   "warnings": [
-    "judge reduce failed: parse_failed no parseable JSON"
+    "Блок 'Свежие новости' содержит только 7 строк, что ниже минимального требования в 6 строк. Это может повлиять на полноту выпуска.",
+    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+    "Отсутствие блока 'Русскоязычные концерты и стендап UK' может снизить интерес для русскоязычной аудитории."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -100,21 +117,19 @@
     "input_section_counts_before_judge": {
       "Главная история дня": 1,
       "Погода": 1,
-      "Свежие новости": 2,
-      "Общественный транспорт сегодня": 4,
-      "Что важно сегодня": 1,
+      "Свежие новости": 7,
+      "Общественный транспорт сегодня": 5,
       "Футбол": 3,
       "Выходные в GM": 6,
-      "Городской радар": 4,
-      "Дальние анонсы": 3,
+      "Городской радар": 5,
       "Билеты / Ticket Radar": 2
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
-      "Свежие новости": 2,
+      "Что важно сегодня": 0,
+      "Свежие новости": 7,
       "Главная история дня": 1,
-      "Городской радар": 4,
+      "Городской радар": 5,
       "Выходные в GM": 6,
       "Билеты / Ticket Radar": 2,
       "Русскоязычные концерты и стендап UK": 0,
@@ -123,10 +138,10 @@
       "Футбол": 3
     },
     "ticket_items": 2,
-    "core_items": 18,
+    "core_items": 23,
     "writer_quality_counts": {
-      "included_candidates": 27,
-      "rendered_candidates": 27,
+      "included_candidates": 30,
+      "rendered_candidates": 30,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -137,29 +152,27 @@
       "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 93,
+      "ok": 94,
       "partial": 2,
       "stale": 16,
-      "empty": 14,
+      "empty": 13,
       "failed": 5,
-      "zero_yield": 78,
+      "zero_yield": 80,
       "no_contribution_breakdown": {
         "fetch_failed": 5,
-        "all_rejected": 78,
+        "all_rejected": 80,
         "idle_no_items": 29
       },
       "zero_contribution_by_stage": {
         "written": 44,
         "parsed": 29,
-        "selected": 34,
+        "selected": 36,
         "fetched": 5
       },
       "weekend_source_coverage_incidents": 56
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
-      "Свежие новости: 2 item(s), emergency floor 6",
-      "Городской радар: 4 item(s), emergency floor 5",
+      "Что важно сегодня: 0 item(s), emergency floor 3",
       "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
       "Business/tech события для тебя: 0 item(s), emergency floor 1",
@@ -167,17 +180,21 @@
     ]
   },
   "deterministic_post_check": {
-    "errors": [],
-    "warnings": [
-      "patch for line 4 has unchecked number/date token(s): 1925, 1926, 21"
+    "errors": [
+      "patch for line 18 does not start with bullet"
     ],
-    "can_apply_actions": true,
-    "action_count": 5
+    "warnings": [
+      "patch for line 28 has unchecked number/date token(s): 24",
+      "multiple actions target line 28",
+      "patch for line 28 has unchecked number/date token(s): 24"
+    ],
+    "can_apply_actions": false,
+    "action_count": 6
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 27,
-    "matched_lines": 27,
+    "checked_lines": 30,
+    "matched_lines": 30,
     "applicable_lines": 1,
     "unmatched_lines": 2,
     "critical_omission_count": 0,
@@ -191,55 +208,39 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 5,
-    "attempted": 3,
-    "applied": 2,
-    "model_patch_applied": 0,
+    "requested": 6,
+    "attempted": 5,
+    "applied": 5,
+    "model_patch_applied": 2,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 1,
-    "stripped": 1,
-    "unresolved": 0,
-    "blocking_unresolved": 0,
+    "reserve_replacement_used": 0,
+    "stripped": 3,
+    "unresolved": 1,
+    "blocking_unresolved": 1,
     "resolved": 5,
-    "resolved_in_place": 3,
-    "resolved_by_replacement": 1,
-    "resolved_by_removal": 1,
-    "fact_lock_rejected": 0,
+    "resolved_in_place": 2,
+    "resolved_by_replacement": 0,
+    "resolved_by_removal": 3,
+    "fact_lock_rejected": 1,
     "enrich_attempted": 5,
-    "post_check_errors": [],
+    "post_check_errors": [
+      "patch for line 18 does not start with bullet"
+    ],
     "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 4,
-        "section": "Свежие новости",
-        "requested_action": "patch",
-        "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Некорректное указание даты получения статуса города Salford.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "last_24h-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-first-man-put-salford-city-35103889-28ed31702c4c",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889",
-        "original_html": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889\">MEN</a>",
-        "verification": "judge correction matches the existing visible facts",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 8,
+        "line_index": 14,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
+        "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата события в прошлом, не актуально для текущего выпуска.",
+        "critical_problem": "Дата события в прошлом, не актуальна для сегодняшнего выпуска.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-04",
+        "plan_slot_id": "transport-05",
         "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
         "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
         "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -248,108 +249,121 @@
         "post_check_passed": true
       },
       {
-        "line_index": 12,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Неверная информация о тренере Манчестер Юнайтед.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-signing-35084334-966078b33cd4",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334",
-        "original_html": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда под руководством Маурисио Почеттино нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334\">MEN Manchester United</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 20,
+        "line_index": 25,
         "section": "Выходные в GM",
         "requested_action": "strip",
-        "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
+        "reason": "Дата события не соответствует информации из источника, что может ввести читателей в заблуждение.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата события указана неверно.",
+        "critical_problem": "Дата события указана неверно. Указана дата 27 декабря 2026 года, но в источнике указана дата начала 10 мая 2027 года.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
         "plan_slot_id": "weekend_activities-03",
         "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
         "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-        "original_html": "• 27 декабря — автомобильная барахолка в Burnage RFC. Вход свободный, подходит для семей. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-        "replacement_fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
+        "original_html": "• 27 декабря — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "reserve_rejections": [
+          {
+            "fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
+            "errors": [
+              "structured event date is not rendered correctly"
+            ]
+          }
+        ],
+        "backup_outcome": "backup_chain_exhausted",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 21,
+        "line_index": 28,
         "section": "Городской радар",
         "requested_action": "patch",
-        "reason": "Исправление даты основания клуба на 2022 год.",
-        "risk": "factual",
+        "reason": "Уточнение статуса Карла Кропли как арестованного по подозрению, а не обвиняемого.",
+        "risk": "legal",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "city_watch-03",
+        "candidate_fingerprint": "url-aboutmanchester-co-uk-woman-in-bolton-murder-investigation-named-as-tributes-paid-21431460d929",
+        "original_url_identity": "aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid",
+        "original_html": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был обвинен в ее убийстве. <a href=\"https://aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid\">About Manchester News</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 10,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Уточнение даты закрытия стенда для ясности.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Неправильная дата основания клуба.",
+        "critical_problem": "Дата закрытия стенда S в Стокпорте не указана, что может ввести в заблуждение.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-01",
+        "candidate_fingerprint": "url-tfgm-com-travel-updates-travel-alerts-stockport-interchange-stand-closure-b2191f3908df",
+        "original_url_identity": "tfgm.com/travel-updates/travel-alerts/stockport-interchange-stand-closure",
+        "original_html": "• Автобусы: на автовокзале Стокпорт закрыт стенд S; некоторые школьные автобусные маршруты будут использовать альтернативный стенд. <a href=\"https://tfgm.com/travel-updates/travel-alerts/stockport-interchange-stand-closure\">TfGM</a>",
+        "model_replacement_rejected": "fact_lock: 27 декабря",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Добавление информации для полноты раздела.",
+        "risk": "product",
+        "critical_error": true,
+        "critical_problem": "Отсутствует описание фестивалей и специальных событий.",
+        "completeness_concept": "",
+        "outcome": "unresolved",
+        "method": "model_patch",
+        "plan_slot_id": "",
+        "candidate_fingerprint": "",
+        "original_url_identity": "",
+        "original_html": "<i>Фестивали и специальные события</i>",
+        "post_check_passed": false
+      },
+      {
+        "line_index": 28,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Уточнение статуса дела для корректности.",
+        "risk": "sensitive",
+        "critical_error": true,
+        "critical_problem": "Карл Кропли был обвинен в убийстве, но это не подтверждено в источнике.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "verified_existing_fact",
-        "plan_slot_id": "city_watch-01",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cwkggnznmd3no-8cca7fe489c9",
-        "original_url_identity": "bbc.com/news/articles/cwkggnznmd3no",
-        "original_html": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере четыре года назад, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб, запущенный в 2022 году, предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения. <a href=\"https://bbc.co.uk/news/articles/cwkggnznmd3no\">BBC Manchester</a>",
+        "plan_slot_id": "city_watch-03",
+        "candidate_fingerprint": "url-aboutmanchester-co-uk-woman-in-bolton-murder-investigation-named-as-tributes-paid-21431460d929",
+        "original_url_identity": "aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid",
+        "original_html": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был обвинен в ее убийстве. <a href=\"https://aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid\">About Manchester News</a>",
         "verification": "structured fact already rendered correctly",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::указанная дата получения статуса города salford должна быть проверена и исправлена.",
+        "group_key": "общественный транспорт сегодня::событие завершилось в прошлом и не имеет отношения к текущей дате.",
         "actions": [
           {
-            "line_index": 4,
-            "section": "Свежие новости",
-            "requested_action": "patch",
-            "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Некорректное указание даты получения статуса города Salford.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "last_24h-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-first-man-put-salford-city-35103889-28ed31702c4c",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889",
-            "original_html": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/first-man-put-salford-city-35103889\">MEN</a>",
-            "verification": "judge correction matches the existing visible facts",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 4,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::событие завершилось в прошлом, не имеет отношения к текущей дате.",
-        "actions": [
-          {
-            "line_index": 8,
+            "line_index": 14,
             "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
+            "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события в прошлом, не актуально для текущего выпуска.",
+            "critical_problem": "Дата события в прошлом, не актуальна для сегодняшнего выпуска.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-04",
+            "plan_slot_id": "transport-05",
             "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
             "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
             "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -361,7 +375,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 8,
+            "line_index": 14,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -369,87 +383,160 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::неверная информация о тренере манчестер юнайтед. маурисио почеттино не является тренером команды.",
+        "group_key": "выходные в gm::дата события не соответствует информации из источника, что может ввести читателей в заблуждение.",
         "actions": [
           {
-            "line_index": 12,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
-            "risk": "factual",
+            "line_index": 25,
+            "section": "Выходные в GM",
+            "requested_action": "strip",
+            "reason": "Дата события не соответствует информации из источника, что может ввести читателей в заблуждение.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "Неверная информация о тренере Манчестер Юнайтед.",
+            "critical_problem": "Дата события указана неверно. Указана дата 27 декабря 2026 года, но в источнике указана дата начала 10 мая 2027 года.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "weekend_activities-03",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+            "original_html": "• 27 декабря — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "reserve_rejections": [
+              {
+                "fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
+                "errors": [
+                  "structured event date is not rendered correctly"
+                ]
+              }
+            ],
+            "backup_outcome": "backup_chain_exhausted",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 25,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::уточнение статуса карла кропли как арестованного по подозрению, а не обвиняемого.",
+        "actions": [
+          {
+            "line_index": 28,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Уточнение статуса Карла Кропли как арестованного по подозрению, а не обвиняемого.",
+            "risk": "legal",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-transfer-news-manchester-united-january-transfer-signing-35084334-966078b33cd4",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334",
-            "original_html": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда под руководством Маурисио Почеттино нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице. <a href=\"https://manchestereveningnews.co.uk/sport/football/transfer-news/manchester-united-january-transfer-signing-35084334\">MEN Manchester United</a>",
-            "verification": "structured fact already rendered correctly",
+            "method": "model_patch",
+            "plan_slot_id": "city_watch-03",
+            "candidate_fingerprint": "url-aboutmanchester-co-uk-woman-in-bolton-murder-investigation-named-as-tributes-paid-21431460d929",
+            "original_url_identity": "aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid",
+            "original_html": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был обвинен в ее убийстве. <a href=\"https://aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid\">About Manchester News</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 12,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
-        "actions": [
-          {
-            "line_index": 20,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана неверно.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "weekend_activities-03",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-            "original_html": "• 27 декабря — автомобильная барахолка в Burnage RFC. Вход свободный, подходит для семей. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-            "replacement_fingerprint": "event-id-skiddle-com-d7d5e21773d2-7cde1fc84435",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_replacement",
-        "post_checks": [
-          {
-            "line_index": 20,
+            "line_index": 28,
             "passed": true,
             "detail": "post-check passed"
           }
         ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "общественный транспорт сегодня::уточнение даты закрытия стенда для ясности.",
+        "actions": [
+          {
+            "line_index": 10,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Уточнение даты закрытия стенда для ясности.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата закрытия стенда S в Стокпорте не указана, что может ввести в заблуждение.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-01",
+            "candidate_fingerprint": "url-tfgm-com-travel-updates-travel-alerts-stockport-interchange-stand-closure-b2191f3908df",
+            "original_url_identity": "tfgm.com/travel-updates/travel-alerts/stockport-interchange-stand-closure",
+            "original_html": "• Автобусы: на автовокзале Стокпорт закрыт стенд S; некоторые школьные автобусные маршруты будут использовать альтернативный стенд. <a href=\"https://tfgm.com/travel-updates/travel-alerts/stockport-interchange-stand-closure\">TfGM</a>",
+            "model_replacement_rejected": "fact_lock: 27 декабря",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 10,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          }
+        ],
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::исправление даты основания клуба на 2022 год.",
+        "group_key": "выходные в gm::добавление информации для полноты раздела.",
         "actions": [
           {
-            "line_index": 21,
+            "line_index": 18,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Добавление информации для полноты раздела.",
+            "risk": "product",
+            "critical_error": true,
+            "critical_problem": "Отсутствует описание фестивалей и специальных событий.",
+            "completeness_concept": "",
+            "outcome": "unresolved",
+            "method": "model_patch",
+            "plan_slot_id": "",
+            "candidate_fingerprint": "",
+            "original_url_identity": "",
+            "original_html": "<i>Фестивали и специальные события</i>",
+            "post_check_passed": false
+          }
+        ],
+        "outcome": "unresolved",
+        "post_checks": [
+          {
+            "line_index": 18,
+            "passed": false,
+            "detail": "final line missing"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::уточнение статуса дела для корректности.",
+        "actions": [
+          {
+            "line_index": 28,
             "section": "Городской радар",
             "requested_action": "patch",
-            "reason": "Исправление даты основания клуба на 2022 год.",
-            "risk": "factual",
+            "reason": "Уточнение статуса дела для корректности.",
+            "risk": "sensitive",
             "critical_error": true,
-            "critical_problem": "Неправильная дата основания клуба.",
+            "critical_problem": "Карл Кропли был обвинен в убийстве, но это не подтверждено в источнике.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "verified_existing_fact",
-            "plan_slot_id": "city_watch-01",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cwkggnznmd3no-8cca7fe489c9",
-            "original_url_identity": "bbc.com/news/articles/cwkggnznmd3no",
-            "original_html": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере четыре года назад, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб, запущенный в 2022 году, предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения. <a href=\"https://bbc.co.uk/news/articles/cwkggnznmd3no\">BBC Manchester</a>",
+            "plan_slot_id": "city_watch-03",
+            "candidate_fingerprint": "url-aboutmanchester-co-uk-woman-in-bolton-murder-investigation-named-as-tributes-paid-21431460d929",
+            "original_url_identity": "aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid",
+            "original_html": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был обвинен в ее убийстве. <a href=\"https://aboutmanchester.co.uk/woman-in-bolton-murder-investigation-named-as-tributes-paid\">About Manchester News</a>",
             "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
@@ -457,7 +544,7 @@
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 21,
+            "line_index": 28,
             "passed": true,
             "detail": "existing fact verified"
           }
@@ -470,15 +557,28 @@
       "improved": 0,
       "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 0
+      "skipped": 1,
+      "reports": [
+        {
+          "fingerprint": "url-tfgm-com-travel-updates-travel-alerts-stockport-interchange-stand-closure-b2191f3908df",
+          "title": "Stockport Interchange - Stand Closure",
+          "status": "skipped",
+          "reason": "tfgm_ephemeral_alert",
+          "url": "https://tfgm.com/travel-updates/travel-alerts/stockport-interchange-stand-closure",
+          "candidate_evidence_chars": 469
+        }
+      ]
     },
     "enrich_improved": 5,
-    "false_positive_existing_fact": 3,
-    "no_eligible_backup": 1,
+    "no_eligible_backup": 2,
+    "reserve_post_check_rejected": 1,
+    "backup_chain_exhausted": 1,
+    "deterministic_rewrite_rejected": 1,
+    "false_positive_existing_fact": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 26,
-      "matched_lines": 26,
+      "checked_lines": 27,
+      "matched_lines": 27,
       "applicable_lines": 1,
       "unmatched_lines": 2,
       "critical_omission_count": 0,
@@ -491,102 +591,119 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 28,
-      "resolved_in_place": 28,
+      "checked_lines": 29,
+      "resolved_in_place": 29,
       "unresolved": 0,
       "findings": []
     },
-    "status": "resolved"
+    "status": "unresolved"
   },
-  "notes": "Строка соответствует требованиям: событие в GM, актуально для сегодняшнего дня, информация о происшествии полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Проверьте дату получения статуса города Salford, чтобы избежать фактической ошибки.; Строка о закрытии трамвайных линий содержит устаревшую и",
+  "notes": "Строка соответствует всем требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует источнику и географическому охвату.; Блок 'Свежие новости' почти соответствует требованиям, но минимальное количество строк не достигнуто.; Строка о закрытии трамвайных линий содержит устаревшую информацию",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 4,
-        "section": "Свежие новости",
-        "problem": "Некорректное указание даты получения статуса города Salford.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 8,
+        "line_index": 14,
         "section": "Общественный транспорт сегодня",
-        "problem": "Дата события в прошлом, не актуально для текущего выпуска.",
+        "problem": "Дата события в прошлом, не актуальна для сегодняшнего выпуска.",
         "risk": "date",
         "suggested_action": "strip"
       },
       {
-        "line_index": 12,
-        "section": "Футбол",
-        "problem": "Неверная информация о тренере Манчестер Юнайтед.",
-        "risk": "factual",
+        "line_index": 25,
+        "section": "Выходные в GM",
+        "problem": "Дата события указана неверно. Указана дата 27 декабря 2026 года, но в источнике указана дата начала 10 мая 2027 года.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
-        "line_index": 20,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно.",
-        "risk": "date",
-        "suggested_action": "strip"
+        "line_index": 28,
+        "section": "Городской радар",
+        "problem": "Карл Кропли был обвинен в убийстве, но это не подтверждено в источнике.",
+        "risk": "legal",
+        "suggested_action": "repair"
       },
       {
-        "line_index": 21,
+        "line_index": 10,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата закрытия стенда S в Стокпорте не указана, что может ввести в заблуждение.",
+        "risk": "date",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "problem": "Отсутствует описание фестивалей и специальных событий.",
+        "risk": "product",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 28,
         "section": "Городской радар",
-        "problem": "Неправильная дата основания клуба.",
-        "risk": "factual",
+        "problem": "Упоминание обвинения в убийстве без указания статуса дела.",
+        "risk": "sensitive",
         "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 4,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• В этом месяце в Висте на кладбище был торжественно открыт обновлённый памятник Самуэлю Делвесу, первому мэру Salford, который сыграл ключевую роль в получении городом статуса. Делвес, занимавший пост мэра с 1925 по 1926 год, обеспечил Salford статус города по королевскому указу 21 апреля 1926 года, а также основал детский лагерь, который продолжает предоставлять возможность детям из неблагополучных районов проводить время на природе.",
-        "reason": "Указанная дата получения статуса города Salford должна быть проверена и исправлена.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 8,
+        "line_index": 14,
         "section": "Общественный транспорт сегодня",
         "action": "strip",
-        "reason": "Событие завершилось в прошлом, не имеет отношения к текущей дате.",
+        "reason": "Событие завершилось в прошлом и не имеет отношения к текущей дате.",
         "risk": "date"
       },
       {
-        "line_index": 12,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Манчестер Юнайтед готовится к открытию январского трансферного окна, которое начнётся на следующей неделе. Команда нуждается в значительных вложениях, чтобы улучшить состав и избежать вылета из Премьер-лиги. После неудачных матчей против Ливерпуля и Брентфорда, клуб должен действовать быстро, чтобы укрепить защиту и подняться в таблице.",
-        "reason": "Неверная информация о тренере Манчестер Юнайтед. Маурисио Почеттино не является тренером команды.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 20,
+        "line_index": 25,
         "section": "Выходные в GM",
         "action": "strip",
-        "reason": "Дата события указана как 27 декабря, но фактически оно проходит с 10 мая по 30 августа.",
+        "reason": "Дата события не соответствует информации из источника, что может ввести читателей в заблуждение.",
         "risk": "date"
       },
       {
-        "line_index": 21,
+        "line_index": 28,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Клэр Бакл, параатлет с церебральным параличом, основала клуб фрейм-раннинга в Манчестере в 2022 году, чтобы дать людям возможность испытать \"чувство бега\", которого они никогда не имели. Клуб предлагает трехколесные рамы для поддержки во время занятий спортом, что позволяет людям с нарушениями координации, таким как церебральный паралич, заниматься физической активностью и наслаждаться свободой движения.",
-        "reason": "Исправление даты основания клуба на 2022 год.",
-        "risk": "factual"
+        "replacement_text": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь, так как Карл Кропли был арестован по подозрению в ее убийстве.",
+        "reason": "Уточнение статуса Карла Кропли как арестованного по подозрению, а не обвиняемого.",
+        "risk": "legal"
+      },
+      {
+        "line_index": 10,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Автобусы: на автовокзале Стокпорт закрыт стенд S до 27 декабря; некоторые школьные автобусные маршруты будут использовать альтернативный стенд.",
+        "reason": "Уточнение даты закрытия стенда для ясности.",
+        "risk": "date"
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "action": "patch",
+        "replacement_text": "Фестивали и специальные события: подробности отсутствуют, проверьте местные афиши.",
+        "reason": "Добавление информации для полноты раздела.",
+        "risk": "product"
+      },
+      {
+        "line_index": 28,
+        "section": "Городской радар",
+        "action": "patch",
+        "replacement_text": "• 24 декабря 2026 года в Болтоне была найдена мертвой женщина по имени Руфь, ее семья выразила скорбь. Карл Кропли был арестован по подозрению в убийстве.",
+        "reason": "Уточнение статуса дела для корректности.",
+        "risk": "sensitive"
       }
     ],
     "warnings": [
-      "judge reduce failed: parse_failed no parseable JSON"
+      "Блок 'Свежие новости' содержит только 7 строк, что ниже минимального требования в 6 строк. Это может повлиять на полноту выпуска.",
+      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+      "Отсутствие блока 'Русскоязычные концерты и стендап UK' может снизить интерес для русскоязычной аудитории."
     ],
-    "notes": "Строка соответствует требованиям: событие в GM, актуально для сегодняшнего дня, информация о происшествии полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Проверьте дату получения статуса города Salford, чтобы избежать фактической ошибки.; Строка о закрытии трамвайных линий содержит устаревшую и",
+    "notes": "Строка соответствует всем требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует источнику и географическому охвату.; Блок 'Свежие новости' почти соответствует требованиям, но минимальное количество строк не достигнуто.; Строка о закрытии трамвайных линий содержит устаревшую информацию",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "partial",
-      "chunk_count": 10,
+      "status": "ok",
+      "chunk_count": 8,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -604,8 +721,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2676,
-          "duration_seconds": 1.416
+          "estimated_tokens": 2736,
+          "duration_seconds": 1.075
         },
         {
           "chunk_id": "chunk-02",
@@ -622,33 +739,33 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2487,
-          "duration_seconds": 0.98
+          "estimated_tokens": 2472,
+          "duration_seconds": 1.01
         },
         {
           "chunk_id": "chunk-03",
           "status": "ok",
           "line_range": [
             3,
-            4
+            9
           ],
           "sections": [
             "Свежие новости"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
+          "decision": "warn",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 1,
           "error": "",
-          "estimated_tokens": 3186,
-          "duration_seconds": 1.965
+          "estimated_tokens": 6144,
+          "duration_seconds": 1.327
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
-            5,
-            8
+            10,
+            14
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -658,51 +775,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4023,
-          "duration_seconds": 1.373
+          "estimated_tokens": 4522,
+          "duration_seconds": 2.076
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            9,
-            9
+            15,
+            17
           ],
           "sections": [
-            "Что важно сегодня"
+            "Футбол"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2682,
-          "duration_seconds": 0.955
+          "estimated_tokens": 3600,
+          "duration_seconds": 1.24
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            10,
-            12
-          ],
-          "sections": [
-            "Футбол"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3838,
-          "duration_seconds": 1.787
-        },
-        {
-          "chunk_id": "chunk-07",
-          "status": "ok",
-          "line_range": [
-            13,
-            20
+            18,
+            25
           ],
           "sections": [
             "Выходные в GM"
@@ -712,15 +811,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6124,
-          "duration_seconds": 1.675
+          "estimated_tokens": 6168,
+          "duration_seconds": 1.59
         },
         {
-          "chunk_id": "chunk-08",
+          "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            21,
-            24
+            26,
+            30
           ],
           "sections": [
             "Городской радар"
@@ -730,33 +829,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4144,
-          "duration_seconds": 20.191
+          "estimated_tokens": 4813,
+          "duration_seconds": 14.023
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            25,
-            27
-          ],
-          "sections": [
-            "Дальние анонсы"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3901,
-          "duration_seconds": 8.761
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
-            28,
-            29
+            31,
+            32
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -766,22 +847,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3157,
-          "duration_seconds": 1.329
+          "estimated_tokens": 3185,
+          "duration_seconds": 2.01
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "parse_failed",
+        "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "",
-        "critical_error_count": 0,
-        "action_count": 0,
-        "warning_count": 0,
-        "error": "no parseable JSON",
-        "estimated_tokens": 8352,
-        "duration_seconds": 20.948
+        "decision": "repair_required",
+        "critical_error_count": 3,
+        "action_count": 3,
+        "warning_count": 2,
+        "error": "",
+        "estimated_tokens": 9415,
+        "duration_seconds": 22.547
       },
       "max_workers": 3,
       "chunk_line_target": 12,
