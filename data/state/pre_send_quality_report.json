@@ -2,175 +2,143 @@
   "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 9 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 6 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-28",
-  "pipeline_run_id": "20261228T080157+0000",
-  "digest_sha256": "1027a4b51ebb4b915fc9d30d94612254e2eaa9ee044d6b5adf9e264e0ea8c4b9",
-  "duration_seconds": 29.971,
+  "run_date_london": "2026-12-29",
+  "pipeline_run_id": "20261229T080154+0000",
+  "digest_sha256": "b38062c8b2c4556840a62af46686347edca0d8511a3c0bf21cd2c696e8894f9e",
+  "duration_seconds": 38.316,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 6,
+      "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Неправильное указание места события.",
-      "risk": "geo",
+      "problem": "Непереведённое слово 'erected'.",
+      "risk": "translation",
       "suggested_action": "repair"
-    },
-    {
-      "line_index": 9,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 11,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 12,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-      "risk": "date",
-      "suggested_action": "strip"
     },
     {
       "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Событие уже завершилось и не актуально для текущей даты.",
+      "risk": "date",
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 17,
       "section": "Футбол",
-      "problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+      "problem": "Энцо Мареска не является менеджером Манчестер Сити.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 18,
+      "line_index": 19,
       "section": "Городской радар",
-      "problem": "Строка представляет гипотетический сценарий, который может быть воспринят как факт.",
+      "problem": "Текст утверждает, что более 20 миллионов фунтов стерлингов выиграли жители Greater Manchester, тогда как источник говорит о северо-западной Англии.",
       "risk": "factual",
       "suggested_action": "repair"
+    },
+    {
+      "line_index": 22,
+      "section": "IT и бизнес",
+      "problem": "Некорректное использование термина 'насильник' без уточнения статуса дела.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 23,
+      "section": "Дальние анонсы",
+      "problem": "Событие в Манчестере не соответствует географическому контракту 'Дальние анонсы', который требует события вне GM.",
+      "risk": "geo",
+      "suggested_action": "strip"
     },
     {
       "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Недостаточное количество новостей в разделе.",
-      "risk": "product",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 8,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Несоответствие информации о транспортных изменениях.",
+      "problem": "Дублирование информации о происшествии в Oldham.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 14,
-      "section": "Футбол",
-      "problem": "Проблема с фактической точностью информации о матче.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 16,
-      "section": "Городской радар",
-      "problem": "Проблема с фактической точностью информации о городских изменениях.",
+      "line_index": 4,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о происшествии в Oldham.",
       "risk": "factual",
       "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 6,
+      "line_index": 3,
       "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Полицейский из Большого Манчестера, PC Кристофер Махер, был оправдан по делу о ненадлежащем поведении после того, как ударил соседа Джека Смита в лицо во время ссоры на улице в Престоне, Ланкашир, 26 февраля 2024 года.",
-      "reason": "Престон находится в Ланкашире, а не в Большом Манчестере.",
-      "risk": "geo"
-    },
-    {
-      "line_index": 9,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "reason": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 11,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 12,
-      "section": "Общественный транспорт сегодня",
-      "action": "strip",
-      "reason": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-      "risk": "date",
-      "replacement_text": ""
+      "replacement_text": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также установлен синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты.",
+      "reason": "Исправление непереведённого слова 'erected'.",
+      "risk": "translation"
     },
     {
       "line_index": 15,
+      "section": "Общественный транспорт сегодня",
+      "action": "strip",
+      "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года уже не актуальна для текущей даты.",
+      "risk": "date",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 17,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Маурисио Почеттино хочет, чтобы Маркус Рэшфорд остался в Манчестер Юнайтед, несмотря на интерес со стороны Байерна. Почеттино тренирует Челси, а не Манчестер Юнайтед.",
-      "reason": "Маурисио Почеттино не является тренером Манчестер Юнайтед, он тренирует Челси.",
+      "replacement_text": "• Менеджер Манчестер Сити сталкивается с трудными решениями относительно позиции Джанлуиджи Доннаруммы в команде, но у него есть поддержка для принятия этих решений.",
+      "reason": "Энцо Мареска не является менеджером Манчестер Сити.",
       "risk": "factual"
     },
     {
-      "line_index": 18,
+      "line_index": 19,
       "section": "Городской радар",
       "action": "patch",
-      "replacement_text": "• Оба клуба Манчестера, Манчестер Сити и Манчестер Юнайтед, обсуждают гипотетическую возможность вылета из Премьер-лиги из-за финансовых проблем.",
-      "reason": "Уточнение, что это гипотетический сценарий, а не факт.",
+      "replacement_text": "• В 2026 году жители северо-западной Англии, включая Greater Manchester, выиграли более 20 миллионов фунтов стерлингов в лотерее Premium Bonds.",
+      "reason": "Уточнение географического охвата выигрышей в соответствии с источником.",
       "risk": "factual"
+    },
+    {
+      "line_index": 22,
+      "section": "IT и бизнес",
+      "action": "patch",
+      "replacement_text": "• Обзор резонансных судебных дел 2026 года, включая дело, связанное с преступником, избегавшим правосудия в районе Манчестерского аэропорта.",
+      "reason": "Уточнение статуса дела для избежания сенсационности и юридических рисков.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 23,
+      "section": "Дальние анонсы",
+      "action": "strip",
+      "reason": "Событие в Манчестере не соответствует географическому контракту 'Дальние анонсы', который требует события вне GM.",
+      "risk": "geo",
+      "replacement_text": ""
     },
     {
       "line_index": 3,
       "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• Добавьте больше новостей, чтобы соответствовать минимальному количеству.",
-      "reason": "Недостаточное количество новостей в разделе.",
-      "risk": "product"
+      "action": "strip",
+      "reason": "Дублирование информации о происшествии в Oldham.",
+      "risk": "factual",
+      "replacement_text": ""
     },
     {
-      "line_index": 8,
-      "section": "Общественный транспорт сегодня",
-      "action": "patch",
-      "replacement_text": "• Уточните информацию о транспортных изменениях.",
-      "reason": "Несоответствие информации о транспортных изменениях.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 14,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Уточните информацию о матче Манчестер Сити.",
-      "reason": "Проблема с фактической точностью информации о матче.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 16,
-      "section": "Городской радар",
-      "action": "patch",
-      "replacement_text": "• Уточните информацию о городских изменениях.",
-      "reason": "Проблема с фактической точностью информации о городских изменениях.",
-      "risk": "factual"
+      "line_index": 4,
+      "section": "Свежие новости",
+      "action": "keep",
+      "reason": "Оставить одну из строк о происшествии в Oldham для полноты информации.",
+      "risk": "factual",
+      "replacement_text": ""
     }
   ],
   "warnings": [
-    "Недостаточное количество новостей в разделе 'Свежие новости'.",
-    "Несоответствие информации о транспортных изменениях в разделе 'Общественный транспорт сегодня'.",
-    "Проблема с фактической точностью информации о матче в разделе 'Футбол'.",
-    "Проблема с фактической точностью информации о городских изменениях в разделе 'Городской радар'."
+    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+    "Недостаточное количество элементов в 'Городской радар' и 'Билеты / Ticket Radar'."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -178,30 +146,31 @@
     "input_section_counts_before_judge": {
       "Главная история дня": 1,
       "Погода": 1,
-      "Свежие новости": 5,
+      "Свежие новости": 8,
       "Общественный транспорт сегодня": 5,
-      "Что важно сегодня": 1,
-      "Футбол": 2,
-      "Городской радар": 5,
+      "Футбол": 3,
+      "Городской радар": 1,
+      "IT и бизнес": 3,
+      "Дальние анонсы": 1,
       "Билеты / Ticket Radar": 1
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
-      "Свежие новости": 5,
+      "Что важно сегодня": 0,
+      "Свежие новости": 8,
       "Главная история дня": 1,
-      "Городской радар": 5,
+      "Городской радар": 1,
       "Билеты / Ticket Radar": 1,
       "Русскоязычные концерты и стендап UK": 0,
       "Еда, открытия и рынки": 0,
       "Business/tech события для тебя": 0,
-      "Футбол": 2
+      "Футбол": 3
     },
     "ticket_items": 1,
-    "core_items": 15,
+    "core_items": 14,
     "writer_quality_counts": {
-      "included_candidates": 21,
-      "rendered_candidates": 21,
+      "included_candidates": 24,
+      "rendered_candidates": 24,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -212,28 +181,28 @@
       "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 99,
+      "ok": 97,
       "partial": 2,
-      "stale": 11,
+      "stale": 13,
       "empty": 12,
       "failed": 5,
-      "zero_yield": 88,
+      "zero_yield": 82,
       "no_contribution_breakdown": {
         "fetch_failed": 5,
-        "all_rejected": 88,
-        "idle_no_items": 25
+        "all_rejected": 82,
+        "idle_no_items": 28
       },
       "zero_contribution_by_stage": {
-        "written": 55,
-        "parsed": 25,
-        "selected": 33,
+        "written": 45,
+        "selected": 37,
+        "parsed": 28,
         "fetched": 5
       },
       "weekend_source_coverage_incidents": 61
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
-      "Свежие новости: 5 item(s), emergency floor 6",
+      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Городской радар: 1 item(s), emergency floor 5",
       "Билеты / Ticket Radar: 1 item(s), emergency floor 2",
       "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
@@ -244,15 +213,15 @@
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 6 has unchecked number/date token(s): 2024, 26"
+      "multiple actions target line 3"
     ],
     "can_apply_actions": true,
-    "action_count": 10
+    "action_count": 8
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 21,
-    "matched_lines": 21,
+    "checked_lines": 24,
+    "matched_lines": 24,
     "applicable_lines": 2,
     "unmatched_lines": 0,
     "critical_omission_count": 0,
@@ -266,64 +235,69 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 9,
-    "attempted": 9,
-    "applied": 9,
-    "model_patch_applied": 6,
+    "requested": 6,
+    "attempted": 6,
+    "applied": 6,
+    "model_patch_applied": 3,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 0,
-    "stripped": 3,
+    "reserve_replacement_used": 1,
+    "stripped": 2,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 9,
-    "resolved_in_place": 6,
-    "resolved_by_replacement": 0,
-    "resolved_by_removal": 3,
+    "resolved": 6,
+    "resolved_in_place": 3,
+    "resolved_by_replacement": 1,
+    "resolved_by_removal": 2,
     "fact_lock_rejected": 0,
-    "enrich_attempted": 9,
+    "enrich_attempted": 5,
     "post_check_errors": [],
     "geo_contract_rejected": [
       {
-        "line_index": 6,
-        "section": "Свежие новости",
+        "line_index": 19,
+        "section": "Городской радар",
         "geo_scope": "gm",
-        "reason": "Престон находится в Ланкашире, а не в Большом Манчестере.",
+        "reason": "Уточнение географического охвата выигрышей в соответствии с источником.",
+        "gm_anchor_present": true
+      },
+      {
+        "line_index": 23,
+        "section": "Дальние анонсы",
+        "geo_scope": "gm",
+        "reason": "Событие в Манчестере не соответствует географическому контракту 'Дальние анонсы', который требует события вне GM.",
         "gm_anchor_present": true
       }
     ],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 9,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "strip",
-        "reason": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
+        "line_index": 3,
+        "section": "Свежие новости",
+        "requested_action": "patch",
+        "reason": "Исправление непереведённого слова 'erected'.",
+        "risk": "translation",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-02",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
-        "original_url_identity": "bbc.com/news/articles/c3qjjvvqk0zqo",
-        "original_html": "• National Rail: железнодорожные власти выпустили предупреждение о том, чтобы не путешествовать 27 декабря из-за серьёзных нарушений на популярных маршрутах в северной Англии и в Шотландию. <a href=\"https://bbc.co.uk/news/articles/c3qjjvvqk0zqo\">BBC Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-streets-blocked-police-following-35112405-805ec6043b7b",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405",
+        "original_html": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также erected синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405\">MEN</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 11,
+        "line_index": 15,
         "section": "Общественный транспорт сегодня",
         "requested_action": "strip",
-        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
+        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года уже не актуальна для текущей даты.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
+        "critical_problem": "Событие уже завершилось и не актуально для текущей даты.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-04",
+        "plan_slot_id": "transport-05",
         "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
         "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
         "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -332,176 +306,125 @@
         "post_check_passed": true
       },
       {
-        "line_index": 12,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "strip",
-        "reason": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-05",
-        "candidate_fingerprint": "url-bbc-com-news-articles-cvwyyge52j8wo-52f8364c063d",
-        "original_url_identity": "bbc.com/news/articles/cvwyyge52j8wo",
-        "original_html": "• National Rail: пассажиры TransPennine Express столкнутся с \"значительно сокращенным расписанием\" в день Рождества из-за забастовки, что повлияет на маршруты в Лидс, Халл и Йорк. <a href=\"https://bbc.co.uk/news/articles/cvwyyge52j8wo\">BBC Manchester</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 15,
+        "line_index": 17,
         "section": "Футбол",
         "requested_action": "patch",
-        "reason": "Маурисио Почеттино не является тренером Манчестер Юнайтед, он тренирует Челси.",
+        "reason": "Энцо Мареска не является менеджером Манчестер Сити.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+        "critical_problem": "Энцо Мареска не является менеджером Манчестер Сити.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
         "plan_slot_id": "football-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-stance-marcus-rashford-35109939-313de980f494",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-stance-marcus-rashford-35109939",
-        "original_html": "• Маурисио Почеттино хочет, чтобы Маркус Рэшфорд остался в Манчестер Юнайтед, несмотря на интерес со стороны Байерна. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-stance-marcus-rashford-35109939\">MEN Manchester United</a>",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-insiders-can-help-35111820-3e6c3e4391ba",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-insiders-can-help-35111820",
+        "original_html": "• Менеджер Манчестер Сити Энцо Мареска сталкивается с трудными решениями относительно позиции Джанлуиджи Доннаруммы в команде, но у него есть поддержка для принятия этих решений. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-insiders-can-help-35111820\">MEN Manchester City</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 18,
-        "section": "Городской радар",
+        "line_index": 22,
+        "section": "IT и бизнес",
         "requested_action": "patch",
-        "reason": "Уточнение, что это гипотетический сценарий, а не факт.",
-        "risk": "factual",
+        "reason": "Уточнение статуса дела для избежания сенсационности и юридических рисков.",
+        "risk": "sensitive",
         "critical_error": true,
-        "critical_problem": "Строка представляет гипотетический сценарий, который может быть воспринят как факт.",
+        "critical_problem": "Некорректное использование термина 'насильник' без уточнения статуса дела.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
-        "plan_slot_id": "city_watch-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-unthinkable-happens-city-united-35098029-1c8de3348cf2",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-unthinkable-happens-city-united-35098029",
-        "original_html": "• Оба клуба Манчестера, Манчестер Сити и Манчестер Юнайтед, могут столкнуться с перспективой вылета из Премьер-лиги из-за финансовых проблем. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-unthinkable-happens-city-united-35098029\">MEN</a>",
+        "plan_slot_id": "tech_business-03",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-thug-rapist-who-35050285-88e49df8f73b",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-thug-rapist-who-35050285",
+        "original_html": "• Обзор резонансных судебных дел 2026 года, включая дело о насильнике, связанном с Манчестерским аэропортом. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-thug-rapist-who-35050285\">MEN Latest News</a>",
         "post_check_passed": true
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "requested_action": "patch",
-        "reason": "Недостаточное количество новостей в разделе.",
-        "risk": "product",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о происшествии в Oldham.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Недостаточное количество новостей в разделе.",
+        "critical_problem": "Непереведённое слово 'erected'.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
         "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-am-going-living-building-site-35093117-fe6a49e43970",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/am-going-living-building-site-35093117",
-        "original_html": "• 77-летний Патрик Уолш из Добсон Корт в Ньютон Хите боится, что останется жить на строительной площадке до конца своих дней. Ремонтные работы, начавшиеся в 2024 году, должны были завершиться летом 2026 года, но задержки, включая эвакуацию Шаклтон Корт из-за проблем с бетоном, отложили сроки. Уолш, который увлекается музыкой, жалуется на шум, мешающий ему петь, и на темноту в квартирах, затянутых строительными лесами и пленкой. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/am-going-living-building-site-35093117\">MEN</a>",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-streets-blocked-police-following-35112405-805ec6043b7b",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405",
+        "original_html": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также erected синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405\">MEN</a>",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-transformation-six-towns-how-tameside-35103970-4edb3a3b2bcf",
         "post_check_passed": true
       },
       {
-        "line_index": 8,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "patch",
-        "reason": "Несоответствие информации о транспортных изменениях.",
+        "line_index": 4,
+        "section": "Свежие новости",
+        "requested_action": "keep",
+        "reason": "Оставить одну из строк о происшествии в Oldham для полноты информации.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Несоответствие информации о транспортных изменениях.",
+        "critical_problem": "Дублирование информации о происшествии в Oldham.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "transport-01",
-        "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr-8a41064db4bc",
-        "original_url_identity": "nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr",
-        "original_html": "• National Rail: С 28 по 31 декабря изменены расписания ночных и утренних поездов Northern между Bolton и Престоном. <a href=\"https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr\">National Rail Enquiries</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 14,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Проблема с фактической точностью информации о матче.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Проблема с фактической точностью информации о матче.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-erling-haaland-fury-exposes-growing-35107721-4fb5bb9aeb59",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/erling-haaland-fury-exposes-growing-35107721",
-        "original_html": "• Эрлинг Холанд выразил недовольство во время матча против Ньюкасла, что подчеркивает проблемы в игре Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/erling-haaland-fury-exposes-growing-35107721\">MEN Manchester City</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 16,
-        "section": "Городской радар",
-        "requested_action": "patch",
-        "reason": "Проблема с фактической точностью информации о городских изменениях.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Проблема с фактической точностью информации о городских изменениях.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "city_watch-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-town-hall-reopening-piccadilly-gardens-35098374-fd949546f2d4",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/town-hall-reopening-piccadilly-gardens-35098374",
-        "original_html": "• Манчестер готовится к значительным изменениям в 2027 году, включая повторное открытие Ратуши и обновление Пикадилли Гарденс. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/town-hall-reopening-piccadilly-gardens-35098374\">MEN Latest News</a>",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-02",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-scene-live-cordon-place-35111896-0f846ef3a651",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-scene-live-cordon-place-35111896",
+        "original_html": "• В центре Oldham, на улице Уэллингтон, установлен полицейский кордон после сообщений о серьезном инциденте. На месте происшествия развернут синий шатер, а доступ к подземному переходу под Oldham Уэй ограничен. Подробности инцидента пока не раскрыты, однако известно, что один человек был госпитализирован после ножевого ранения. Полиция продолжает расследование. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-scene-live-cordon-place-35111896\">MEN</a>",
+        "keep_rejected": "known_factual_error",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "общественный транспорт сегодня::предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
+        "group_key": "свежие новости::исправление непереведённого слова 'erected'.",
         "actions": [
           {
-            "line_index": 9,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "strip",
-            "reason": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
+            "line_index": 3,
+            "section": "Свежие новости",
+            "requested_action": "patch",
+            "reason": "Исправление непереведённого слова 'erected'.",
+            "risk": "translation",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-02",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
-            "original_url_identity": "bbc.com/news/articles/c3qjjvvqk0zqo",
-            "original_html": "• National Rail: железнодорожные власти выпустили предупреждение о том, чтобы не путешествовать 27 декабря из-за серьёзных нарушений на популярных маршрутах в северной Англии и в Шотландию. <a href=\"https://bbc.co.uk/news/articles/c3qjjvvqk0zqo\">BBC Manchester</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-streets-blocked-police-following-35112405-805ec6043b7b",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405",
+            "original_html": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также erected синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405\">MEN</a>",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_removal",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 9,
+            "line_index": 3,
             "passed": true,
-            "detail": "slot removed and source absent"
+            "detail": "post-check passed"
           }
         ],
-        "known_factual_error": true
+        "known_factual_error": false
       },
       {
-        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
+        "group_key": "общественный транспорт сегодня::информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года уже не актуальна для текущей даты.",
         "actions": [
           {
-            "line_index": 11,
+            "line_index": 15,
             "section": "Общественный транспорт сегодня",
             "requested_action": "strip",
-            "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
+            "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года уже не актуальна для текущей даты.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
+            "critical_problem": "Событие уже завершилось и не актуально для текущей даты.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-04",
+            "plan_slot_id": "transport-05",
             "candidate_fingerprint": "url-itv-com-news-granada-2026-10-18-manchester-tram-lines-to-close-for-two-weeks-for-engineering-work-b228c68692d0",
             "original_url_identity": "itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work",
             "original_html": "• Metrolink: три трамвайные линии в Манчестере будут полностью закрыты на две недели с 19 октября по 1 ноября 2026 года для проведения инженерных работ. <a href=\"https://itv.com/news/granada/2026-10-18/manchester-tram-lines-to-close-for-two-weeks-for-engineering-work\">ITV Granada Greater Manchester</a>",
@@ -513,7 +436,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 11,
+            "line_index": 15,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -521,23 +444,124 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::информация о забастовке на рождество устарела и не актуальна для текущей даты.",
+        "group_key": "футбол::энцо мареска не является менеджером манчестер сити.",
         "actions": [
           {
-            "line_index": 12,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "strip",
-            "reason": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-            "risk": "date",
+            "line_index": 17,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Энцо Мареска не является менеджером Манчестер Сити.",
+            "risk": "factual",
             "critical_error": true,
-            "critical_problem": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
+            "critical_problem": "Энцо Мареска не является менеджером Манчестер Сити.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-insiders-can-help-35111820-3e6c3e4391ba",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/man-city-insiders-can-help-35111820",
+            "original_html": "• Менеджер Манчестер Сити Энцо Мареска сталкивается с трудными решениями относительно позиции Джанлуиджи Доннаруммы в команде, но у него есть поддержка для принятия этих решений. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/man-city-insiders-can-help-35111820\">MEN Manchester City</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 17,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "it и бизнес::уточнение статуса дела для избежания сенсационности и юридических рисков.",
+        "actions": [
+          {
+            "line_index": 22,
+            "section": "IT и бизнес",
+            "requested_action": "patch",
+            "reason": "Уточнение статуса дела для избежания сенсационности и юридических рисков.",
+            "risk": "sensitive",
+            "critical_error": true,
+            "critical_problem": "Некорректное использование термина 'насильник' без уточнения статуса дела.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "tech_business-03",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-thug-rapist-who-35050285-88e49df8f73b",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-thug-rapist-who-35050285",
+            "original_html": "• Обзор резонансных судебных дел 2026 года, включая дело о насильнике, связанном с Манчестерским аэропортом. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/manchester-airport-thug-rapist-who-35050285\">MEN Latest News</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 22,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "свежие новости::дублирование информации о происшествии в oldham",
+        "actions": [
+          {
+            "line_index": 3,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о происшествии в Oldham.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Непереведённое слово 'erected'.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-streets-blocked-police-following-35112405-805ec6043b7b",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405",
+            "original_html": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также erected синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-streets-blocked-police-following-35112405\">MEN</a>",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-transformation-six-towns-how-tameside-35103970-4edb3a3b2bcf",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_replacement",
+        "post_checks": [
+          {
+            "line_index": 3,
+            "passed": true,
+            "detail": "post-check passed"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "story:public safety after incident|manchester|oldham|oldham streets blocked off by police following suspected knife attack|rejected|2026 12 28",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "свежие новости::оставить одну из строк о происшествии в oldham для полноты информации.",
+        "actions": [
+          {
+            "line_index": 4,
+            "section": "Свежие новости",
+            "requested_action": "keep",
+            "reason": "Оставить одну из строк о происшествии в Oldham для полноты информации.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о происшествии в Oldham.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-05",
-            "candidate_fingerprint": "url-bbc-com-news-articles-cvwyyge52j8wo-52f8364c063d",
-            "original_url_identity": "bbc.com/news/articles/cvwyyge52j8wo",
-            "original_html": "• National Rail: пассажиры TransPennine Express столкнутся с \"значительно сокращенным расписанием\" в день Рождества из-за забастовки, что повлияет на маршруты в Лидс, Халл и Йорк. <a href=\"https://bbc.co.uk/news/articles/cvwyyge52j8wo\">BBC Manchester</a>",
+            "plan_slot_id": "last_24h-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-scene-live-cordon-place-35111896-0f846ef3a651",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/oldham-scene-live-cordon-place-35111896",
+            "original_html": "• В центре Oldham, на улице Уэллингтон, установлен полицейский кордон после сообщений о серьезном инциденте. На месте происшествия развернут синий шатер, а доступ к подземному переходу под Oldham Уэй ограничен. Подробности инцидента пока не раскрыты, однако известно, что один человек был госпитализирован после ножевого ранения. Полиция продолжает расследование. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/oldham-scene-live-cordon-place-35111896\">MEN</a>",
+            "keep_rejected": "known_factual_error",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -546,223 +570,29 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 12,
+            "line_index": 4,
             "passed": true,
             "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::маурисио почеттино не является тренером манчестер юнайтед, он тренирует челси.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Маурисио Почеттино не является тренером Манчестер Юнайтед, он тренирует Челси.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-stance-marcus-rashford-35109939-313de980f494",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-stance-marcus-rashford-35109939",
-            "original_html": "• Маурисио Почеттино хочет, чтобы Маркус Рэшфорд остался в Манчестер Юнайтед, несмотря на интерес со стороны Байерна. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-stance-marcus-rashford-35109939\">MEN Manchester United</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::уточнение, что это гипотетический сценарий, а не факт.",
-        "actions": [
-          {
-            "line_index": 18,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Уточнение, что это гипотетический сценарий, а не факт.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Строка представляет гипотетический сценарий, который может быть воспринят как факт.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "city_watch-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-what-unthinkable-happens-city-united-35098029-1c8de3348cf2",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/what-unthinkable-happens-city-united-35098029",
-            "original_html": "• Оба клуба Манчестера, Манчестер Сити и Манчестер Юнайтед, могут столкнуться с перспективой вылета из Премьер-лиги из-за финансовых проблем. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/what-unthinkable-happens-city-united-35098029\">MEN</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 18,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "свежие новости::недостаточное количество новостей в разделе.",
-        "actions": [
-          {
-            "line_index": 3,
-            "section": "Свежие новости",
-            "requested_action": "patch",
-            "reason": "Недостаточное количество новостей в разделе.",
-            "risk": "product",
-            "critical_error": true,
-            "critical_problem": "Недостаточное количество новостей в разделе.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-am-going-living-building-site-35093117-fe6a49e43970",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/am-going-living-building-site-35093117",
-            "original_html": "• 77-летний Патрик Уолш из Добсон Корт в Ньютон Хите боится, что останется жить на строительной площадке до конца своих дней. Ремонтные работы, начавшиеся в 2024 году, должны были завершиться летом 2026 года, но задержки, включая эвакуацию Шаклтон Корт из-за проблем с бетоном, отложили сроки. Уолш, который увлекается музыкой, жалуется на шум, мешающий ему петь, и на темноту в квартирах, затянутых строительными лесами и пленкой. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/am-going-living-building-site-35093117\">MEN</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 3,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::несоответствие информации о транспортных изменениях.",
-        "actions": [
-          {
-            "line_index": 8,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "patch",
-            "reason": "Несоответствие информации о транспортных изменениях.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Несоответствие информации о транспортных изменениях.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "transport-01",
-            "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr-8a41064db4bc",
-            "original_url_identity": "nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr",
-            "original_html": "• National Rail: С 28 по 31 декабря изменены расписания ночных и утренних поездов Northern между Bolton и Престоном. <a href=\"https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr\">National Rail Enquiries</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 8,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::проблема с фактической точностью информации о матче.",
-        "actions": [
-          {
-            "line_index": 14,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Проблема с фактической точностью информации о матче.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Проблема с фактической точностью информации о матче.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-erling-haaland-fury-exposes-growing-35107721-4fb5bb9aeb59",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/erling-haaland-fury-exposes-growing-35107721",
-            "original_html": "• Эрлинг Холанд выразил недовольство во время матча против Ньюкасла, что подчеркивает проблемы в игре Манчестер Сити. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/erling-haaland-fury-exposes-growing-35107721\">MEN Manchester City</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 14,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::проблема с фактической точностью информации о городских изменениях.",
-        "actions": [
-          {
-            "line_index": 16,
-            "section": "Городской радар",
-            "requested_action": "patch",
-            "reason": "Проблема с фактической точностью информации о городских изменениях.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Проблема с фактической точностью информации о городских изменениях.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "city_watch-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-town-hall-reopening-piccadilly-gardens-35098374-fd949546f2d4",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/town-hall-reopening-piccadilly-gardens-35098374",
-            "original_html": "• Манчестер готовится к значительным изменениям в 2027 году, включая повторное открытие Ратуши и обновление Пикадилли Гарденс. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/town-hall-reopening-piccadilly-gardens-35098374\">MEN Latest News</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 16,
-            "passed": true,
-            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       }
     ],
     "refetch": {
-      "attempted": 1,
+      "attempted": 0,
       "improved": 0,
-      "failed": 1,
+      "failed": 0,
       "empty_or_not_better": 0,
-      "skipped": 0,
-      "reports": [
-        {
-          "fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr-8a41064db4bc",
-          "title": "Amended late night / early morning Northern services between Bolton and Preston from Monday 28 to Thursday 31 December",
-          "status": "failed",
-          "url": "https://nationalrail.co.uk/status-and-disruptions/amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr",
-          "error": "RuntimeError: HTTP 404"
-        }
-      ]
+      "skipped": 0
     },
-    "enrich_improved": 9,
-    "no_eligible_backup": 3,
+    "enrich_improved": 5,
+    "no_eligible_backup": 2,
+    "deterministic_rewrite_rejected": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 18,
-      "matched_lines": 18,
-      "applicable_lines": 2,
+      "checked_lines": 22,
+      "matched_lines": 22,
+      "applicable_lines": 1,
       "unmatched_lines": 0,
       "critical_omission_count": 0,
       "critical_omissions": [],
@@ -774,179 +604,146 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 18,
-      "resolved_in_place": 18,
+      "checked_lines": 22,
+      "resolved_in_place": 22,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Строка соответствует всем требованиям, включая географию и фактическую точность.; Прогноз погоды соответствует данным Met Office и географическому охвату GM.; Ошибка географии в строке 6: Престон не в GM, нужно уточнить.; Некоторые строки содержат устаревшую информацию, не актуальную для текущей даты.; Строка корректна",
+  "notes": "Строка соответствует требованиям: событие в GM, информация актуальна и полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлено непереведённое слово в строке 3.; Строка о закрытии трамвайных линий в октябре-ноябре 2026 года неактуальна для выпуска от 29 декабря 2026 года.; Ошибка в указании м",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 6,
+        "line_index": 3,
         "section": "Свежие новости",
-        "problem": "Неправильное указание места события.",
-        "risk": "geo",
+        "problem": "Непереведённое слово 'erected'.",
+        "risk": "translation",
         "suggested_action": "repair"
-      },
-      {
-        "line_index": 9,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-        "risk": "date",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 11,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
-        "risk": "date",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 12,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-        "risk": "date",
-        "suggested_action": "strip"
       },
       {
         "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Событие уже завершилось и не актуально для текущей даты.",
+        "risk": "date",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 17,
         "section": "Футбол",
-        "problem": "Маурисио Почеттино не является тренером Манчестер Юнайтед.",
+        "problem": "Энцо Мареска не является менеджером Манчестер Сити.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 18,
+        "line_index": 19,
         "section": "Городской радар",
-        "problem": "Строка представляет гипотетический сценарий, который может быть воспринят как факт.",
+        "problem": "Текст утверждает, что более 20 миллионов фунтов стерлингов выиграли жители Greater Manchester, тогда как источник говорит о северо-западной Англии.",
         "risk": "factual",
         "suggested_action": "repair"
+      },
+      {
+        "line_index": 22,
+        "section": "IT и бизнес",
+        "problem": "Некорректное использование термина 'насильник' без уточнения статуса дела.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 23,
+        "section": "Дальние анонсы",
+        "problem": "Событие в Манчестере не соответствует географическому контракту 'Дальние анонсы', который требует события вне GM.",
+        "risk": "geo",
+        "suggested_action": "strip"
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "problem": "Недостаточное количество новостей в разделе.",
-        "risk": "product",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 8,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Несоответствие информации о транспортных изменениях.",
+        "problem": "Дублирование информации о происшествии в Oldham.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 14,
-        "section": "Футбол",
-        "problem": "Проблема с фактической точностью информации о матче.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 16,
-        "section": "Городской радар",
-        "problem": "Проблема с фактической точностью информации о городских изменениях.",
+        "line_index": 4,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о происшествии в Oldham.",
         "risk": "factual",
         "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 6,
+        "line_index": 3,
         "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Полицейский из Большого Манчестера, PC Кристофер Махер, был оправдан по делу о ненадлежащем поведении после того, как ударил соседа Джека Смита в лицо во время ссоры на улице в Престоне, Ланкашир, 26 февраля 2024 года.",
-        "reason": "Престон находится в Ланкашире, а не в Большом Манчестере.",
-        "risk": "geo"
-      },
-      {
-        "line_index": 9,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Предупреждение о нарушениях на 27 декабря устарело и не актуально для текущей даты.",
-        "risk": "date"
-      },
-      {
-        "line_index": 11,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года устарела и не актуальна для текущей даты.",
-        "risk": "date"
-      },
-      {
-        "line_index": 12,
-        "section": "Общественный транспорт сегодня",
-        "action": "strip",
-        "reason": "Информация о забастовке на Рождество устарела и не актуальна для текущей даты.",
-        "risk": "date"
+        "replacement_text": "• В центре Oldham, 28 декабря 2026 года, полиция заблокировала улицы после сообщения о подозрительном нападении с ножом. На месте происшествия, расположенном на Уэллингтон-стрит, был установлен кордон, а также установлен синий тент. Один мужчина был госпитализирован, и полиция продолжает расследование инцидента, детали которого пока не раскрыты.",
+        "reason": "Исправление непереведённого слова 'erected'.",
+        "risk": "translation"
       },
       {
         "line_index": 15,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Информация о закрытии трамвайных линий с 19 октября по 1 ноября 2026 года уже не актуальна для текущей даты.",
+        "risk": "date"
+      },
+      {
+        "line_index": 17,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Маурисио Почеттино хочет, чтобы Маркус Рэшфорд остался в Манчестер Юнайтед, несмотря на интерес со стороны Байерна. Почеттино тренирует Челси, а не Манчестер Юнайтед.",
-        "reason": "Маурисио Почеттино не является тренером Манчестер Юнайтед, он тренирует Челси.",
+        "replacement_text": "• Менеджер Манчестер Сити сталкивается с трудными решениями относительно позиции Джанлуиджи Доннаруммы в команде, но у него есть поддержка для принятия этих решений.",
+        "reason": "Энцо Мареска не является менеджером Манчестер Сити.",
         "risk": "factual"
       },
       {
-        "line_index": 18,
+        "line_index": 19,
         "section": "Городской радар",
         "action": "patch",
-        "replacement_text": "• Оба клуба Манчестера, Манчестер Сити и Манчестер Юнайтед, обсуждают гипотетическую возможность вылета из Премьер-лиги из-за финансовых проблем.",
-        "reason": "Уточнение, что это гипотетический сценарий, а не факт.",
+        "replacement_text": "• В 2026 году жители северо-западной Англии, включая Greater Manchester, выиграли более 20 миллионов фунтов стерлингов в лотерее Premium Bonds.",
+        "reason": "Уточнение географического охвата выигрышей в соответствии с источником.",
         "risk": "factual"
+      },
+      {
+        "line_index": 22,
+        "section": "IT и бизнес",
+        "action": "patch",
+        "replacement_text": "• Обзор резонансных судебных дел 2026 года, включая дело, связанное с преступником, избегавшим правосудия в районе Манчестерского аэропорта.",
+        "reason": "Уточнение статуса дела для избежания сенсационности и юридических рисков.",
+        "risk": "sensitive"
+      },
+      {
+        "line_index": 23,
+        "section": "Дальние анонсы",
+        "action": "strip",
+        "reason": "Событие в Манчестере не соответствует географическому контракту 'Дальние анонсы', который требует события вне GM.",
+        "risk": "geo"
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• Добавьте больше новостей, чтобы соответствовать минимальному количеству.",
-        "reason": "Недостаточное количество новостей в разделе.",
-        "risk": "product"
-      },
-      {
-        "line_index": 8,
-        "section": "Общественный транспорт сегодня",
-        "action": "patch",
-        "replacement_text": "• Уточните информацию о транспортных изменениях.",
-        "reason": "Несоответствие информации о транспортных изменениях.",
+        "action": "strip",
+        "reason": "Дублирование информации о происшествии в Oldham.",
         "risk": "factual"
       },
       {
-        "line_index": 14,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Уточните информацию о матче Манчестер Сити.",
-        "reason": "Проблема с фактической точностью информации о матче.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 16,
-        "section": "Городской радар",
-        "action": "patch",
-        "replacement_text": "• Уточните информацию о городских изменениях.",
-        "reason": "Проблема с фактической точностью информации о городских изменениях.",
+        "line_index": 4,
+        "section": "Свежие новости",
+        "action": "keep",
+        "reason": "Оставить одну из строк о происшествии в Oldham для полноты информации.",
         "risk": "factual"
       }
     ],
     "warnings": [
-      "Недостаточное количество новостей в разделе 'Свежие новости'.",
-      "Несоответствие информации о транспортных изменениях в разделе 'Общественный транспорт сегодня'.",
-      "Проблема с фактической точностью информации о матче в разделе 'Футбол'.",
-      "Проблема с фактической точностью информации о городских изменениях в разделе 'Городской радар'."
+      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+      "Недостаточное количество элементов в 'Городской радар' и 'Билеты / Ticket Radar'."
     ],
-    "notes": "Строка соответствует всем требованиям, включая географию и фактическую точность.; Прогноз погоды соответствует данным Met Office и географическому охвату GM.; Ошибка географии в строке 6: Престон не в GM, нужно уточнить.; Некоторые строки содержат устаревшую информацию, не актуальную для текущей даты.; Строка корректна",
+    "notes": "Строка соответствует требованиям: событие в GM, информация актуальна и полная.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Исправлено непереведённое слово в строке 3.; Строка о закрытии трамвайных линий в октябре-ноябре 2026 года неактуальна для выпуска от 29 декабря 2026 года.; Ошибка в указании м",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "ok",
-      "chunk_count": 8,
+      "chunk_count": 9,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -964,8 +761,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2736,
-          "duration_seconds": 1.22
+          "estimated_tokens": 2745,
+          "duration_seconds": 1.303
         },
         {
           "chunk_id": "chunk-02",
@@ -982,15 +779,15 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2466,
-          "duration_seconds": 0.889
+          "estimated_tokens": 2488,
+          "duration_seconds": 1.173
         },
         {
           "chunk_id": "chunk-03",
           "status": "ok",
           "line_range": [
             3,
-            7
+            10
           ],
           "sections": [
             "Свежие новости"
@@ -1000,51 +797,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 5214,
-          "duration_seconds": 2.151
+          "estimated_tokens": 6596,
+          "duration_seconds": 2.534
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
-            8,
-            12
+            11,
+            15
           ],
           "sections": [
             "Общественный транспорт сегодня"
           ],
           "decision": "repair_required",
-          "critical_error_count": 3,
-          "action_count": 3,
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4573,
-          "duration_seconds": 2.832
+          "estimated_tokens": 4505,
+          "duration_seconds": 2.266
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            13,
-            13
-          ],
-          "sections": [
-            "Что важно сегодня"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2628,
-          "duration_seconds": 0.928
-        },
-        {
-          "chunk_id": "chunk-06",
-          "status": "ok",
-          "line_range": [
-            14,
-            15
+            16,
+            18
           ],
           "sections": [
             "Футбол"
@@ -1054,15 +833,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3116,
-          "duration_seconds": 2.156
+          "estimated_tokens": 3600,
+          "duration_seconds": 2.349
         },
         {
-          "chunk_id": "chunk-07",
+          "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            16,
-            20
+            19,
+            19
           ],
           "sections": [
             "Городской радар"
@@ -1072,15 +851,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4754,
-          "duration_seconds": 1.69
+          "estimated_tokens": 2652,
+          "duration_seconds": 2.066
+        },
+        {
+          "chunk_id": "chunk-07",
+          "status": "ok",
+          "line_range": [
+            20,
+            22
+          ],
+          "sections": [
+            "IT и бизнес"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3726,
+          "duration_seconds": 2.444
         },
         {
           "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            21,
-            21
+            23,
+            23
+          ],
+          "sections": [
+            "Дальние анонсы"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2745,
+          "duration_seconds": 2.788
+        },
+        {
+          "chunk_id": "chunk-09",
+          "status": "ok",
+          "line_range": [
+            24,
+            24
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1090,8 +905,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2658,
-          "duration_seconds": 1.136
+          "estimated_tokens": 2729,
+          "duration_seconds": 7.217
         }
       ],
       "reduce": {
@@ -1100,12 +915,12 @@
         "line_range": [],
         "sections": [],
         "decision": "repair_required",
-        "critical_error_count": 4,
-        "action_count": 4,
-        "warning_count": 4,
+        "critical_error_count": 2,
+        "action_count": 2,
+        "warning_count": 2,
         "error": "",
-        "estimated_tokens": 8621,
-        "duration_seconds": 20.492
+        "estimated_tokens": 9138,
+        "duration_seconds": 21.984
       },
       "max_workers": 3,
       "chunk_line_target": 12,
