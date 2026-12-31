@@ -2,11 +2,11 @@
   "schema_version": 1,
   "block_policy_version": "2026-08-10.p3",
   "policy_version": 1,
-  "pipeline_run_id": "20261230T080157+0000",
-  "run_date_london": "2026-12-30",
-  "created_at_london": "2026-12-30T08:18:15.208567+00:00",
-  "weekday": 2,
-  "show_weekend": false,
+  "pipeline_run_id": "20261231T080151+0000",
+  "run_date_london": "2026-12-31",
+  "created_at_london": "2026-12-31T08:19:15.939191+00:00",
+  "weekday": 3,
+  "show_weekend": true,
   "policy": "Состав решён один раз. Writer исполняет план, editor правит только слова, pre-send repair executor заменяет слот только его запасным или снимает по кодифицированной причине; verify только сверяет. План неизменяем.",
   "budget": {
     "max_visible_items": 40,
@@ -24,6 +24,7 @@
     "Общественный транспорт сегодня",
     "Что важно сегодня",
     "Футбол",
+    "Выходные в GM",
     "Городской радар",
     "Что важно в ближайшие 7 дней",
     "Еда, открытия и рынки",
@@ -35,15 +36,15 @@
     "Русскоязычные концерты и стендап UK"
   ],
   "lead": {
-    "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-my-son-died-after-falling-35073711-42570ac3ed41",
+    "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-charged-attempted-murder-following-35120016-8fd801b24791",
     "understudy_fingerprints": [
-      "url-businesscloud-co-uk-news-mindgym-asks-shareholders-to-approve-lse-delisting-98fe7d483bea",
-      "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-images-released-after-robbery-35114320-06d17171bdfb"
+      "url-altrincham-todaynews-co-uk-news-2026-12-30-altrincham-solicitor-to-complete-5-000km-running-challenge-inspired-by-sir-kevin-sinfield-fb013486d18e",
+      "url-aboutmanchester-co-uk-honoured-by-their-king-across-greater-manchester-e131c5bca4db"
     ],
     "backup_depth_target": 2,
     "backup_depth_shortfall": 0,
     "promoted_by_plan": false,
-    "title": "'My son died after falling from the Maldron Hotel and I still don't know what really happened'"
+    "title": "Man charged with attempted murder following shooting in Salford"
   },
   "sections": {
     "Погода": {
@@ -86,7 +87,7 @@
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
-        "MEN Latest News"
+        "MEN"
       ],
       "min_sources": 1,
       "expected_shortfall": null
@@ -127,11 +128,10 @@
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
+        "Altrincham Today",
         "BBC Manchester",
-        "BBC Manchester public safety fallback",
         "MEN",
-        "MEN Latest News",
-        "MEN News Sitemap"
+        "MEN Latest News"
       ],
       "min_sources": 2,
       "expected_shortfall": null
@@ -140,12 +140,14 @@
       "block": "transport",
       "min": 0,
       "max": null,
-      "planned": 4,
+      "planned": 6,
       "slots": [
         "transport-01",
         "transport-02",
         "transport-03",
-        "transport-04"
+        "transport-04",
+        "transport-05",
+        "transport-06"
       ],
       "backups_available": 0,
       "backups_assigned": 0,
@@ -154,16 +156,18 @@
       "backup_depth_target": 0,
       "slots_below_backup_depth_count": 0,
       "slots_below_backup_depth": [],
-      "required_slots_without_backup_count": 4,
+      "required_slots_without_backup_count": 6,
       "required_slots_without_backup": [
         "transport-01",
         "transport-02",
         "transport-03",
-        "transport-04"
+        "transport-04",
+        "transport-05"
       ],
       "planned_sources": [
-        "BBC Manchester",
-        "National Rail Enquiries"
+        "MEN",
+        "National Rail Enquiries",
+        "TfGM"
       ],
       "min_sources": 1,
       "expected_shortfall": null
@@ -172,27 +176,29 @@
       "block": "today_focus",
       "min": 3,
       "max": 5,
-      "planned": 1,
+      "planned": 2,
       "slots": [
-        "today_focus-01"
+        "today_focus-01",
+        "today_focus-02"
       ],
       "backups_available": 0,
       "backups_assigned": 0,
       "backups_unassigned": 0,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 3,
-      "slots_below_backup_depth_count": 1,
+      "slots_below_backup_depth_count": 2,
       "slots_below_backup_depth": [
-        "today_focus-01"
+        "today_focus-01",
+        "today_focus-02"
       ],
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
-        "Bolton Council"
+        "MEN Latest News"
       ],
       "min_sources": 2,
       "expected_shortfall": {
-        "planned": 1,
+        "planned": 2,
         "minimum": 3,
         "reason": "pool_exhausted_after_upstream_gates"
       }
@@ -207,9 +213,9 @@
         "football-02",
         "football-03"
       ],
-      "backups_available": 7,
+      "backups_available": 9,
       "backups_assigned": 6,
-      "backups_unassigned": 1,
+      "backups_unassigned": 3,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 2,
       "slots_below_backup_depth_count": 0,
@@ -217,50 +223,84 @@
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
-        "Guardian Manchester City",
         "MEN Manchester City",
         "MEN Manchester United"
       ],
       "min_sources": 1,
       "expected_shortfall": null
     },
+    "Выходные в GM": {
+      "block": "weekend_activities",
+      "min": 6,
+      "max": null,
+      "planned": 6,
+      "slots": [
+        "weekend_activities-01",
+        "weekend_activities-02",
+        "weekend_activities-03",
+        "weekend_activities-04",
+        "weekend_activities-05",
+        "weekend_activities-06"
+      ],
+      "backups_available": 4,
+      "backups_assigned": 4,
+      "backups_unassigned": 0,
+      "backups_filtered_before_assignment": 0,
+      "backup_depth_target": 2,
+      "slots_below_backup_depth_count": 6,
+      "slots_below_backup_depth": [
+        "weekend_activities-01",
+        "weekend_activities-02",
+        "weekend_activities-03",
+        "weekend_activities-04",
+        "weekend_activities-05",
+        "weekend_activities-06"
+      ],
+      "required_slots_without_backup_count": 0,
+      "required_slots_without_backup": [],
+      "planned_sources": [
+        "Bolton Car Boot Sale",
+        "Burnage RFC Car Boot Sale",
+        "New Smithfield Sunday Market",
+        "Skiddle Manchester Comedy",
+        "The BIG Stockport Car Boot",
+        "The Lowry"
+      ],
+      "min_sources": 2,
+      "expected_shortfall": null
+    },
     "Городской радар": {
       "block": "city_watch",
       "min": 5,
       "max": 12,
-      "planned": 8,
+      "planned": 6,
       "slots": [
         "city_watch-01",
         "city_watch-02",
         "city_watch-03",
         "city_watch-04",
         "city_watch-05",
-        "city_watch-06",
-        "city_watch-07",
-        "city_watch-08"
+        "city_watch-06"
       ],
       "backups_available": 1,
       "backups_assigned": 1,
       "backups_unassigned": 0,
-      "backups_filtered_before_assignment": 1,
+      "backups_filtered_before_assignment": 0,
       "backup_depth_target": 3,
-      "slots_below_backup_depth_count": 8,
+      "slots_below_backup_depth_count": 6,
       "slots_below_backup_depth": [
         "city_watch-01",
         "city_watch-02",
         "city_watch-03",
         "city_watch-04",
         "city_watch-05",
-        "city_watch-06",
-        "city_watch-07",
-        "city_watch-08"
+        "city_watch-06"
       ],
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
-        "BBC Manchester",
-        "BBC Manchester public safety fallback",
         "Bolton Council",
+        "BusinessCloud",
         "MEN",
         "MEN Latest News",
         "MEN News Sitemap"
@@ -314,23 +354,26 @@
       "block": "tech_business",
       "min": 0,
       "max": 5,
-      "planned": 1,
+      "planned": 2,
       "slots": [
-        "tech_business-01"
+        "tech_business-01",
+        "tech_business-02"
       ],
       "backups_available": 0,
       "backups_assigned": 0,
       "backups_unassigned": 0,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 2,
-      "slots_below_backup_depth_count": 1,
+      "slots_below_backup_depth_count": 2,
       "slots_below_backup_depth": [
-        "tech_business-01"
+        "tech_business-01",
+        "tech_business-02"
       ],
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
-        "About Manchester News"
+        "About Manchester News",
+        "Prolific North Manchester"
       ],
       "min_sources": 1,
       "expected_shortfall": null
@@ -339,47 +382,41 @@
       "block": "professional_events",
       "min": 1,
       "max": 4,
-      "planned": 1,
-      "slots": [
-        "professional_events-01"
-      ],
+      "planned": 0,
+      "slots": [],
       "backups_available": 0,
       "backups_assigned": 0,
       "backups_unassigned": 0,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 2,
-      "slots_below_backup_depth_count": 1,
-      "slots_below_backup_depth": [
-        "professional_events-01"
-      ],
-      "required_slots_without_backup_count": 1,
-      "required_slots_without_backup": [
-        "professional_events-01"
-      ],
-      "planned_sources": [
-        "GM Chamber Events"
-      ],
+      "slots_below_backup_depth_count": 0,
+      "slots_below_backup_depth": [],
+      "required_slots_without_backup_count": 0,
+      "required_slots_without_backup": [],
+      "planned_sources": [],
       "min_sources": 1,
-      "expected_shortfall": null
+      "expected_shortfall": {
+        "planned": 0,
+        "minimum": 1,
+        "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
+      }
     },
     "Дальние анонсы": {
       "block": "future_announcements",
       "min": 0,
       "max": null,
-      "planned": 2,
+      "planned": 1,
       "slots": [
-        "future_announcements-01",
-        "future_announcements-02"
+        "future_announcements-01"
       ],
-      "backups_available": 2,
-      "backups_assigned": 2,
+      "backups_available": 1,
+      "backups_assigned": 1,
       "backups_unassigned": 0,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 2,
-      "slots_below_backup_depth_count": 2,
+      "slots_below_backup_depth_count": 1,
       "slots_below_backup_depth": [
-        "future_announcements-01",
-        "future_announcements-02"
+        "future_announcements-01"
       ],
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
@@ -393,24 +430,31 @@
       "block": "ticket_radar",
       "min": 2,
       "max": 15,
-      "planned": 2,
+      "planned": 5,
       "slots": [
         "ticket_radar-01",
-        "ticket_radar-02"
+        "ticket_radar-02",
+        "ticket_radar-03",
+        "ticket_radar-04",
+        "ticket_radar-05"
       ],
       "backups_available": 0,
       "backups_assigned": 0,
       "backups_unassigned": 0,
       "backups_filtered_before_assignment": 0,
       "backup_depth_target": 2,
-      "slots_below_backup_depth_count": 2,
+      "slots_below_backup_depth_count": 5,
       "slots_below_backup_depth": [
         "ticket_radar-01",
-        "ticket_radar-02"
+        "ticket_radar-02",
+        "ticket_radar-03",
+        "ticket_radar-04",
+        "ticket_radar-05"
       ],
       "required_slots_without_backup_count": 0,
       "required_slots_without_backup": [],
       "planned_sources": [
+        "Bridgewater Hall",
         "Manchester Academy"
       ],
       "min_sources": 2,
@@ -475,556 +519,706 @@
       "must_show": false,
       "selection_reason": "Included for the current digest.",
       "score_snapshot": 182.5,
-      "story_key": "topic:generic:met office weather placeholder for 2026 12 30",
+      "story_key": "topic:generic:met office weather placeholder for 2026 12 31",
       "prose_source": "synthetic",
       "source_label": "Met Office",
-      "title": "Weather placeholder for 2026-12-30"
+      "title": "Weather placeholder for 2026-12-31"
     },
     {
       "slot_id": "last_24h-01",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 1,
-      "primary_fingerprint": "url-bbc-com-news-articles-cqly4e2mrdl5o-b05731fe269d",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-arrest-woman-during-crackdown-35120770-a48530bef150",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-image-released-after-prestwich-35116344-5eab1dced08a",
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-total-fines-dished-out-35115114-52578ea5ea7b"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-figures-show-shocking-rise-anti-35116715-c2086074a3d5",
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-village-cut-half-people-35098256-f70f95f7340c"
       ],
       "required": false,
       "must_show": false,
-      "selection_reason": "Selected in last_24h shortlist before writing.",
-      "score_snapshot": 207.75,
-      "story_key": "topic:planning:manchester marple leisure centre and swimming pool were a long time coming|same story new facts|2026 12 29",
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 197.75,
+      "story_key": "topic:incident:wigan police arrest woman during crackdown on shoplifting at retail park in wigan|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "BBC Manchester",
-      "title": "Marple leisure centre and swimming pool were a 'long time coming'"
+      "source_label": "MEN",
+      "title": "Police arrest woman during crackdown on shoplifting at retail park in Wigan"
     },
     {
       "slot_id": "last_24h-02",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 2,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-drug-dealer-who-hid-crack-35116210-6df01c3c2cb1",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-arrests-within-five-minutes-of-35119753-dfd18439281c",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-hospital-issues-high-demand-ae-35113921-816bf612995d"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-cold-weather-health-alert-issued-35119514-5ff23157ea7a"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 207.75,
-      "story_key": "topic:incident:wigan drug dealer who hid crack cocaine and heroin in kinder eggs jailed|sentenced|2026 12 29",
+      "score_snapshot": 197.75,
+      "story_key": "topic:incident:salford arrests within five minutes of salford arson attack after police dogs deployed|new story|2026 12 30",
       "prose_source": "model",
       "source_label": "MEN",
-      "title": "Drug dealer who hid crack-cocaine and heroin in Kinder-Eggs jailed"
+      "title": "Arrests within five minutes of Salford arson attack after police dogs deployed"
     },
     {
       "slot_id": "last_24h-03",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 3,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-plans-unveiled-another-100-homes-35114556-21379e991b7c",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-m60-traffic-live-drivers-face-35117630-59ca739dcf51",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-complaints-government-over-george-best-35116591-a59188b02006"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-life-threatening-condition-woman-35118787-2e1a9f399ab2"
       ],
       "required": false,
       "must_show": false,
-      "selection_reason": "Selected in last_24h shortlist before writing.",
-      "score_snapshot": 204.25,
-      "story_key": "topic:planning:bury council bury plans unveiled for another 100 homes in the bury countryside|announced|2026 12 29",
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 196.25,
+      "story_key": "story:trafford centre|closed|trafford|follow up|2026 12 30",
       "prose_source": "model",
       "source_label": "MEN Latest News",
-      "title": "Plans unveiled for another 100 homes in the Bury countryside"
+      "title": "M60 traffic RECAP as drivers face long queues after crash near Trafford Centre"
     },
     {
       "slot_id": "last_24h-04",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 4,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-rushed-hospital-after-east-35112916-374a14653402",
+      "primary_fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-30-want-a-secure-bike-hangar-on-your-street-altrincham-residents-urged-to-have-their-say-9e8d7a49e1cc",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-issue-urgent-appeal-missing-35114694-60339ef3e3b2"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-new-year-honours-leading-members-35118046-649c32b5ecc3"
       ],
       "required": false,
       "must_show": false,
-      "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 202.75,
-      "story_key": "story:public safety after incident|manchester|man rushed to hospital after east manchester stabbing|new story|2026 12 29",
+      "selection_reason": "Selected in last_24h shortlist before writing.",
+      "score_snapshot": 194.0,
+      "story_key": "topic:planning:old trafford trafford council trafford altrincham old trafford want a secure bike hangar on your street altrincham residents urged to have t|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "MEN News Sitemap",
-      "title": "Man rushed to hospital after east Manchester stabbing"
+      "source_label": "Altrincham Today",
+      "title": "Want a secure bike hangar on your street? Altrincham residents urged to have their say"
     },
     {
       "slot_id": "last_24h-05",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 5,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-based-cuban-businessman-concerned-35116040-70be8472fc85",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-33-killers-brought-justice-greater-35050393-a138829d7f64",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-coroners-concerns-over-criminals-changing-35114802-272004b96efd"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-woman-rushed-hospital-after-being-35119707-b715659db56e"
       ],
       "required": false,
       "must_show": false,
-      "selection_reason": "Selected in last_24h shortlist before writing.",
-      "score_snapshot": 201.25,
-      "story_key": "topic:planning:manchester manchester based cuban businessman concerned for family after donald trump launches strikes|new story|2026 12 29",
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 186.75,
+      "story_key": "topic:incident:bolton the 33 killers brought to justice in greater manchester in 2026|same story new facts|2026 12 31",
       "prose_source": "model",
-      "source_label": "MEN Latest News",
-      "title": "Manchester-based Cuban businessman concerned for family after Donald Trump launches strikes"
+      "source_label": "MEN",
+      "title": "The 33 killers brought to justice in Greater Manchester in 2026"
     },
     {
       "slot_id": "last_24h-06",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 6,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-cordon-outside-rock-shopping-35116389-c88d9cee0667",
+      "primary_fingerprint": "url-bbc-com-news-articles-c9vggp5y64yzo-a60052312d93",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-neighbours-hear-screaming-man-found-35115299-ea7936dc1735"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-tributes-paid-governor-strangeways-prison-35119968-efeaf187012d"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 199.75,
-      "story_key": "story:public safety after incident|bury|why there was a huge cordon outside the rock shopping centre in bury today|new story|2026 12 29",
+      "score_snapshot": 185.75,
+      "story_key": "topic:incident:manchester rabbi who blocked doors in manchester synagogue attack appointed obe|rejected|2026 12 30",
       "prose_source": "model",
-      "source_label": "MEN",
-      "title": "Why there was a huge cordon outside The Rock shopping centre in Bury today"
+      "source_label": "BBC Manchester",
+      "title": "Rabbi who blocked doors in Manchester synagogue attack appointed OBE"
     },
     {
       "slot_id": "last_24h-07",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 7,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-how-three-vast-new-tower-35114813-dab4ae60cafa",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-new-coliseum-new-market-new-35088962-285ed738dee6",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-eight-person-hmo-plan-grand-35115035-99930447e177"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-emergency-response-dovestone-reservoir-35116777-4fa810bc36c7"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in last_24h shortlist before writing.",
-      "score_snapshot": 192.25,
-      "story_key": "topic:planning:salford how three vast new tower blocks containing 800 homes could look if approved for salford riverside|approved|2026 12 29",
+      "score_snapshot": 184.25,
+      "story_key": "topic:planning:oldham council gmca oldham stockport a new coliseum a new market and a new school what people in oldham can expect in 2027|new story|2026 12 31",
       "prose_source": "model",
       "source_label": "MEN Latest News",
-      "title": "How three vast new tower blocks containing 800 homes could look if approved for Salford riverside"
+      "title": "A new Coliseum, a new market, and a new school: what people in Oldham can expect in 2027"
     },
     {
       "slot_id": "last_24h-08",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 8,
-      "primary_fingerprint": "url-bbc-com-news-articles-c5djjyzz34l8o-597026b9ca41",
+      "primary_fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-30-m56-between-hale-and-bowdon-to-shut-overnight-for-nine-nights-in-early-2027-644a4c971c4e",
       "backup_fingerprints": [
-        "url-aboutmanchester-co-uk-man-in-his-40s-in-hospital-with-serious-injuries-after-oldham-stabbing-e28215ef413d"
+        "url-oldham-gov-uk-news-article-2991-warning-to-rogue-recyclers-who-can-cost-council-thousands-of-pounds-7c538b52e710"
       ],
       "required": false,
       "must_show": false,
-      "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 188.75,
-      "story_key": "topic:incident:manchester coroner raises name change concerns after ruling fraudster killed heiress wife|new story|2026 12 29",
+      "selection_reason": "Selected in last_24h shortlist before writing.",
+      "score_snapshot": 181.0,
+      "story_key": "story:manchester airport|closed|manchester|announced|2026 12 30",
       "prose_source": "model",
-      "source_label": "BBC Manchester public safety fallback",
-      "title": "Coroner raises name change concerns after ruling fraudster killed heiress wife"
+      "source_label": "Altrincham Today",
+      "title": "M56 between Hale and Bowdon to shut overnight for nine nights in early 2027"
     },
     {
       "slot_id": "last_24h-09",
       "section": "Свежие новости",
       "block": "last_24h",
       "position": 9,
-      "primary_fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-parts-stockport-change-forever-regeneration-35097305-1f53636abf9a"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 188.75,
-      "story_key": "topic:incident:salford man shot and found unconscious in cadishead street in salford|new story|2026 12 29",
+      "score_snapshot": 180.75,
+      "story_key": "topic:incident:bolton wigan the biggest breaking news stories from greater manchester in 2026|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "BBC Manchester",
-      "title": "Man shot and found unconscious in Cadishead Street in Salford"
+      "source_label": "MEN",
+      "title": "The biggest breaking news stories from Greater Manchester in 2026"
     },
     {
       "slot_id": "transport-01",
       "section": "Общественный транспорт сегодня",
       "block": "transport",
       "position": 1,
-      "primary_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-east-midlands-railway-disruption-between-manchester-piccadilly-and-buxton-sheffi-b67fceddda57",
+      "primary_fingerprint": "url-tfgm-com-travel-updates-travel-alerts-mount-road-manchester-bus-stop-closure-6b8fe4f25e62",
       "backup_fingerprints": [],
       "required": true,
       "must_show": true,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 244.5,
-      "story_key": "story:northern|transpennine express|transport|manchester|new story|2026 12 30",
+      "score_snapshot": 273.0,
+      "story_key": "story:tfgm|closed|manchester|new story|2026 12 31",
       "prose_source": "synthetic",
-      "source_label": "National Rail Enquiries",
-      "title": "East Midlands Railway: Disruption between Manchester Piccadilly and Buxton / Sheffield"
+      "source_label": "TfGM",
+      "title": "Mount Road, Manchester - Bus Stop Closure"
     },
     {
       "slot_id": "transport-02",
       "section": "Общественный транспорт сегодня",
       "block": "transport",
       "position": 2,
-      "primary_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr-8a41064db4bc",
+      "primary_fingerprint": "url-tfgm-com-travel-updates-travel-alerts-location-rail-disruption-5172cbc0fa9e",
       "backup_fingerprints": [],
       "required": true,
       "must_show": true,
-      "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 237.5,
-      "story_key": "story:northern|manchester airport|transport|bolton|manchester|same story new facts|2026 12 30",
+      "selection_reason": "Included for the current digest.",
+      "score_snapshot": 248.0,
+      "story_key": "story:tfgm|transport|salford|new story|2026 12 31",
       "prose_source": "synthetic",
-      "source_label": "National Rail Enquiries",
-      "title": "Amended late night / early morning Northern services between Bolton and Preston from Monday 28 to Thursday 31 December"
+      "source_label": "TfGM",
+      "title": "Location rail disruption"
     },
     {
       "slot_id": "transport-03",
       "section": "Общественный транспорт сегодня",
       "block": "transport",
       "position": 3,
-      "primary_fingerprint": "url-bbc-com-news-articles-cr933lgj4e2eo-709c43676045",
+      "primary_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-cleared-disruption-to-northern-services-between-manchester-piccadilly-and-alderl-b4e3b98735da",
       "backup_fingerprints": [],
       "required": true,
       "must_show": true,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 213.75,
-      "story_key": "story:bbc|metrolink|tfgm|closed|bury|same story new facts|2026 12 27",
+      "score_snapshot": 238.5,
+      "story_key": "story:northern|transport|manchester|new story|2026 12 31",
       "prose_source": "synthetic",
-      "source_label": "BBC Manchester",
-      "title": "Bury and Radcliffe Metrolink passengers face 37-day tram closure"
+      "source_label": "National Rail Enquiries",
+      "title": "CLEARED: Disruption to Northern services between Manchester Piccadilly and Alderley Edge"
     },
     {
       "slot_id": "transport-04",
       "section": "Общественный транспорт сегодня",
       "block": "transport",
       "position": 4,
-      "primary_fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
+      "primary_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-amended-late-night-early-morning-northern-services-between-bolton-and-preston-fr-8a41064db4bc",
       "backup_fingerprints": [],
       "required": true,
       "must_show": true,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 185.75,
-      "story_key": "story:bbc|northern|transport|manchester|same story rehash|2026 12 27",
+      "score_snapshot": 237.5,
+      "story_key": "story:northern|manchester airport|transport|bolton|manchester|same story new facts|2026 12 31",
       "prose_source": "synthetic",
-      "source_label": "BBC Manchester",
-      "title": "LNER: Do not travel warning as 'extremely busy' services expected"
+      "source_label": "National Rail Enquiries",
+      "title": "Amended late night / early morning Northern services between Bolton and Preston from Monday 28 to Thursday 31 December"
+    },
+    {
+      "slot_id": "transport-05",
+      "section": "Общественный транспорт сегодня",
+      "block": "transport",
+      "position": 5,
+      "primary_fingerprint": "url-tfgm-com-travel-updates-travel-alerts-york-street-heywood-utility-works-c2b0f6a987a4",
+      "backup_fingerprints": [],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 233.0,
+      "story_key": "story:tfgm|transport|rochdale|new story|2026 12 31",
+      "prose_source": "synthetic",
+      "source_label": "TfGM",
+      "title": "York Street, Heywood - Utility Works"
+    },
+    {
+      "slot_id": "transport-06",
+      "section": "Общественный транспорт сегодня",
+      "block": "transport",
+      "position": 6,
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
+      "backup_fingerprints": [],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 228.75,
+      "story_key": "story:transpennine express|transport||same story new facts|2026 12 30",
+      "prose_source": "synthetic",
+      "source_label": "MEN",
+      "title": "Are buses, trains and trams running on New Year's Day 2027?"
     },
     {
       "slot_id": "today_focus-01",
       "section": "Что важно сегодня",
       "block": "today_focus",
       "position": 1,
-      "primary_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-holidaymakers-warning-over-35117371-718f3902e7e8",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 98165.0,
-      "story_key": "topic:local_cost:bolton council bolton christmas and new year 2026 support for bolton residents bolton council|reopened|2026 12 23",
+      "score_snapshot": 99127.25,
+      "story_key": "story:manchester airport|closed|manchester|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "Bolton Council",
-      "title": "Christmas and New Year 2026: Support for Bolton residents - Bolton Council"
+      "source_label": "MEN Latest News",
+      "title": "Manchester Airport holidaymakers warning over M56 motorway closures"
+    },
+    {
+      "slot_id": "today_focus-02",
+      "section": "Что важно сегодня",
+      "block": "today_focus",
+      "position": 2,
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-appeal-after-attack-tesco-35117118-817b35c0be11",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 97177.25,
+      "story_key": "topic:incident:manchester city centre cctv appeal after attack on tesco staff in alley in manchester city centre|appeal updated|2026 12 30",
+      "prose_source": "model",
+      "source_label": "MEN Latest News",
+      "title": "CCTV appeal after 'attack on Tesco staff in alley' in Manchester city centre"
     },
     {
       "slot_id": "football-01",
       "section": "Футбол",
       "block": "football",
       "position": 1,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-geronimo-rulli-vs-everton-35116647-e057bfa546f9",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-names-manchester-united-35120787-c0d55ff73ab7",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-transfer-news-live-35110190-51fe89c7cb42",
-        "url-manchestereveningnews-co-uk-sport-football-how-manchester-united-should-line-35115101-c1a462e9515a"
+        "url-theguardian-com-football-2026-dec-29-premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing-151ccb081b68",
+        "url-youtube-com-watch-5ad090a99ae2"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in football shortlist before writing.",
-      "score_snapshot": 225.75,
-      "story_key": "topic:local_cost:manchester what geronimo rulli did vs everton gives enzo maresca a gianluigi donnarumma headache|same story new facts|2026 12 30",
+      "score_snapshot": 156.25,
+      "story_key": "topic:local_cost:manchester mauricio pochettino names manchester united player who can be the best in the world|event this week|2026 12 31",
       "prose_source": "model",
-      "source_label": "MEN Manchester City",
-      "title": "What Geronimo Rulli did vs Everton gives Enzo Maresca a Gianluigi Donnarumma headache"
+      "source_label": "MEN Manchester United",
+      "title": "Mauricio Pochettino names Manchester United player who can be the best in the world"
     },
     {
       "slot_id": "football-02",
       "section": "Футбол",
       "block": "football",
       "position": 2,
-      "primary_fingerprint": "url-theguardian-com-football-2026-dec-26-newcastle-manchester-city-premier-league-match-report-5e2e2d333335",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-man-city-already-made-three-35117509-a203320caa91",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-sport-football-football-news-cristiano-ronaldo-man-united-owners-35116442-1f426b8b1c16",
-        "url-theguardian-com-football-2026-dec-28-marcus-rashford-manchester-united-redemption-arc-3a67016cbb9b"
+        "url-manchestereveningnews-co-uk-sport-football-football-news-man-united-transfer-news-live-35121080-da7ef6d39f69",
+        "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-drops-erling-haaland-35117290-a6f16df08cc0"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in football shortlist before writing.",
-      "score_snapshot": 196.75,
-      "story_key": "topic:incident:manchester doku earns manchester city win at newcastle after another donnarumma howler|appeal updated|2026 12 26",
+      "score_snapshot": 113.75,
+      "story_key": "topic:local_cost:manchester trafford man city have already made three moves to secure their next number one|same story new facts|2026 12 30",
       "prose_source": "model",
-      "source_label": "Guardian Manchester City",
-      "title": "Doku earns Manchester City win at Newcastle after another Donnarumma howler"
+      "source_label": "MEN Manchester City",
+      "title": "Man City have already made three moves to secure their next number one"
     },
     {
       "slot_id": "football-03",
       "section": "Футбол",
       "block": "football",
       "position": 3,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-sport-football-manchester-united-transfer-show-given-35114573-f1fb878af554",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-manchester-united-best-long-reads-35090224-4e788eb09326",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-says-man-city-35116645-a015e252e7b1",
-        "url-manchestereveningnews-co-uk-sport-football-football-news-gianluigi-donnarumma-reaction-speaks-volumes-35116495-8d764cd35748"
+        "url-mancity-com-news-mens-man-city-training-gallery-28-december-63934072-9bb6d008b3de",
+        "url-manchestereveningnews-co-uk-sport-football-football-news-rayan-cherki-offers-reminder-what-35120049-9853e509de78"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in football shortlist before writing.",
-      "score_snapshot": 157.25,
-      "story_key": "story:manchester united|opened|manchester|new story|2026 12 30",
+      "score_snapshot": 109.25,
+      "story_key": "story:manchester united|opened|manchester|new story|2026 12 31",
       "prose_source": "model",
       "source_label": "MEN Manchester United",
-      "title": "Manchester United transfer will show they have given up on one of their untouchables"
+      "title": "The 10 best Manchester United long reads of 2026"
+    },
+    {
+      "slot_id": "weekend_activities-01",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 1,
+      "primary_fingerprint": "event-event-car-boot-directory-2027-01-02-4d16203930a2",
+      "backup_fingerprints": [
+        "event-event-a-christmas-carol-2026-12-31-lowry-371870a49b12"
+      ],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 341.5,
+      "story_key": "event:car boot directory|2027 01 02|",
+      "prose_source": "deterministic",
+      "source_label": "Bolton Car Boot Sale",
+      "title": "Car Boot Directory"
+    },
+    {
+      "slot_id": "weekend_activities-02",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 2,
+      "primary_fingerprint": "event-event-the-big-stockport-car-boot-romiley-2027-01-03-waterside-farm-otterspool-road-b4d3dc84a3b5",
+      "backup_fingerprints": [
+        "event-event-flight-club-manchester-brunch-social-2027-01-02-892c91d3ff63"
+      ],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 185.0,
+      "story_key": "event:the big stockport car boot romiley|2027 01 03|waterside farm otterspool road",
+      "prose_source": "deterministic",
+      "source_label": "The BIG Stockport Car Boot",
+      "title": "The BIG Stockport Car Boot, Romiley"
+    },
+    {
+      "slot_id": "weekend_activities-03",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 3,
+      "primary_fingerprint": "event-event-new-smithfield-sunday-market-and-car-boot-2027-01-03-new-smithfield-market-openshaw-8e4110ff624d",
+      "backup_fingerprints": [
+        "event-event-electric-shuffle-manchester-brunch-2027-01-02-59ebafc952b8"
+      ],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 159.0,
+      "story_key": "event:new smithfield sunday market and car boot|2027 01 03|new smithfield market openshaw",
+      "prose_source": "deterministic",
+      "source_label": "New Smithfield Sunday Market",
+      "title": "New Smithfield Sunday Market and Car Boot"
+    },
+    {
+      "slot_id": "weekend_activities-04",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 4,
+      "primary_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+      "backup_fingerprints": [
+        "event-event-magic-at-the-midland-2027-01-03-07cae8d8943d"
+      ],
+      "required": true,
+      "must_show": true,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 115.0,
+      "story_key": "event:burnage rfc car boot sale|2027 05 10|burnage rfc",
+      "prose_source": "deterministic",
+      "source_label": "Burnage RFC Car Boot Sale",
+      "title": "Burnage RFC Car Boot Sale"
+    },
+    {
+      "slot_id": "weekend_activities-05",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 5,
+      "primary_fingerprint": "event-event-a-very-messy-christmas-2026-12-31-lowry-18c12b64b368",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Selected in weekend_activities shortlist before writing.",
+      "score_snapshot": 147.75,
+      "story_key": "event:a very messy christmas|2026 12 31|lowry",
+      "prose_source": "deterministic",
+      "source_label": "The Lowry",
+      "title": "A Very Messy Christmas"
+    },
+    {
+      "slot_id": "weekend_activities-06",
+      "section": "Выходные в GM",
+      "block": "weekend_activities",
+      "position": 6,
+      "primary_fingerprint": "event-id-skiddle-com-bf456f5f9881-2e177c386e4f",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 117.0,
+      "story_key": "event:saturday afternoon showcase creatures comedy club|2027 01 02|creatures comedy club",
+      "prose_source": "deterministic",
+      "source_label": "Skiddle Manchester Comedy",
+      "title": "Saturday Afternoon Showcase | Creatures Comedy Club"
     },
     {
       "slot_id": "city_watch-01",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 1,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-stabbed-near-oldham-subway-35113000-fc96b20c44e1",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-cordon-street-trafford-after-35118510-a4f89b69ca33",
       "backup_fingerprints": [
-        "url-manchestereveningnews-co-uk-news-greater-manchester-news-20-year-old-oldham-who-35022324-efae0268f22f"
+        "url-manchestereveningnews-co-uk-news-greater-manchester-news-deep-space-telescope-oldham-councils-35075778-4a2157e5ef69"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 99170.75,
-      "story_key": "story:public safety after incident|oldham|man stabbed near oldham subway as police search for two suspects|new story|2026 12 29",
+      "score_snapshot": 98175.75,
+      "story_key": "story:old trafford|closed|opened|trafford|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "MEN News Sitemap",
-      "title": "Man stabbed near Oldham subway as police search for two suspects"
+      "source_label": "MEN",
+      "title": "Police cordon off street in Trafford after man found dead"
     },
     {
       "slot_id": "city_watch-02",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 2,
-      "primary_fingerprint": "url-bolton-gov-uk-news-article-2176-bolton-council-updates-on-festive-parking-in-town-centre-707d40295251",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-how-three-vast-new-tower-35114813-dab4ae60cafa",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 184.75,
-      "story_key": "topic:local_cost:bolton council bolton bolton council updates on festive parking in town centre bolton council|announced|2026 12 24",
+      "score_snapshot": 95187.0,
+      "story_key": "topic:planning:salford how three vast new tower blocks containing 800 homes could look if approved for salford riverside|approved|2026 12 29",
       "prose_source": "model",
-      "source_label": "Bolton Council",
-      "title": "Bolton Council updates on festive parking in town centre - Bolton Council"
+      "source_label": "MEN Latest News",
+      "title": "How three vast new tower blocks containing 800 homes could look if approved for Salford riverside"
     },
     {
       "slot_id": "city_watch-03",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 3,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-year-astley-warehouses-saga-people-35098218-ebe24145f5da",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-snow-possible-greater-manchester-met-35117943-be10acf82b6d",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 181.75,
-      "story_key": "topic:planning:trafford wigan a year in the astley warehouses saga as people power triumphs but what comes next|rejected|2026 12 30",
+      "score_snapshot": 93109.5,
+      "story_key": "story:northern|news||same story new facts|2026 12 30",
       "prose_source": "model",
       "source_label": "MEN Latest News",
-      "title": "A year in the Astley Warehouses saga as ‘people power' triumphs: But what comes next?"
+      "title": "Snow 'possible' in Greater Manchester as Met Office forecasts 'disruptive' wintry weather"
     },
     {
       "slot_id": "city_watch-04",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 4,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-called-council-weeks-still-35115798-8ec264579b4a",
+      "primary_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
-      "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 175.5,
-      "story_key": "topic:local_cost:manchester man called the council for weeks and still spent christmas in a freezing flat|new story|2026 12 29",
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 90175.75,
+      "story_key": "topic:local_cost:bolton council bolton christmas and new year 2026 support for bolton residents bolton council|reopened|2026 12 23",
       "prose_source": "model",
-      "source_label": "MEN",
-      "title": "Man called the council for weeks and 'still spent Christmas in a freezing flat'"
+      "source_label": "Bolton Council",
+      "title": "Christmas and New Year 2026: Support for Bolton residents - Bolton Council"
     },
     {
       "slot_id": "city_watch-05",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 5,
-      "primary_fingerprint": "url-bbc-com-news-articles-c3vg2d0d59pwo-70a550a4d02a",
+      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-cordon-outside-rock-shopping-35116389-c88d9cee0667",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
-      "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 166.25,
-      "story_key": "topic:planning:they left the uk for a better life abroad how did it work out|new story|2026 12 29",
+      "selection_reason": "Protected item selected before size limits.",
+      "score_snapshot": 87176.75,
+      "story_key": "story:public safety after incident|bury|why there was a huge cordon outside the rock shopping centre in bury today|new story|2026 12 29",
       "prose_source": "model",
-      "source_label": "BBC Manchester",
-      "title": "They left the UK for a better life abroad - how did it work out?"
+      "source_label": "MEN News Sitemap",
+      "title": "Why there was a huge cordon outside The Rock shopping centre in Bury today"
     },
     {
       "slot_id": "city_watch-06",
       "section": "Городской радар",
       "block": "city_watch",
       "position": 6,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-criminals-locked-up-greater-manchester-35057050-ed8c9e3a1fdd",
-      "backup_fingerprints": [],
-      "required": false,
-      "must_show": false,
-      "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 149.5,
-      "story_key": "topic:incident:the criminals locked up in greater manchester in 2026 part one full details of each case from january to june|new story|2026 12 29",
-      "prose_source": "model",
-      "source_label": "MEN",
-      "title": "The criminals locked up in Greater Manchester in 2026 Part One: Full details of each case from January to June"
-    },
-    {
-      "slot_id": "city_watch-07",
-      "section": "Городской радар",
-      "block": "city_watch",
-      "position": 7,
-      "primary_fingerprint": "url-bbc-com-news-articles-cm1dd4z990keo-e0520e6e819d",
+      "primary_fingerprint": "url-businesscloud-co-uk-news-steph-houghton-shares-joy-of-first-christmas-as-a-mum-36065eb6201c",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 144.25,
-      "story_key": "story:bbc|northern|closed|wigan|new story|2026 12 29",
+      "score_snapshot": 84037.0,
+      "story_key": "story:manchester city|news|manchester|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "BBC Manchester public safety fallback",
-      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies, aged 74"
-    },
-    {
-      "slot_id": "city_watch-08",
-      "section": "Городской радар",
-      "block": "city_watch",
-      "position": 8,
-      "primary_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-wildlife-park-welcomes-endangered-new-35113078-f3c3751b050e",
-      "backup_fingerprints": [],
-      "required": false,
-      "must_show": false,
-      "selection_reason": "Selected in city_watch shortlist before writing.",
-      "score_snapshot": 110.75,
-      "story_key": "topic:generic:men news sitemap wildlife park welcomes endangered new arrival 700 miles away from france",
-      "prose_source": "model",
-      "source_label": "MEN News Sitemap",
-      "title": "Wildlife park welcomes endangered new arrival 700 miles away from France"
+      "source_label": "BusinessCloud",
+      "title": "Steph Houghton shares joy of first Christmas as a mum"
     },
     {
       "slot_id": "tech_business-01",
       "section": "IT и бизнес",
       "block": "tech_business",
       "position": 1,
-      "primary_fingerprint": "url-aboutmanchester-co-uk-how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project-c4bf3d50a40e",
+      "primary_fingerprint": "url-prolificnorth-co-uk-news-autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge-da1089e1bc6a",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Selected in tech_business shortlist before writing.",
-      "score_snapshot": 110.75,
-      "story_key": "topic:local_cost:how greater manchester firms can plan and price a first bespoke software project|new story|2026 12 29",
+      "score_snapshot": 97107.75,
+      "story_key": "story:prolific north|agency york open studios|opened|manchester|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "About Manchester News",
-      "title": "How Greater Manchester firms can plan and price a first bespoke software project"
+      "source_label": "Prolific North Manchester",
+      "title": "Prolific North"
     },
     {
-      "slot_id": "professional_events-01",
-      "section": "Business/tech события для тебя",
-      "block": "professional_events",
-      "position": 1,
-      "primary_fingerprint": "event-event-chamber-the-wellbeing-workout-on-tour-run-club-january-wednesday-6-jan-2027-6-50am-9am-2027-01-06-manchester-d569f0e75cea",
+      "slot_id": "tech_business-02",
+      "section": "IT и бизнес",
+      "block": "tech_business",
+      "position": 2,
+      "primary_fingerprint": "url-aboutmanchester-co-uk-how-to-make-money-from-decluttering-your-bookshelves-in-greater-manchester-bf9935c7483c",
       "backup_fingerprints": [],
-      "required": true,
-      "must_show": true,
-      "selection_reason": "Selected in professional_events shortlist before writing.",
-      "score_snapshot": 587.0,
-      "story_key": "event:chamber the wellbeing workout on tour run club january wednesday 6 jan 2027 6 50am 9am|2027 01 06|manchester",
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Selected in tech_business shortlist before writing.",
+      "score_snapshot": 95021.75,
+      "story_key": "story:news|bolton|salford|stockport|how to make money from decluttering your bookshelves in greater manchester|new story|2026 12 30",
       "prose_source": "model",
-      "source_label": "GM Chamber Events",
-      "title": "Chamber & The Wellbeing Workout on Tour Run Club - January Wednesday 6 Jan 2027 6:50am - 9am"
+      "source_label": "About Manchester News",
+      "title": "How to Make Money from Decluttering Your Bookshelves in Greater Manchester"
     },
     {
       "slot_id": "future_announcements-01",
       "section": "Дальние анонсы",
       "block": "future_announcements",
       "position": 1,
-      "primary_fingerprint": "event-id-skiddle-com-676f45d6ce33-7eb32b500ccf",
-      "backup_fingerprints": [
-        "event-event-tai-chi-for-beginners-2027-01-21-crescent-road-day-centre-23-to-25-crescent-road-a3c6d3e3eb32"
-      ],
-      "required": false,
-      "must_show": false,
-      "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 164.5,
-      "story_key": "event:sean collins good to be here creatures tour show|2027 01 29|creatures comedy club",
-      "prose_source": "deterministic",
-      "source_label": "Skiddle Manchester Comedy",
-      "title": "Sean Collins - Good To Be Here | Creatures Tour Show"
-    },
-    {
-      "slot_id": "future_announcements-02",
-      "section": "Дальние анонсы",
-      "block": "future_announcements",
-      "position": 2,
-      "primary_fingerprint": "event-id-skiddle-com-666842929396-8aa3db7814ac",
+      "primary_fingerprint": "event-id-skiddle-com-ebaf6b6c21a2-c42055a6c160",
       "backup_fingerprints": [
         "event-event-funnyboyz-manchester-presents-benidorm-bingo-2027-01-09-funnyboyz-manchester-2fafefa494ac"
       ],
       "required": false,
       "must_show": false,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 114.5,
-      "story_key": "event:saturday afternoon showcase creatures comedy club|2027 01 09|creatures comedy club",
+      "score_snapshot": 145.5,
+      "story_key": "event:saturday night showcase creatures comedy club|2027 01 23|creatures comedy club",
       "prose_source": "deterministic",
       "source_label": "Skiddle Manchester Comedy",
-      "title": "Saturday Afternoon Showcase | Creatures Comedy Club"
+      "title": "Saturday Night Showcase | Creatures Comedy Club"
     },
     {
       "slot_id": "ticket_radar-01",
       "section": "Билеты / Ticket Radar",
       "block": "ticket_radar",
       "position": 1,
-      "primary_fingerprint": "event-event-shing02-29th-january-2027-2027-01-29-manchester-academy-0faadf1f4ca4",
+      "primary_fingerprint": "event-event-swan-lake-sunday-3-january-2027-2027-01-03-bridgewater-hall-71216e356833",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Structured writer template will produce the visible line.",
-      "score_snapshot": 20.0,
-      "story_key": "event:shing02 29th january 2027|2027 01 29|manchester academy",
+      "score_snapshot": 38.0,
+      "story_key": "event:swan lake sunday 3 january 2027|2027 01 03|bridgewater hall",
       "prose_source": "deterministic",
-      "source_label": "Manchester Academy",
-      "title": "SHING02 - 29th January 2027"
+      "source_label": "Bridgewater Hall",
+      "title": "Swan Lake | Sunday 3 January 2027"
     },
     {
       "slot_id": "ticket_radar-02",
       "section": "Билеты / Ticket Radar",
       "block": "ticket_radar",
       "position": 2,
-      "primary_fingerprint": "event-event-thorn-29th-january-2027-2027-01-29-manchester-academy-e3a015567e49",
+      "primary_fingerprint": "event-event-anthony-gomes-30th-january-2027-2027-01-30-manchester-academy-65e840ca49fd",
       "backup_fingerprints": [],
       "required": false,
       "must_show": false,
       "selection_reason": "Structured writer template will produce the visible line.",
       "score_snapshot": 20.0,
-      "story_key": "event:thorn 29th january 2027|2027 01 29|manchester academy",
+      "story_key": "event:anthony gomes 30th january 2027|2027 01 30|manchester academy",
       "prose_source": "deterministic",
       "source_label": "Manchester Academy",
-      "title": "Thorn - 29th January 2027"
+      "title": "Anthony Gomes - 30th January 2027"
+    },
+    {
+      "slot_id": "ticket_radar-03",
+      "section": "Билеты / Ticket Radar",
+      "block": "ticket_radar",
+      "position": 3,
+      "primary_fingerprint": "event-event-ashley-cooke-30th-january-2027-2027-01-30-manchester-academy-1f11145ad6e4",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 20.0,
+      "story_key": "event:ashley cooke 30th january 2027|2027 01 30|manchester academy",
+      "prose_source": "deterministic",
+      "source_label": "Manchester Academy",
+      "title": "Ashley Cooke - 30th January 2027"
+    },
+    {
+      "slot_id": "ticket_radar-04",
+      "section": "Билеты / Ticket Radar",
+      "block": "ticket_radar",
+      "position": 4,
+      "primary_fingerprint": "event-event-jean-carn-30th-january-2027-2027-01-30-manchester-academy-0cbe7fd492fe",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 20.0,
+      "story_key": "event:jean carn 30th january 2027|2027 01 30|manchester academy",
+      "prose_source": "deterministic",
+      "source_label": "Manchester Academy",
+      "title": "Jean Carn - 30th January 2027"
+    },
+    {
+      "slot_id": "ticket_radar-05",
+      "section": "Билеты / Ticket Radar",
+      "block": "ticket_radar",
+      "position": 5,
+      "primary_fingerprint": "event-event-r-ry-30th-january-2027-2027-01-30-manchester-academy-a57d6e15a724",
+      "backup_fingerprints": [],
+      "required": false,
+      "must_show": false,
+      "selection_reason": "Structured writer template will produce the visible line.",
+      "score_snapshot": 20.0,
+      "story_key": "event:r ry 30th january 2027|2027 01 30|manchester academy",
+      "prose_source": "deterministic",
+      "source_label": "Manchester Academy",
+      "title": "RØRY - 30th January 2027"
     },
     {
       "slot_id": "russian_events-01",
       "section": "Русскоязычные концерты и стендап UK",
       "block": "russian_events",
       "position": 1,
-      "primary_fingerprint": "event-id-jsonld-event-bcd719cad776-88f24ed92afe",
+      "primary_fingerprint": "event-id-jsonld-event-3a9c03ec7a66-3dfb6324abc0",
       "backup_fingerprints": [],
       "required": true,
       "must_show": true,
       "selection_reason": "Protected item selected before size limits.",
-      "score_snapshot": 175.5,
-      "story_key": "event:murat dalk l|2027 01 29|indigo at the o2",
+      "score_snapshot": 201.5,
+      "story_key": "event:наталка карпа|2027 01 30|brixton jamm",
       "prose_source": "deterministic",
       "source_label": "MTicket Russian Concerts",
-      "title": "Murat Dalkılıç"
+      "title": "Наталка Карпа"
     }
   ],
   "today_focus_board": {
@@ -1033,346 +1227,370 @@
     "from_city_watch": 0
   },
   "ticket_notability": {
-    "stamped": 816,
-    "artists": 296,
+    "stamped": 812,
+    "artists": 291,
     "preexisting_tier_conflicts": {}
   },
   "out_sample": [
     {
-      "fingerprint": "url-bbc-com-news-articles-cm9wwjerwq9qo-67f3d621ef59",
-      "title": "The daring flight where a plane land on Helvellyn 100 years ago",
+      "fingerprint": "url-bbc-com-news-articles-cm1dd4z990keo-e0520e6e819d",
+      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies aged 74",
       "section": "Свежие новости",
-      "reason": "contract_drop:editorial_filler"
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-cmpqq2rqj9yyo-728fc8157d3f",
+      "title": "Driver, 80, dies after Christmas Day crash on M62 near Warrington",
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_already_published"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-cj755dlep045o-784e154ba161",
+      "title": "Football club in Wigan 'dismayed' by quad bike damage",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-crd99nyl82n1o-6a9aa535cea6",
+      "title": "Consultation under way on plans for 2,500 homes near Manchester Airport",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-c9rkknkxzj80o-1571915dd653",
+      "title": "From Traitors to pie-eating: BBC North West 2026 quiz of the year",
+      "section": "Городской радар",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-c9vggp5y64yzo-a60052312d93",
+      "title": "Rabbi who blocked doors in Manchester synagogue attack appointed OBE",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
     },
     {
       "fingerprint": "url-bbc-com-news-articles-cm1dd4z990keo-e0520e6e819d",
-      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies, aged 74",
+      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies aged 74",
+      "section": "Городской радар",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-cklyy19830jzo-931611b0c349",
+      "title": "Russ Winstanley on his beloved Wigan Casino all-nighters",
       "section": "Свежие новости",
       "reason": "cheap_same_run_duplicate"
     },
     {
-      "fingerprint": "url-bbc-com-news-articles-c5djjyzz34l8o-597026b9ca41",
-      "title": "Coroner raises name change concerns after ruling fraudster killed heiress wife",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-cvj66ejk75jlo-c68d23c976d0",
-      "title": "What jury heard from husband and wife after he drugged and raped her for years",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-cm9wwjerwq9qo-67f3d621ef59",
-      "title": "The daring flight where a plane land on Helvellyn 100 years ago",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-cm1dd4z990keo-e0520e6e819d",
-      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies, aged 74",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-c5djjyzz34l8o-597026b9ca41",
-      "title": "Coroner raises name change concerns after ruling fraudster killed heiress wife",
+      "fingerprint": "url-bbc-com-news-articles-cmpqq2rqj9yyo-728fc8157d3f",
+      "title": "Driver, 80, dies after Christmas Day crash on M62 near Warrington",
       "section": "Свежие новости",
       "reason": "cheap_same_run_duplicate"
     },
     {
       "fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
       "title": "Man shot and found unconscious in Cadishead Street in Salford",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-cvj66ejk75jlo-c68d23c976d0",
-      "title": "What jury heard from husband and wife after he drugged and raped her for years",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-c3vg2d0d59pwo-70a550a4d02a",
-      "title": "They left the UK for a better life abroad - how did it work out?",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-cqly4e2mrdl5o-b05731fe269d",
-      "title": "Marple leisure centre and swimming pool were a 'long time coming'",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
-      "title": "LNER: Do not travel warning as 'extremely busy' services expected",
       "section": "Городской радар",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-woman-80s-dies-after-lancashire-35120841-179d596ed748",
+      "title": "Woman in her 80s dies after Lancashire ambulance crash",
+      "section": "Свежие новости",
+      "reason": "non_gm_regional"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-storm-eric-snow-forecast-england-35121030-1c7bf4683be0",
+      "title": "ALL of England hit with new alert as Storm Eric to bring snow and 80mph winds on New Year's Day",
+      "section": "Свежие новости",
+      "reason": "contract_drop:editorial_filler"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-village-cut-half-people-35098256-f70f95f7340c",
+      "title": "The Stockport village cut in half but people do not know how to fix it",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-33-killers-brought-justice-greater-35050393-a138829d7f64",
+      "title": "The 33 killers brought to justice in Greater Manchester in 2026",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
+      "title": "King's New Year Honours list 2027: The incredible people from Greater Manchester recognised",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-arrest-woman-during-crackdown-35120770-a48530bef150",
+      "title": "Police arrest woman during crackdown on shoplifting at retail park in Wigan",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
+      "title": "Are buses, trains and trams running on New Year's Day 2027?",
+      "section": "Городской радар",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
+      "title": "The biggest breaking news stories from Greater Manchester in 2026",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-m56-live-two-lanes-blocked-35120325-7011211fe738",
+      "title": "M56 RECAP as two lanes blocked and traffic leaving Manchester Airport affected",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-woman-rushed-hospital-after-being-35119707-b715659db56e",
+      "title": "Woman rushed to hospital after being hit by bus at Piccadilly",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-charged-attempted-murder-following-35120016-8fd801b24791",
+      "title": "Man charged with attempted murder following shooting in Salford",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-cordon-street-trafford-after-35118510-a4f89b69ca33",
+      "title": "Police cordon off street in Trafford after man found dead",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-arrests-within-five-minutes-of-35119753-dfd18439281c",
+      "title": "Arrests within five minutes of Salford arson attack after police dogs deployed",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-appeal-after-woman-sexually-35121043-72f137c38960",
+      "title": "Police appeal after woman sexually attacked in broad daylight in Warrington park",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-storm-eric-snow-forecast-england-35121030-1c7bf4683be0",
+      "title": "ALL of England hit with new alert as Storm Eric to bring snow and 80mph winds on New Year's Day",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-issues-flights-update-35121007-0bc768a17735",
+      "title": "Manchester Airport issues flights update as Met Office snow warning put in force",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-new-coliseum-new-market-new-35088962-285ed738dee6",
+      "title": "A new Coliseum, a new market, and a new school: what people in Oldham can expect in 2027",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-deep-space-telescope-oldham-councils-35075778-4a2157e5ef69",
+      "title": "From a deep space telescope to Oldham council's 'twilight zone': The Manchester Evening News's investigations and campai",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-stockport-village-cut-half-people-35098256-f70f95f7340c",
+      "title": "The Stockport village cut in half but people do not know how to fix it",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-figures-show-shocking-rise-anti-35116715-c2086074a3d5",
+      "title": "Figures show 'shocking' rise of anti-Jewish and anti-Muslim offences in Greater Manchester",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-33-killers-brought-justice-greater-35050393-a138829d7f64",
+      "title": "The 33 killers brought to justice in Greater Manchester in 2026",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-burnham-brits-its-2026-bumper-35089190-1a151b8100ae",
+      "title": "From Burnham to the Brits: It's the 2026 bumper Manchester quiz of the year",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-new-year-honours-leading-members-35118046-649c32b5ecc3",
+      "title": "New Year honours for community leaders who saved lives during Manchester synagogue attack",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
+      "title": "King's New Year Honours list 2027: The incredible people from Greater Manchester recognised",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-woman-80s-dies-after-lancashire-35120841-179d596ed748",
+      "title": "Woman in her 80s dies after Lancashire ambulance crash",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-arrest-woman-during-crackdown-35120770-a48530bef150",
+      "title": "Police arrest woman during crackdown on shoplifting at retail park in Wigan",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-m56-live-two-lanes-blocked-35120325-7011211fe738",
+      "title": "M56 RECAP as two lanes blocked and traffic leaving Manchester Airport affected",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
+      "title": "Are buses, trains and trams running on New Year's Day 2027?",
+      "section": "Городской радар",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
+      "title": "The biggest breaking news stories from Greater Manchester in 2026",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-tributes-paid-governor-strangeways-prison-35119968-efeaf187012d",
+      "title": "Tributes paid as governor of Strangeways prison during the infamous riots of 1990 dies",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-woman-rushed-hospital-after-being-35119707-b715659db56e",
+      "title": "Woman rushed to hospital after being hit by bus at Piccadilly",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-charged-attempted-murder-following-35120016-8fd801b24791",
+      "title": "Man charged with attempted murder following shooting in Salford",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-m60-traffic-live-drivers-face-35117630-59ca739dcf51",
+      "title": "M60 traffic RECAP as drivers face long queues after crash near Trafford Centre",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-arrests-within-five-minutes-of-35119753-dfd18439281c",
+      "title": "Arrests within five minutes of Salford arson attack after police dogs deployed",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cold-weather-health-alert-issued-35119514-5ff23157ea7a",
+      "title": "Cold weather health alert issued across North West as officials warn of life-threatening conditions",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-life-threatening-condition-woman-35118787-2e1a9f399ab2",
+      "title": "Man in 'life-threatening' condition and woman hurt after being hit by car in Atherton",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-cordon-street-trafford-after-35118510-a4f89b69ca33",
+      "title": "Police cordon off street in Trafford after man found dead",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-snow-possible-greater-manchester-met-35117943-be10acf82b6d",
+      "title": "Snow 'possible' in Greater Manchester as Met Office forecasts 'disruptive' wintry weather",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-holidaymakers-warning-over-35117371-718f3902e7e8",
+      "title": "Manchester Airport holidaymakers warning over M56 motorway closures",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-80-injured-christmas-day-35117480-6cfb677f976c",
+      "title": "Man, 80, injured in Christmas Day M62 horror crash dies",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-appeal-after-attack-tesco-35117118-817b35c0be11",
+      "title": "CCTV appeal after 'attack on Tesco staff in alley' in Manchester city centre",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-investigating-aldi-shoplifting-incidents-35116981-50caf09fd10e",
+      "title": "Police investigating Aldi shoplifting incidents share CCTV image of man",
+      "section": "Свежие новости",
+      "reason": "cheap_same_run_duplicate"
+    },
+    {
+      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-northern-soul-pioneer-and-bbc-35116977-1cb7f7fa73bb",
+      "title": "Northern Soul pioneer and BBC Radio DJ Russ Winstanley dies at 74",
+      "section": "Свежие новости",
       "reason": "cheap_same_run_duplicate"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-eight-person-hmo-plan-grand-35115035-99930447e177",
       "title": "Eight-person HMO plan for grand Victorian house opposite a Bolton park",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-complaints-government-over-george-best-35116591-a59188b02006",
-      "title": "Complaints to government over George Best funeral, declassified files show",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-criminals-locked-up-greater-manchester-35057050-ed8c9e3a1fdd",
-      "title": "The criminals locked up in Greater Manchester in 2026 Part One: Full details of each case from January to June",
       "section": "Городской радар",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-cordon-outside-rock-shopping-35116389-c88d9cee0667",
-      "title": "Why there was a huge cordon outside The Rock shopping centre in Bury today",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-called-council-weeks-still-35115798-8ec264579b4a",
-      "title": "Man called the council for weeks and 'still spent Christmas in a freezing flat'",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-drug-dealer-who-hid-crack-35116210-6df01c3c2cb1",
-      "title": "Drug dealer who hid crack-cocaine and heroin in Kinder-Eggs jailed",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-20-year-old-oldham-who-35022324-efae0268f22f",
-      "title": "The 20-year-old from Oldham who didn't give up despite 1,000 rejections",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-neighbours-hear-screaming-man-found-35115299-ea7936dc1735",
-      "title": "Neighbours hear 'screaming' as man found shot in Cadishead street",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-issue-urgent-appeal-missing-35114694-60339ef3e3b2",
-      "title": "Police issue urgent appeal for missing man, 39, last seen two weeks ago",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-image-released-after-prestwich-35116344-5eab1dced08a",
-      "title": "CCTV images released after Prestwich shop targeted by thieves",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-five-members-one-family-charged-35115009-c8976c4f6f79",
-      "title": "Five members of one family charged after alleged kidnapping of boy",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-asbestos-arsenic-unexploded-german-bomb-35115404-54f02b4958d3",
-      "title": "‘Asbestos', ‘arsenic' and ‘unexploded' German bomb risks as Trafford primary school demolition greenlit",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-eight-person-hmo-plan-grand-35115035-99930447e177",
-      "title": "Eight-person HMO plan for grand Victorian house opposite a Bolton park",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
+      "reason": "repeat_blocked:exact_fingerprint_already_published"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-complaints-government-over-george-best-35116591-a59188b02006",
       "title": "Complaints to government over George Best funeral, declassified files show",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_already_published"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-parts-stockport-change-forever-regeneration-35097305-1f53636abf9a",
       "title": "Parts of Stockport to change forever with regeneration and nearly 2,000 greenbelt homes",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-famous-faces-unsung-heroes-community-35091443-6fb2f8687148",
-      "title": "The famous faces, unsung heroes and community champions from Greater Manchester who have died this year",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-year-astley-warehouses-saga-people-35098218-ebe24145f5da",
       "title": "A year in the Astley Warehouses saga as ‘people power' triumphs: But what comes next?",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-my-son-died-after-falling-35073711-42570ac3ed41",
       "title": "'My son died after falling from the Maldron Hotel and I still don't know what really happened'",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
       "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-criminals-locked-up-greater-manchester-35057050-ed8c9e3a1fdd",
       "title": "The criminals locked up in Greater Manchester in 2026 Part One: Full details of each case from January to June",
       "section": "Городской радар",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-cordon-outside-rock-shopping-35116389-c88d9cee0667",
-      "title": "Why there was a huge cordon outside The Rock shopping centre in Bury today",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-man-called-council-weeks-still-35115798-8ec264579b4a",
-      "title": "Man called the council for weeks and 'still spent Christmas in a freezing flat'",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-nearly-20000-missing-bev-craigs-35073646-0f458639e21c",
-      "title": "Nearly £20,000 missing from Bev Craig's 'total' spending declared in mayoral election",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-image-released-after-prestwich-35116344-5eab1dced08a",
-      "title": "CCTV images released after Prestwich shop targeted by thieves",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-how-three-vast-new-tower-35114813-dab4ae60cafa",
-      "title": "How three vast new tower blocks containing 800 homes could look if approved for Salford riverside",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-drug-dealer-who-hid-crack-35116210-6df01c3c2cb1",
-      "title": "Drug dealer who hid crack-cocaine and heroin in Kinder-Eggs jailed",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-based-cuban-businessman-concerned-35116040-70be8472fc85",
-      "title": "Manchester-based Cuban businessman concerned for family after Donald Trump launches strikes",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-20-year-old-oldham-who-35022324-efae0268f22f",
-      "title": "The 20-year-old from Oldham who didn't give up despite 1,000 rejections",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-neighbours-hear-screaming-man-found-35115299-ea7936dc1735",
-      "title": "Neighbours hear 'screaming' as man found shot in Cadishead street",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-five-members-one-family-charged-35115009-c8976c4f6f79",
-      "title": "Five members of one family charged after alleged kidnapping of boy",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-coroners-concerns-over-criminals-changing-35114802-272004b96efd",
-      "title": "Fears raised after wife 'killed' by conman husband had no idea about his criminal past",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-huge-total-fines-dished-out-35115114-52578ea5ea7b",
-      "title": "The huge total of fines dished out in parking in Bolton disabled bays without blue badge",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-police-issue-urgent-appeal-missing-35114694-60339ef3e3b2",
-      "title": "Police issue urgent appeal for missing man, 39, last seen two weeks ago",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-greater-manchester-hit-heavy-snow-35114523-bb9a8583628f",
-      "title": "Greater Manchester hit with heavy snow this week as Met Office maps show when and where",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-everything-know-after-man-shot-35113312-2331f83f017a",
-      "title": "Forensics descend on Salford street after man shot",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-plans-unveiled-another-100-homes-35114556-21379e991b7c",
-      "title": "Plans unveiled for another 100 homes in the Bury countryside",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-cctv-images-released-after-robbery-35114320-06d17171bdfb",
-      "title": "CCTV images released after robbery at Sachas Hotel in Manchester city centre",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-hospital-issues-high-demand-ae-35113921-816bf612995d",
-      "title": "Hospital issues 'high demand' A&E warning to the public ahead of New Year",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-the-special-calming-playlist-to-35113079-d038a93aeaef",
-      "title": "The special calming playlist to mask New Year's Eve fireworks for dogs",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-casualty-taken-hospital-after-candle-35113442-9427eaf36164",
-      "title": "Person taken to hospital after candle sparks house fire in Warrington",
-      "section": "Свежие новости",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-major-m56-roadworks-start-next-35110437-a06c94f8a033",
-      "title": "Major M56 roadworks will start next week - what to expect",
-      "section": "IT и бизнес",
-      "reason": "repeat_blocked:exact_fingerprint_already_published"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-transformation-six-towns-how-tameside-35103970-4edb3a3b2bcf",
-      "title": "The transformation of six towns: How Tameside is changing in 2027",
-      "section": "Городской радар",
       "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-manchester-airport-thug-rapist-who-35050285-88e49df8f73b",
-      "title": "Manchester Airport thug, rapist who avoided justice for years and would-be terror attack - the court cases which shocked",
-      "section": "IT и бизнес",
-      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-scene-live-cordon-place-35111896-0f846ef3a651",
-      "title": "Oldham scene RECAP as cordon in place following reports of serious incident",
+      "fingerprint": "url-itv-com-news-granada-2026-12-29-police-seek-two-men-after-oldham-stabbing-leaves-man-with-serious-injuries-c8bf048f7631",
+      "title": "Police seek two men after stabbing in Oldham which left man in hospital with serious injuries",
       "section": "Городской радар",
-      "reason": "repeat_blocked:exact_fingerprint_already_published"
-    },
-    {
-      "fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-oldham-streets-blocked-police-following-35112405-805ec6043b7b",
-      "title": "Oldham streets blocked off by police following suspected knife attack",
-      "section": "Городской радар",
-      "reason": "repeat_blocked:exact_fingerprint_already_published"
+      "reason": "contract_drop:editorial_filler"
     },
     {
       "fingerprint": "url-itv-com-news-granada-2026-12-10-burnham-says-manchester-city-records-will-show-he-acted-in-the-right-way-642191d2012a",
@@ -1405,6 +1623,12 @@
       "reason": "repeat_blocked:exact_fingerprint_already_published"
     },
     {
+      "fingerprint": "url-aboutmanchester-co-uk-man-charged-with-attempted-murder-over-cadishead-shooting-4f1b1cd96c54",
+      "title": "Man charged with attempted murder over Cadishead shooting",
+      "section": "Свежие новости",
+      "reason": "backup_ineligible:rejected"
+    },
+    {
       "fingerprint": "url-manchestermill-co-uk-burnhams-new-police-squad-whitworth-ai-fbe5c436d7db",
       "title": "Burnham's new police squad",
       "section": "Городской радар",
@@ -1423,16 +1647,46 @@
       "reason": "backup_ineligible:stale"
     },
     {
-      "fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
-      "title": "Man shot and found unconscious in Cadishead Street in Salford",
+      "fingerprint": "url-manchestermill-co-uk-manchester-illegal-childrens-homes-2b1e11a193c8",
+      "title": "Revealed: Greater Manchester councils spend millions on illegal children's homes",
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
+    },
+    {
+      "fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-30-new-year-honours-2027-altrincham-runner-who-raised-34-000-for-hospice-awarded-mbe-7f6c2ab8f667",
+      "title": "New Year Honours 2027: Altrincham runner who raised £34,000 for hospice awarded MBE",
+      "section": "Свежие новости",
+      "reason": "backup_ineligible:rejected"
+    },
+    {
+      "fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-20-well-green-primary-school-in-hale-named-among-top-100-primary-schools-in-england-869099a958a1",
+      "title": "Well Green Primary School in Hale named among top 100 primary schools in England",
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
+    },
+    {
+      "fingerprint": "url-altrincham-todaynews-co-uk-news-2026-12-18-hale-man-jailed-after-sexually-abusing-boy-for-almost-a-decade-1d9fec7ba2cf",
+      "title": "Hale man jailed after sexually abusing boy for almost a decade",
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-cm1dd4z990keo-e0520e6e819d",
+      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies aged 74",
+      "section": "Городской радар",
+      "reason": "contract_drop:editorial_contract:no_news_anchor"
+    },
+    {
+      "fingerprint": "url-bbc-com-news-articles-cmpqq2rqj9yyo-728fc8157d3f",
+      "title": "Driver, 80, dies after Christmas Day crash on M62 near Warrington",
       "section": "Свежие новости",
       "reason": "cheap_same_run_duplicate"
     },
     {
-      "fingerprint": "url-bbc-com-news-articles-cvj66ejk75jlo-c68d23c976d0",
-      "title": "What jury heard from husband and wife after he drugged and raped her for years",
+      "fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
+      "title": "Man shot and found unconscious in Cadishead Street in Salford",
       "section": "Городской радар",
-      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
+      "reason": "repeat_blocked:exact_fingerprint_already_published"
     },
     {
       "fingerprint": "url-gmmh-nhs-uk-media-centre-press-releases-brandnew-range-of-courses-and-resources-for-wellbeing-launches-8202-358b095dc839",
@@ -1474,13 +1728,7 @@
       "fingerprint": "url-manchester-gov-uk-news-stories-2026-manchester-looks-to-expand-landlord-licensing-across-12000-more-homes-f871432d3b8b",
       "title": "Manchester looks to expand landlord licensing across 12,000 more homes",
       "section": "Городской радар",
-      "reason": "backup_ineligible:stale"
-    },
-    {
-      "fingerprint": "url-stockport-gov-uk-news-council-secures-convictions-over-illicit-tobacco-offences-492b0bfd6b55",
-      "title": "23 December 2026 Council secures convictions over illicit tobacco offences 6,000 cigarettes and 8kg of hand-rolling toba",
-      "section": "Городской радар",
-      "reason": "contract_drop:editorial_filler"
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
       "fingerprint": "url-oldham-gov-uk-news-article-2990-council-takes-action-to-tackle-persistent-fly-tipping-on-medlock-road-81f20f8de0b5",
@@ -1497,6 +1745,12 @@
     {
       "fingerprint": "url-rochdale-gov-uk-news-article-705-touchstones-rochdale-on-track-for-2027-re-opening-as-gallery-restoration-advances-a8d1056eaa7d",
       "title": "Touchstones Rochdale on track for 2027 re-opening as gallery restoration advances - Rochdale Borough Council",
+      "section": "Городской радар",
+      "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
+    },
+    {
+      "fingerprint": "url-bolton-gov-uk-news-article-2176-bolton-council-updates-on-festive-parking-in-town-centre-707d40295251",
+      "title": "Bolton Council updates on festive parking in town centre - Bolton Council",
       "section": "Городской радар",
       "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
@@ -1525,12 +1779,6 @@
       "reason": "repeat_blocked:exact_fingerprint_unchanged_evidence"
     },
     {
-      "fingerprint": "url-wigan-gov-uk-news-articles-2026-december-former-police-officer-shares-coercive-control-experiences-to-help-others-aspx-dd4dd65c1e9e",
-      "title": "Former police officer shares coercive control experiences to help others",
-      "section": "Городской радар",
-      "reason": "contract_drop:editorial_filler"
-    },
-    {
       "fingerprint": "event-event-after-interaction-explorations-in-co-creation-a-presentation-of-a-new-work-by-artist-belsh-2026-09-18-home-d4fe6768c5e4",
       "title": "No booking required",
       "section": "Выходные в GM",
@@ -1555,16 +1803,10 @@
       "reason": "repeat_blocked:exact_fingerprint_already_published"
     },
     {
-      "fingerprint": "event-event-a-christmas-carol-2026-12-30-lowry-442cfdf5765c",
-      "title": "A Christmas Carol",
-      "section": "Выходные в GM",
-      "reason": "outside_current_weekend"
-    },
-    {
       "fingerprint": "event-event-evita-too-2027-01-07-lowry-c0949f16bd2f",
       "title": "EVITA TOO",
       "section": "Дальние анонсы",
-      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
+      "reason": "event_timing:near-term leisure is not a future announcement"
     },
     {
       "fingerprint": "event-event-bsl-exhibition-tour-funny-people-2027-01-09-lowry-b58dbac5f636",
@@ -1613,12 +1855,6 @@
       "title": "Marketing Manchester",
       "section": "Выходные в GM",
       "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "event-event-bowie-in-the-city-fashion-battle-2026-12-30-the-social-aviva-studios-home-of-factory-international-8a2146c3bb16",
-      "title": "Bowie In The City: Fashion Battle",
-      "section": "Выходные в GM",
-      "reason": "outside_current_weekend"
     },
     {
       "fingerprint": "event-event-midnight-pearls-new-year-s-eve-at-sexy-fish-2026-12-31-sexy-fish-thu-5b2655bba3c3",
@@ -1681,7 +1917,13 @@
       "reason": "outside_current_weekend"
     },
     {
-      "fingerprint": "event-event-next-page-next-page-2026-12-31-aviva-studios-12a1b799a32e",
+      "fingerprint": "event-event-nye-prehistoric-party-2026-12-31-aviva-studios-home-of-factory-international-730cb8d64de8",
+      "title": "NYE Prehistoric Party",
+      "section": "Выходные в GM",
+      "reason": "outside_current_weekend"
+    },
+    {
+      "fingerprint": "event-event-next-page-next-page-2026-12-31-manchester-next-0273a168aabf",
       "title": "Next page Next page",
       "section": "Выходные в GM",
       "reason": "outside_current_weekend"
@@ -1720,13 +1962,13 @@
       "fingerprint": "event-event-milos-2027-03-22-rncm-concert-hall-f8db3edfaf4b",
       "title": "Milos — event 2027-03-22 — public sale 2025-06-13 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 82 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 81 day(s) away"
     },
     {
       "fingerprint": "event-event-deep-purple-venue-premium-tickets-2027-02-23-ao-arena-9572b1ae267d",
       "title": "DEEP PURPLE - Venue Premium Tickets — event 2027-02-23 — public sale 2025-11-21 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 55 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 54 day(s) away"
     },
     {
       "fingerprint": "event-event-black-stone-cherry-the-celebrate-tour-2027-02-02-manchester-academy-7bbc18b66164",
@@ -1738,13 +1980,13 @@
       "fingerprint": "event-event-rush-fifty-something-tour-2027-03-12-co-op-live-ca69c7ef7482",
       "title": "RUSH: Fifty Something Tour — event 2027-03-12 — public sale 2026-02-27 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 72 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 71 day(s) away"
     },
     {
       "fingerprint": "event-event-rush-fifty-something-tour-2027-03-14-co-op-live-89c1b8452495",
       "title": "RUSH: Fifty Something Tour — event 2027-03-14 — public sale 2026-02-27 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 74 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 73 day(s) away"
     },
     {
       "fingerprint": "event-event-the-southmartins-2027-02-13-o2-ritz-manchester-70499d2ad53d",
@@ -1762,13 +2004,13 @@
       "fingerprint": "event-event-loreen-the-wildfire-tour-moved-to-manchester-academy-2027-05-12-o2-victoria-warehouse-manchester-b89a0a80b76e",
       "title": "Loreen: The Wildfire Tour *MOVED TO MANCHESTER ACADEMY* — event 2027-05-12 — public sale 2026-03-06 09:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 133 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 132 day(s) away"
     },
     {
       "fingerprint": "event-event-michael-starring-ben-2027-02-26-bridgewater-hall-a004a60aa62c",
       "title": "Michael Starring Ben — event 2027-02-26 — public sale 2026-03-06 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 58 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 57 day(s) away"
     },
     {
       "fingerprint": "event-event-sylosis-whitechapel-2027-01-30-o2-ritz-manchester-6f4f23c65685",
@@ -1780,19 +2022,19 @@
       "fingerprint": "event-event-nathan-carter-his-band-2027-03-07-aviva-studios-the-hall-7bd4a0f15bc8",
       "title": "Nathan Carter & His Band — event 2027-03-07 — public sale 2026-03-27 09:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 67 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 66 day(s) away"
     },
     {
       "fingerprint": "event-event-kim-wilde-the-singles-tour-2027-03-19-bridgewater-hall-45d0d1e786db",
       "title": "Kim Wilde - The Singles Tour — event 2027-03-19 — public sale 2026-03-27 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 79 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 78 day(s) away"
     },
     {
       "fingerprint": "event-event-the-skints-2027-03-04-manchester-gorilla-0f614c94a117",
       "title": "The Skints — event 2027-03-04 — public sale 2026-04-02 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 64 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 63 day(s) away"
     },
     {
       "fingerprint": "event-event-scouting-for-girls-venue-premium-tickets-2027-02-12-ao-arena-2c079bbba2e3",
@@ -1810,49 +2052,49 @@
       "fingerprint": "event-event-gabrielle-premium-packages-2027-04-24-ao-arena-423910b5af1e",
       "title": "Gabrielle - Premium Packages — event 2027-04-24 — public sale 2026-04-17 09:30",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 115 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 114 day(s) away"
     },
     {
       "fingerprint": "event-event-an-evening-with-art-garfunkel-2027-03-17-opera-house-manchester-d118f803ab3c",
       "title": "An Evening with Art Garfunkel — event 2027-03-17 — public sale 2026-04-17 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 77 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 76 day(s) away"
     },
     {
       "fingerprint": "event-event-stornoway-2027-02-19-manchester-new-century-hall-67f0d9f49418",
       "title": "Stornoway — event 2027-02-19 — public sale 2026-04-17 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 51 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 50 day(s) away"
     },
     {
       "fingerprint": "event-event-thirty-seconds-to-mars-presents-a-beautiful-lie-vs-this-is-war-2027-04-29-co-op-live-b5c7eecb9634",
       "title": "Thirty Seconds to Mars Presents A Beautiful Lie vs This Is War — event 2027-04-29 — public sale 2026-04-17 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 120 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 119 day(s) away"
     },
     {
       "fingerprint": "event-event-nathan-carter-his-band-2027-03-06-liverpool-philharmonic-hall-5585d6e28f9d",
       "title": "Nathan Carter & His Band — event 2027-03-06 — public sale 2026-03-27 09:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 66 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 65 day(s) away"
     },
     {
       "fingerprint": "event-event-ed-gamble-fresh-hell-2027-03-28-liverpool-empire-theatre-6806185d3ae0",
       "title": "Ed Gamble: Fresh Hell — event 2027-03-28 — public sale 2026-03-27 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 88 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 87 day(s) away"
     },
     {
       "fingerprint": "event-event-kim-wilde-the-singles-tour-2027-03-13-liverpool-philharmonic-hall-d542aef36939",
       "title": "Kim Wilde - The Singles Tour — event 2027-03-13 — public sale 2026-03-27 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 73 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 72 day(s) away"
     },
     {
       "fingerprint": "event-event-michael-starring-ben-2027-02-18-m-s-bank-arena-liverpool-5750ada58d52",
       "title": "Michael Starring Ben — event 2027-02-18 — public sale 2026-04-10 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 50 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 49 day(s) away"
     },
     {
       "fingerprint": "event-event-then-jerico-2027-01-23-o2-academy-2-liverpool-ed31a5028676",
@@ -1864,7 +2106,7 @@
       "fingerprint": "event-event-yes-the-fragile-tour-2027-05-16-liverpool-philharmonic-hall-34b0dd7220ce",
       "title": "YES - The Fragile Tour — event 2027-05-16 — public sale 2026-04-30 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 137 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 136 day(s) away"
     },
     {
       "fingerprint": "event-event-guns-2-roses-metallica-reloaded-la-foo-fighters-2027-01-30-o2-academy-liverpool-e223032620ad",
@@ -1882,7 +2124,7 @@
       "fingerprint": "event-event-not-pet-shop-boys-actually-2027-03-05-o2-academy-2-liverpool-be0793e18026",
       "title": "Not Pet Shop Boys, Actually — event 2027-03-05 — public sale 2026-05-13 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 65 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 64 day(s) away"
     },
     {
       "fingerprint": "event-event-donny-osmond-viva-uk-2027-01-23-m-s-bank-arena-liverpool-b7a5dba16e78",
@@ -1894,19 +2136,19 @@
       "fingerprint": "event-event-rick-wakeman-the-wizard-of-prog-ultimate-highlights-concert-tour-2027-03-01-liverpool-philharmonic-hall-7617685a51f0",
       "title": "Rick Wakeman - The Wizard of Prog: Ultimate Highlights Concert Tour — event 2027-03-01 — public sale 2026-05-29 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 61 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 60 day(s) away"
     },
     {
       "fingerprint": "event-event-fisherman-s-friends-2027-11-05-liverpool-philharmonic-hall-eddfdb1a30eb",
       "title": "Fisherman's Friends — event 2027-11-05 — public sale 2026-05-29 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 310 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 309 day(s) away"
     },
     {
       "fingerprint": "event-event-dma-s-2027-02-14-liverpool-olympia-00bf8d0d7c68",
       "title": "DMA's — event 2027-02-14 — public sale 2026-06-12 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 46 day(s) away"
+      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
     },
     {
       "fingerprint": "event-event-disney-descendants-zombies-camp-rock-worlds-collide-concert-tour-2027-02-13-m-s-bank-arena-liverpool-0b21002ab15a",
@@ -1918,7 +2160,7 @@
       "fingerprint": "event-event-wrong-jovi-2027-04-09-o2-academy-2-liverpool-cb3c0de10316",
       "title": "Wrong Jovi — event 2027-04-09 — public sale 2026-06-19 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 100 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 99 day(s) away"
     },
     {
       "fingerprint": "event-event-the-classic-rock-show-2027-02-05-liverpool-philharmonic-hall-30fd6be6c0e5",
@@ -1930,7 +2172,7 @@
       "fingerprint": "event-event-hindley-street-country-club-2027-04-24-liverpool-philharmonic-hall-943940c4c7ce",
       "title": "Hindley Street Country Club — event 2027-04-24 — public sale 2026-06-19 10:00",
       "section": "Дальние анонсы",
-      "reason": "event_timing:nearest dated occurrence is 115 day(s) away"
+      "reason": "event_timing:nearest dated occurrence is 114 day(s) away"
     },
     {
       "fingerprint": "event-event-the-chris-stapleton-experience-2027-01-22-o2-academy-liverpool-400aaa9e403e",
@@ -2189,62 +2431,14 @@
       "title": "Will Young — event 2027-02-22 — public sale 2026-10-02 10:00",
       "section": "Крупные концерты вне GM",
       "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
-    },
-    {
-      "fingerprint": "event-event-rick-wakeman-the-wizard-of-prog-ultimate-highlights-concert-tour-2027-03-01-liverpool-philharmonic-hall-7617685a51f0",
-      "title": "Rick Wakeman - The Wizard of Prog: Ultimate Highlights Concert Tour — event 2027-03-01 — public sale 2026-05-29 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "event-event-arthur-hill-2027-03-03-o2-academy-liverpool-c8c2b3b6b7f5",
-      "title": "Arthur Hill — event 2027-03-03 — public sale 2026-09-11 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
-    },
-    {
-      "fingerprint": "event-event-not-pet-shop-boys-actually-2027-03-05-o2-academy-2-liverpool-be0793e18026",
-      "title": "Not Pet Shop Boys, Actually — event 2027-03-05 — public sale 2026-05-13 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "event-event-nathan-carter-his-band-2027-03-06-liverpool-philharmonic-hall-5585d6e28f9d",
-      "title": "Nathan Carter & His Band — event 2027-03-06 — public sale 2026-03-27 09:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "event-event-magic-2027-03-12-o2-academy-liverpool-c88a1bc775f1",
-      "title": "Magic! — event 2027-03-12 — public sale 2026-11-06 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
-    },
-    {
-      "fingerprint": "event-event-the-clone-roses-2027-03-13-o2-academy-liverpool-ccfa50b9e31b",
-      "title": "The Clone Roses — event 2027-03-13 — public sale 2026-09-12 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
-    },
-    {
-      "fingerprint": "event-event-kim-wilde-the-singles-tour-2027-03-13-liverpool-philharmonic-hall-d542aef36939",
-      "title": "Kim Wilde - The Singles Tour — event 2027-03-13 — public sale 2026-03-27 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "cheap_same_run_duplicate"
-    },
-    {
-      "fingerprint": "event-event-the-best-of-mike-oldfield-s-tubular-bells-i-ii-iii-2027-03-16-liverpool-philharmonic-hall-3bc73dbaefc2",
-      "title": "The Best of Mike Oldfield's Tubular Bells I II & III — event 2027-03-16 — public sale 2026-07-17 10:00",
-      "section": "Крупные концерты вне GM",
-      "reason": "repeat_blocked:same_calendar_item_without_new_reader_moment"
     }
   ],
   "totals": {
-    "slots": 33,
-    "public_slots": 34,
+    "slots": 42,
+    "public_slots": 43,
     "lead_slots": 1,
-    "backups_assigned": 21,
-    "out": 805,
+    "backups_assigned": 24,
+    "out": 813,
     "demoted_to_backup": 14,
     "canonical_url_duplicates_demoted": 0
   },
@@ -2269,12 +2463,11 @@
     "policy": "Conservation is counted by physical A-tier event (owner + venue + date), Technical source duplicates collapse before timing/watch/cap/repeat; another real date or venue remains canonical; merged source rows list every represented date on their single artist card."
   },
   "warnings": [
-    "«Общественный транспорт сегодня»: обязательных слотов без запасного — 4 при 0 пригодных запасных.",
-    "Недобор в «Что важно сегодня»: 1/3 — pool_exhausted_after_upstream_gates",
+    "«Общественный транспорт сегодня»: обязательных слотов без запасного — 6 при 0 пригодных запасных.",
+    "Недобор в «Что важно сегодня»: 2/3 — pool_exhausted_after_upstream_gates",
     "«Что важно сегодня»: источников в плане 1/2.",
     "Недобор в «Еда, открытия и рынки»: 0/3 — repeat_blocked:exact_fingerprint_already_published; backup_ineligible:rejected; repeat_blocked:food_repeat_without_comparable_new_fact",
-    "«Business/tech события для тебя»: обязательных слотов без запасного — 1 при 0 пригодных запасных.",
-    "«Билеты / Ticket Radar»: источников в плане 1/2.",
+    "Недобор в «Business/tech события для тебя»: 0/1 — repeat_blocked:same_calendar_item_without_new_reader_moment",
     "«Русскоязычные концерты и стендап UK»: обязательных слотов без запасного — 1 при 0 пригодных запасных."
   ]
 }

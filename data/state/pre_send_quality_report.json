@@ -1,197 +1,113 @@
 {
-  "status": "ok",
+  "status": "partial",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 8 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 3 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-30",
-  "pipeline_run_id": "20261230T080157+0000",
-  "digest_sha256": "ec0933681f712afcbc98e104246942f0531b4e04977f9ab761a6d1e477c3c7e5",
-  "duration_seconds": 70.601,
+  "run_date_london": "2026-12-31",
+  "pipeline_run_id": "20261231T080151+0000",
+  "digest_sha256": "407aeb8400aa23346d792ed809d5287f5345ed48dacf93ac18451ced07251256",
+  "duration_seconds": 80.999,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 10,
+      "line_index": 11,
       "section": "Свежие новости",
-      "problem": "Текст вводит в заблуждение, утверждая, что мошенник убил свою наследницу, хотя суд признал его невиновным.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата события указана как 27 декабря 2026 года, но текущая дата 30 декабря 2026 года. Неясно, актуально ли предупреждение.",
+      "problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
       "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 16,
-      "section": "Что важно сегодня",
-      "problem": "Некорректное указание времени закрытия служб.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "suggested_action": "strip"
     },
     {
       "line_index": 17,
-      "section": "Футбол",
-      "problem": "Неправильное указание результата матча.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 27,
-      "section": "Городской радар",
-      "problem": "Событие происходит в Йоркшире, что не соответствует geo_scope GM.",
-      "risk": "geo",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 28,
-      "section": "IT и бизнес",
-      "problem": "Текст утверждает, что опрос был проведен в Дентоне, но источник не подтверждает это.",
-      "risk": "factual",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 29,
-      "section": "Business/tech события для тебя",
-      "problem": "Дата события указана как 6 января 2027 года, но в тексте также упоминается 'January Wednesday', что может ввести в заблуждение, так как 6 января 2027 года — это четверг.",
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
       "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 11,
-      "section": "Свежие новости",
-      "problem": "Дублирование информации о стрельбе в Кадисхеде.",
-      "risk": "factual",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 16,
-      "section": "Что важно сегодня",
-      "problem": "Неполная информация о закрытии служб в Bolton.",
-      "risk": "factual",
       "suggested_action": "repair"
     },
     {
       "line_index": 19,
       "section": "Футбол",
-      "problem": "Неполная информация о трансфере Амада.",
-      "risk": "factual",
+      "problem": "Неправильное указание даты события.",
+      "risk": "date",
       "suggested_action": "repair"
     },
     {
-      "line_index": 27,
+      "line_index": 29,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+      "risk": "date",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 33,
       "section": "Городской радар",
-      "problem": "Географическая ошибка: Йоркширский зоопарк не в GM.",
-      "risk": "geo",
+      "problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+      "risk": "date",
       "suggested_action": "strip"
     },
     {
-      "line_index": 28,
-      "section": "IT и бизнес",
-      "problem": "Неполная информация о новых технологиях в Дентоне.",
-      "risk": "factual",
-      "suggested_action": "repair"
+      "line_index": 37,
+      "section": "Дальние анонсы",
+      "problem": "Событие в разделе 'Дальние анонсы' имеет geo_scope 'gm', что противоречит контракту блока.",
+      "risk": "geo",
+      "suggested_action": "strip"
     }
   ],
   "actions": [
     {
-      "line_index": 10,
-      "section": "Свежие новости",
-      "action": "patch",
-      "replacement_text": "• Коронер выразил обеспокоенность по поводу возможности изменения имен преступниками после решения суда, что мошенник был признан невиновным в убийстве своей наследницы.",
-      "reason": "Уточнение фактов: суд признал мошенника невиновным в убийстве.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 15,
-      "section": "Общественный транспорт сегодня",
-      "action": "patch",
-      "replacement_text": "• National Rail: власти железных дорог предупредили о запрете на поездки из-за ожидаемых серьезных нарушений на маршрутах в северной Англии. Проверьте актуальность предупреждения на 30 декабря 2026 года.",
-      "reason": "Дата события в прошлом, необходимо уточнить актуальность предупреждения.",
-      "risk": "date"
-    },
-    {
-      "line_index": 16,
-      "section": "Что важно сегодня",
-      "action": "patch",
-      "replacement_text": "• Большинство некритических служб в Bolton будут закрыты с 16:00 24 декабря 2026 года до 9:00 29 декабря 2026 года. В это время жители могут продолжать подавать заявки и сообщать о проблемах онлайн, но эти запросы могут быть обработаны только после открытия служб. Рекомендуется заранее планировать доступность услуг в праздничный период.",
-      "reason": "Указано неверное время начала закрытия служб.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 17,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Херонимо Рулли сохранил свои ворота в неприкосновенности в матче Манчестер Сити против Эвертона, завершившемся победой Манчестер Сити.",
-      "reason": "Неправильное указание результата матча. Манчестер Сити выиграл матч, а не сыграл вничью.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 27,
-      "section": "Городской радар",
-      "action": "strip",
-      "reason": "Событие в Йоркшире не соответствует требованию geo_scope GM.",
-      "risk": "geo",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 28,
-      "section": "IT и бизнес",
-      "action": "patch",
-      "replacement_text": "• Компании в Большом Манчестере сосредоточены на новых технологиях, таких как искусственный интеллект и автоматизация, для роста, согласно недавнему опросу Lloyds Business Barometer.",
-      "reason": "Уточнение источника опроса для соответствия фактам.",
-      "risk": "factual"
-    },
-    {
-      "line_index": 29,
-      "section": "Business/tech события для тебя",
-      "action": "patch",
-      "replacement_text": "• Chamber & The Wellbeing Workout on Tour Run Club - Thursday 6 Jan 2027 6:50am - 9am — 6 января, Manchester. Уровень: английский и нетворк; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-      "reason": "Исправление дня недели на четверг, чтобы соответствовать дате 6 января 2027 года.",
-      "risk": "date"
-    },
-    {
-      "line_index": 32,
-      "section": "Билеты / Ticket Radar",
-      "action": "patch",
-      "replacement_text": "• SHING02 — 29 января, Manchester Academy; цена £26.50 плюс сбор за бронирование. Билеты и время указаны на официальной странице.",
-      "reason": "Уточнение о сборе за бронирование для большей ясности.",
-      "risk": "product"
-    },
-    {
-      "line_index": 33,
-      "section": "Билеты / Ticket Radar",
-      "action": "patch",
-      "replacement_text": "• Thorn — 29 января, Manchester Academy; цена £1.60–6.50. Билеты и время указаны на официальной странице.",
-      "reason": "Добавление информации о цене билетов для полноты.",
-      "risk": "product"
-    },
-    {
       "line_index": 11,
       "section": "Свежие новости",
       "action": "strip",
-      "reason": "Дублирование информации о стрельбе в Кадисхеде.",
-      "risk": "factual",
+      "reason": "Событие не является актуальным, так как произошло почти год назад.",
+      "risk": "date",
       "replacement_text": ""
     },
     {
-      "line_index": 27,
+      "line_index": 17,
+      "section": "Общественный транспорт сегодня",
+      "action": "patch",
+      "replacement_text": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2026 года.",
+      "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+      "risk": "date"
+    },
+    {
+      "line_index": 19,
+      "section": "Футбол",
+      "action": "patch",
+      "replacement_text": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире. Это заявление было сделано на фоне недавнего улучшения формы команды.",
+      "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+      "risk": "date"
+    },
+    {
+      "line_index": 29,
+      "section": "Выходные в GM",
+      "action": "patch",
+      "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
+      "reason": "Исправление даты события на фактическую дату 10 мая.",
+      "risk": "date"
+    },
+    {
+      "line_index": 33,
       "section": "Городской радар",
       "action": "strip",
-      "reason": "Географическая ошибка: Йоркширский зоопарк не в GM.",
+      "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+      "risk": "date",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 37,
+      "section": "Дальние анонсы",
+      "action": "strip",
+      "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
       "risk": "geo",
       "replacement_text": ""
     }
   ],
   "warnings": [
-    "Добавлены уточнения о ценах и сборах для большей ясности и полноты информации.",
-    "Недостаточное количество новостей в разделе 'Что важно сегодня'.",
-    "Отсутствие блока 'Еда, открытия и рынки'."
+    "judge reduce failed: parse_failed no parseable JSON"
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -200,14 +116,14 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 4,
+      "Общественный транспорт сегодня": 6,
       "Что важно сегодня": 1,
       "Футбол": 3,
-      "Городской радар": 8,
-      "IT и бизнес": 1,
-      "Business/tech события для тебя": 1,
-      "Дальние анонсы": 2,
-      "Билеты / Ticket Radar": 2,
+      "Выходные в GM": 6,
+      "Городской радар": 5,
+      "IT и бизнес": 2,
+      "Дальние анонсы": 1,
+      "Билеты / Ticket Radar": 5,
       "Русскоязычные концерты и стендап UK": 1
     },
     "core_counts": {
@@ -215,68 +131,67 @@
       "Что важно сегодня": 1,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 8,
-      "Билеты / Ticket Radar": 2,
+      "Городской радар": 5,
+      "Выходные в GM": 6,
+      "Билеты / Ticket Radar": 5,
       "Русскоязычные концерты и стендап UK": 1,
       "Еда, открытия и рынки": 0,
-      "Business/tech события для тебя": 1,
+      "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 3,
-    "core_items": 24,
+    "ticket_items": 6,
+    "core_items": 26,
     "writer_quality_counts": {
-      "included_candidates": 35,
-      "rendered_candidates": 34,
+      "included_candidates": 43,
+      "rendered_candidates": 41,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 0,
-      "replaced_from_plan_backup": 1,
-      "removed_with_reason": 0
+      "dropped_low_quality": 2,
+      "replaced_from_plan_backup": 0,
+      "removed_with_reason": 2
     },
     "source_health_counts": {
-      "ok": 95,
+      "ok": 90,
       "partial": 2,
       "stale": 14,
-      "empty": 12,
+      "empty": 18,
       "failed": 6,
-      "zero_yield": 79,
+      "zero_yield": 70,
       "no_contribution_breakdown": {
         "fetch_failed": 6,
-        "all_rejected": 79,
-        "idle_no_items": 28
+        "all_rejected": 70,
+        "idle_no_items": 32
       },
       "zero_contribution_by_stage": {
-        "selected": 38,
-        "written": 41,
-        "parsed": 28,
+        "selected": 33,
+        "written": 37,
+        "parsed": 32,
         "fetched": 6
       },
-      "weekend_source_coverage_incidents": 61
+      "weekend_source_coverage_incidents": 55
     },
     "input_alerts_before_judge": [
       "Что важно сегодня: 1 item(s), emergency floor 3",
       "Еда, открытия и рынки: 0 item(s), emergency floor 3",
+      "Business/tech события для тебя: 0 item(s), emergency floor 1",
       "source failures: 6"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
-    "warnings": [
-      "patch for line 16 has unchecked number/date token(s): 16:00, 9:00",
-      "multiple actions target line 27"
-    ],
+    "warnings": [],
     "can_apply_actions": true,
-    "action_count": 11
+    "action_count": 6
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 34,
-    "matched_lines": 34,
-    "applicable_lines": 7,
-    "unmatched_lines": 0,
+    "checked_lines": 41,
+    "matched_lines": 41,
+    "applicable_lines": 2,
+    "unmatched_lines": 2,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -288,220 +203,67 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 12,
-    "attempted": 8,
-    "applied": 8,
-    "model_patch_applied": 3,
+    "requested": 5,
+    "attempted": 3,
+    "applied": 3,
+    "model_patch_applied": 0,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 2,
-    "stripped": 3,
+    "reserve_replacement_used": 1,
+    "stripped": 2,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 12,
-    "resolved_in_place": 7,
-    "resolved_by_replacement": 2,
-    "resolved_by_removal": 3,
+    "resolved": 5,
+    "resolved_in_place": 2,
+    "resolved_by_replacement": 1,
+    "resolved_by_removal": 2,
     "fact_lock_rejected": 1,
-    "enrich_attempted": 12,
+    "enrich_attempted": 5,
     "post_check_errors": [],
-    "geo_contract_rejected": [],
+    "geo_contract_rejected": [
+      {
+        "line_index": 37,
+        "section": "Дальние анонсы",
+        "geo_scope": "gm",
+        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
+        "gm_anchor_present": true
+      }
+    ],
     "source_link_metadata_rejected": [],
     "actions": [
-      {
-        "line_index": 10,
-        "section": "Свежие новости",
-        "requested_action": "patch",
-        "reason": "Уточнение фактов: суд признал мошенника невиновным в убийстве.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Текст вводит в заблуждение, утверждая, что мошенник убил свою наследницу, хотя суд признал его невиновным.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "last_24h-08",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c5djjyzz34l8o-597026b9ca41",
-        "original_url_identity": "bbc.com/news/articles/c5djjyzz34l8o",
-        "original_html": "• Коронер выразил обеспокоенность по поводу возможности изменения имен преступниками после решения о том, что мошенник убил свою наследницу. Это подчеркивает важность прозрачности в уголовных делах для общественной безопасности. <a href=\"https://bbc.com/news/articles/c5djjyzz34l8o\">BBC Manchester</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "requested_action": "patch",
-        "reason": "Дата события в прошлом, необходимо уточнить актуальность предупреждения.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана как 27 декабря 2026 года, но текущая дата 30 декабря 2026 года. Неясно, актуально ли предупреждение.",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "transport-04",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
-        "original_url_identity": "bbc.com/news/articles/c3qjjvvqk0zqo",
-        "original_html": "• National Rail: власти железных дорог предупредили о запрете на поездки из-за ожидаемых серьезных нарушений на маршрутах в северной Англии 27 декабря 2026 года. <a href=\"https://bbc.co.uk/news/articles/c3qjjvvqk0zqo\">BBC Manchester</a>",
-        "model_replacement_rejected": "fact_lock: 30 декабря 2026",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 16,
-        "section": "Что важно сегодня",
-        "requested_action": "patch",
-        "reason": "Указано неверное время начала закрытия служб.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Некорректное указание времени закрытия служб.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "today_focus-01",
-        "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
-        "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
-        "original_html": "• Объект снова открыт — Большинство некритических служб в Bolton будут закрыты24 декабря 2026 года до 9:00 29 декабря 2026 года. В это время жители могут продолжать подавать заявки и сообщать о проблемах онлайн, но эти запросы могут быть обработаны только после открытия служб. Рекомендуется заранее планировать доступность услуг в праздничный период. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 17,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Неправильное указание результата матча. Манчестер Сити выиграл матч, а не сыграл вничью.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Неправильное указание результата матча.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-geronimo-rulli-vs-everton-35116647-e057bfa546f9",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-geronimo-rulli-vs-everton-35116647",
-        "original_html": "• Херонимо Рулли сохранил свои ворота в неприкосновенности в матче Манчестер Сити против Эвертона, завершившемся вничью. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-geronimo-rulli-vs-everton-35116647\">MEN Manchester City</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 27,
-        "section": "Городской радар",
-        "requested_action": "strip",
-        "reason": "Событие в Йоркшире не соответствует требованию geo_scope GM.",
-        "risk": "geo",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "city_watch-08",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-wildlife-park-welcomes-endangered-new-35113078-f3c3751b050e",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078",
-        "original_html": "• В Йоркширском зоопарке приветствовали зебру Греви по имени Завади, прибывшую из Франции. Это важный шаг в усилиях по охране природы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078\">MEN</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "unrenderable_line",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 28,
-        "section": "IT и бизнес",
-        "requested_action": "patch",
-        "reason": "Уточнение источника опроса для соответствия фактам.",
-        "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Текст утверждает, что опрос был проведен в Дентоне, но источник не подтверждает это.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "tech_business-01",
-        "candidate_fingerprint": "url-aboutmanchester-co-uk-how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project-c4bf3d50a40e",
-        "original_url_identity": "aboutmanchester.co.uk/how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project",
-        "original_html": "• Компании в Большом Манчестере сосредоточены на новых технологиях, таких как искусственный интеллект и автоматизация, для роста, согласно недавнему опросу, проведенному в Дентоне. <a href=\"https://aboutmanchester.co.uk/how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project\">About Manchester News</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 29,
-        "section": "Business/tech события для тебя",
-        "requested_action": "patch",
-        "reason": "Исправление дня недели на четверг, чтобы соответствовать дате 6 января 2027 года.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана как 6 января 2027 года, но в тексте также упоминается 'January Wednesday', что может ввести в заблуждение, так как 6 января 2027 года — это четверг.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "professional_events-01",
-        "candidate_fingerprint": "event-event-chamber-the-wellbeing-workout-on-tour-run-club-january-wednesday-6-jan-2027-6-50am-9am-2027-01-06-manchester-d569f0e75cea",
-        "original_url_identity": "gmchamber.co.uk/events/chamber-the-wellbeing-workout-on-tour-run-club-january",
-        "original_html": "• Chamber & The Wellbeing Workout on Tour Run Club - January Wednesday 6 Jan 2027 6:50am - 9am — 6 января, Manchester. Уровень: английский и нетворк; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/chamber-the-wellbeing-workout-on-tour-run-club-january\">GM Chamber Events</a>",
-        "verification": "structured fact already rendered correctly",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 32,
-        "section": "Билеты / Ticket Radar",
-        "requested_action": "patch",
-        "reason": "Уточнение о сборе за бронирование для большей ясности.",
-        "risk": "product",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "ticket_radar-01",
-        "candidate_fingerprint": "event-event-shing02-29th-january-2027-2027-01-29-manchester-academy-0faadf1f4ca4",
-        "original_url_identity": "manchesteracademy.net/order/gateway/13382390/shing02-manchester-academy-2-2027-01-29-19-30-00",
-        "original_html": "• <b>SHING02</b> — 29 января, Manchester Academy; цена £26.50. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13382390/shing02-manchester-academy-2-2027-01-29-19-30-00\">Manchester Academy</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 33,
-        "section": "Билеты / Ticket Radar",
-        "requested_action": "patch",
-        "reason": "Добавление информации о цене билетов для полноты.",
-        "risk": "product",
-        "critical_error": false,
-        "critical_problem": "",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "ticket_radar-02",
-        "candidate_fingerprint": "event-event-thorn-29th-january-2027-2027-01-29-manchester-academy-e3a015567e49",
-        "original_url_identity": "manchesteracademy.net/order/gateway/13382143/thorn-manchester-club-academy-2027-01-29-19-30-00",
-        "original_html": "• <b>Thorn</b> — 29 января, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13382143/thorn-manchester-club-academy-2027-01-29-19-30-00\">Manchester Academy</a>",
-        "post_check_passed": true
-      },
       {
         "line_index": 11,
         "section": "Свежие новости",
         "requested_action": "strip",
-        "reason": "Дублирование информации о стрельбе в Кадисхеде.",
-        "risk": "factual",
+        "reason": "Событие не является актуальным, так как произошло почти год назад.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дублирование информации о стрельбе в Кадисхеде.",
+        "critical_problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
         "completeness_concept": "",
         "outcome": "resolved_by_replacement",
         "method": "reserve_replacement",
         "plan_slot_id": "last_24h-09",
-        "candidate_fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
-        "original_url_identity": "bbc.com/news/articles/c61mmng4e44do",
-        "original_html": "• Мужчина был застрелен и найден без сознания на Кадисхед-стрит в Salford 29 декабря 2026 года. Он находится в серьезном состоянии в больнице. <a href=\"https://bbc.co.uk/news/articles/c61mmng4e44do\">BBC Manchester</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-parts-stockport-change-forever-regeneration-35097305-1f53636abf9a",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381",
+        "original_html": "• В результате лобового столкновения на дороге Wigan в Bolton 11 января 2026 года погибли три молодых человека и таксист. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381\">MEN</a>",
+        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
         "post_check_passed": true
       },
       {
-        "line_index": 27,
-        "section": "Городской радар",
-        "requested_action": "strip",
-        "reason": "Географическая ошибка: Йоркширский зоопарк не в GM.",
-        "risk": "geo",
+        "line_index": 17,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "patch",
+        "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Событие происходит в Йоркшире, что не соответствует geo_scope GM.",
+        "critical_problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "city_watch-08",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-wildlife-park-welcomes-endangered-new-35113078-f3c3751b050e",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078",
-        "original_html": "• В Йоркширском зоопарке приветствовали зебру Греви по имени Завади, прибывшую из Франции. Это важный шаг в усилиях по охране природы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078\">MEN</a>",
+        "plan_slot_id": "transport-06",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783",
+        "original_html": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783\">MEN</a>",
+        "model_replacement_rejected": "fact_lock: metrolink",
         "backup_outcome": "no_eligible_backup",
         "removal_reason": "fact_lock_failed",
         "post_check_passed": true
@@ -509,330 +271,79 @@
       {
         "line_index": 19,
         "section": "Футбол",
-        "requested_action": "replace",
-        "reason": "Неполная информация о трансфере Амада.",
-        "risk": "factual",
+        "requested_action": "patch",
+        "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "",
+        "critical_problem": "Неправильное указание даты события.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "football-03",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-manchester-united-transfer-show-given-35114573-f1fb878af554",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/manchester-united-transfer-show-given-35114573",
-        "original_html": "• Манчестер Юнайтед испытывает проблемы с атакой перед матчем с Сандерлендом, что может означать возвращение Амада. 24-летний игрок, который потерял форму в клубе, может быть выставлен на трансфер, если появятся предложения. Это может стать последним шансом для него проявить себя на поле. <a href=\"https://manchestereveningnews.co.uk/sport/football/manchester-united-transfer-show-given-35114573\">MEN Manchester United</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-says-man-city-35116645-a015e252e7b1",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-names-manchester-united-35120787-c0d55ff73ab7",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787",
+        "original_html": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире, 31 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787\">MEN Manchester United</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 29,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Исправление даты события на фактическую дату 10 мая.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "weekend_activities-04",
+        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+        "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+        "verification": "structured fact already rendered correctly",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 33,
+        "section": "Городской радар",
+        "requested_action": "strip",
+        "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+        "risk": "date",
+        "critical_error": true,
+        "critical_problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "city_watch-04",
+        "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
+        "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
+        "original_html": "• Объект снова открыт — Большинство некритичных услуг в Bolton будут закрыты24 декабря 2026 года и откроются 29 декабря 2026 года в 9:00. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::уточнение фактов: суд признал мошенника невиновным в убийстве.",
-        "actions": [
-          {
-            "line_index": 10,
-            "section": "Свежие новости",
-            "requested_action": "patch",
-            "reason": "Уточнение фактов: суд признал мошенника невиновным в убийстве.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст вводит в заблуждение, утверждая, что мошенник убил свою наследницу, хотя суд признал его невиновным.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "last_24h-08",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c5djjyzz34l8o-597026b9ca41",
-            "original_url_identity": "bbc.com/news/articles/c5djjyzz34l8o",
-            "original_html": "• Коронер выразил обеспокоенность по поводу возможности изменения имен преступниками после решения о том, что мошенник убил свою наследницу. Это подчеркивает важность прозрачности в уголовных делах для общественной безопасности. <a href=\"https://bbc.com/news/articles/c5djjyzz34l8o\">BBC Manchester</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 10,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "общественный транспорт сегодня::дата события в прошлом, необходимо уточнить актуальность предупреждения.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Общественный транспорт сегодня",
-            "requested_action": "patch",
-            "reason": "Дата события в прошлом, необходимо уточнить актуальность предупреждения.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана как 27 декабря 2026 года, но текущая дата 30 декабря 2026 года. Неясно, актуально ли предупреждение.",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "transport-04",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c3qjjvvqk0zqo-9e00c34b1924",
-            "original_url_identity": "bbc.com/news/articles/c3qjjvvqk0zqo",
-            "original_html": "• National Rail: власти железных дорог предупредили о запрете на поездки из-за ожидаемых серьезных нарушений на маршрутах в северной Англии 27 декабря 2026 года. <a href=\"https://bbc.co.uk/news/articles/c3qjjvvqk0zqo\">BBC Manchester</a>",
-            "model_replacement_rejected": "fact_lock: 30 декабря 2026",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "что важно сегодня::указано неверное время начала закрытия служб.",
-        "actions": [
-          {
-            "line_index": 16,
-            "section": "Что важно сегодня",
-            "requested_action": "patch",
-            "reason": "Указано неверное время начала закрытия служб.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Некорректное указание времени закрытия служб.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "today_focus-01",
-            "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
-            "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
-            "original_html": "• Объект снова открыт — Большинство некритических служб в Bolton будут закрыты24 декабря 2026 года до 9:00 29 декабря 2026 года. В это время жители могут продолжать подавать заявки и сообщать о проблемах онлайн, но эти запросы могут быть обработаны только после открытия служб. Рекомендуется заранее планировать доступность услуг в праздничный период. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 16,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::неправильное указание результата матча. манчестер сити выиграл матч, а не сыграл вничью.",
-        "actions": [
-          {
-            "line_index": 17,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Неправильное указание результата матча. Манчестер Сити выиграл матч, а не сыграл вничью.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Неправильное указание результата матча.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-geronimo-rulli-vs-everton-35116647-e057bfa546f9",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-geronimo-rulli-vs-everton-35116647",
-            "original_html": "• Херонимо Рулли сохранил свои ворота в неприкосновенности в матче Манчестер Сити против Эвертона, завершившемся вничью. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-geronimo-rulli-vs-everton-35116647\">MEN Manchester City</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 17,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "городской радар::событие в йоркшире не соответствует требованию geo_scope gm.",
-        "actions": [
-          {
-            "line_index": 27,
-            "section": "Городской радар",
-            "requested_action": "strip",
-            "reason": "Событие в Йоркшире не соответствует требованию geo_scope GM.",
-            "risk": "geo",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "city_watch-08",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-wildlife-park-welcomes-endangered-new-35113078-f3c3751b050e",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078",
-            "original_html": "• В Йоркширском зоопарке приветствовали зебру Греви по имени Завади, прибывшую из Франции. Это важный шаг в усилиях по охране природы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078\">MEN</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "unrenderable_line",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_removal",
-        "post_checks": [
-          {
-            "line_index": 27,
-            "passed": true,
-            "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "it и бизнес::уточнение источника опроса для соответствия фактам.",
-        "actions": [
-          {
-            "line_index": 28,
-            "section": "IT и бизнес",
-            "requested_action": "patch",
-            "reason": "Уточнение источника опроса для соответствия фактам.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст утверждает, что опрос был проведен в Дентоне, но источник не подтверждает это.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "tech_business-01",
-            "candidate_fingerprint": "url-aboutmanchester-co-uk-how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project-c4bf3d50a40e",
-            "original_url_identity": "aboutmanchester.co.uk/how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project",
-            "original_html": "• Компании в Большом Манчестере сосредоточены на новых технологиях, таких как искусственный интеллект и автоматизация, для роста, согласно недавнему опросу, проведенному в Дентоне. <a href=\"https://aboutmanchester.co.uk/how-greater-manchester-firms-can-plan-and-price-a-first-bespoke-software-project\">About Manchester News</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 28,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "business/tech события для тебя::исправление дня недели на четверг, чтобы соответствовать дате 6 января 2027 года.",
-        "actions": [
-          {
-            "line_index": 29,
-            "section": "Business/tech события для тебя",
-            "requested_action": "patch",
-            "reason": "Исправление дня недели на четверг, чтобы соответствовать дате 6 января 2027 года.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана как 6 января 2027 года, но в тексте также упоминается 'January Wednesday', что может ввести в заблуждение, так как 6 января 2027 года — это четверг.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "professional_events-01",
-            "candidate_fingerprint": "event-event-chamber-the-wellbeing-workout-on-tour-run-club-january-wednesday-6-jan-2027-6-50am-9am-2027-01-06-manchester-d569f0e75cea",
-            "original_url_identity": "gmchamber.co.uk/events/chamber-the-wellbeing-workout-on-tour-run-club-january",
-            "original_html": "• Chamber & The Wellbeing Workout on Tour Run Club - January Wednesday 6 Jan 2027 6:50am - 9am — 6 января, Manchester. Уровень: английский и нетворк; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь. <a href=\"https://gmchamber.co.uk/events/chamber-the-wellbeing-workout-on-tour-run-club-january\">GM Chamber Events</a>",
-            "verification": "structured fact already rendered correctly",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 29,
-            "passed": true,
-            "detail": "existing fact verified"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "билеты / ticket radar::уточнение о сборе за бронирование для большей ясности.",
-        "actions": [
-          {
-            "line_index": 32,
-            "section": "Билеты / Ticket Radar",
-            "requested_action": "patch",
-            "reason": "Уточнение о сборе за бронирование для большей ясности.",
-            "risk": "product",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "ticket_radar-01",
-            "candidate_fingerprint": "event-event-shing02-29th-january-2027-2027-01-29-manchester-academy-0faadf1f4ca4",
-            "original_url_identity": "manchesteracademy.net/order/gateway/13382390/shing02-manchester-academy-2-2027-01-29-19-30-00",
-            "original_html": "• <b>SHING02</b> — 29 января, Manchester Academy; цена £26.50. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13382390/shing02-manchester-academy-2-2027-01-29-19-30-00\">Manchester Academy</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 32,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "билеты / ticket radar::добавление информации о цене билетов для полноты.",
-        "actions": [
-          {
-            "line_index": 33,
-            "section": "Билеты / Ticket Radar",
-            "requested_action": "patch",
-            "reason": "Добавление информации о цене билетов для полноты.",
-            "risk": "product",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "ticket_radar-02",
-            "candidate_fingerprint": "event-event-thorn-29th-january-2027-2027-01-29-manchester-academy-e3a015567e49",
-            "original_url_identity": "manchesteracademy.net/order/gateway/13382143/thorn-manchester-club-academy-2027-01-29-19-30-00",
-            "original_html": "• <b>Thorn</b> — 29 января, Manchester Academy. Билеты и время указаны на официальной странице. <a href=\"https://manchesteracademy.net/order/gateway/13382143/thorn-manchester-club-academy-2027-01-29-19-30-00\">Manchester Academy</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 33,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "свежие новости::дублирование информации о стрельбе в кадисхеде",
+        "group_key": "свежие новости::событие не является актуальным, так как произошло почти год назад.",
         "actions": [
           {
             "line_index": 11,
             "section": "Свежие новости",
             "requested_action": "strip",
-            "reason": "Дублирование информации о стрельбе в Кадисхеде.",
-            "risk": "factual",
+            "reason": "Событие не является актуальным, так как произошло почти год назад.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дублирование информации о стрельбе в Кадисхеде.",
+            "critical_problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
             "completeness_concept": "",
             "outcome": "resolved_by_replacement",
             "method": "reserve_replacement",
             "plan_slot_id": "last_24h-09",
-            "candidate_fingerprint": "url-bbc-com-news-articles-c61mmng4e44do-8779cd9eb7be",
-            "original_url_identity": "bbc.com/news/articles/c61mmng4e44do",
-            "original_html": "• Мужчина был застрелен и найден без сознания на Кадисхед-стрит в Salford 29 декабря 2026 года. Он находится в серьезном состоянии в больнице. <a href=\"https://bbc.co.uk/news/articles/c61mmng4e44do\">BBC Manchester</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-parts-stockport-change-forever-regeneration-35097305-1f53636abf9a",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381",
+            "original_html": "• В результате лобового столкновения на дороге Wigan в Bolton 11 января 2026 года погибли три молодых человека и таксист. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381\">MEN</a>",
+            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
             "post_check_passed": true
           }
         ],
@@ -842,34 +353,29 @@
             "line_index": 11,
             "passed": true,
             "detail": "post-check passed"
-          },
-          {
-            "check": "duplicate_identity",
-            "identity": "topic:incident:salford man shot and found unconscious in cadishead street in salford|new story|2026 12 29",
-            "visible_count": 0,
-            "passed": true
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::географическая ошибка: йоркширский зоопарк не в gm.",
+        "group_key": "общественный транспорт сегодня::исправление года на текущий 2026, чтобы избежать путаницы.",
         "actions": [
           {
-            "line_index": 27,
-            "section": "Городской радар",
-            "requested_action": "strip",
-            "reason": "Географическая ошибка: Йоркширский зоопарк не в GM.",
-            "risk": "geo",
+            "line_index": 17,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "patch",
+            "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "Событие происходит в Йоркшире, что не соответствует geo_scope GM.",
+            "critical_problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "city_watch-08",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-wildlife-park-welcomes-endangered-new-35113078-f3c3751b050e",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078",
-            "original_html": "• В Йоркширском зоопарке приветствовали зебру Греви по имени Завади, прибывшую из Франции. Это важный шаг в усилиях по охране природы. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/wildlife-park-welcomes-endangered-new-35113078\">MEN</a>",
+            "plan_slot_id": "transport-06",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783",
+            "original_html": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783\">MEN</a>",
+            "model_replacement_rejected": "fact_lock: metrolink",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -878,7 +384,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 27,
+            "line_index": 17,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -886,33 +392,98 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::неполная информация о трансфере амада.",
+        "group_key": "футбол::дата в тексте не соответствует контексту события. указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
         "actions": [
           {
             "line_index": 19,
             "section": "Футбол",
-            "requested_action": "replace",
-            "reason": "Неполная информация о трансфере Амада.",
-            "risk": "factual",
+            "requested_action": "patch",
+            "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "",
+            "critical_problem": "Неправильное указание даты события.",
             "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "football-03",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-manchester-united-transfer-show-given-35114573-f1fb878af554",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/manchester-united-transfer-show-given-35114573",
-            "original_html": "• Манчестер Юнайтед испытывает проблемы с атакой перед матчем с Сандерлендом, что может означать возвращение Амада. 24-летний игрок, который потерял форму в клубе, может быть выставлен на трансфер, если появятся предложения. Это может стать последним шансом для него проявить себя на поле. <a href=\"https://manchestereveningnews.co.uk/sport/football/manchester-united-transfer-show-given-35114573\">MEN Manchester United</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-enzo-maresca-says-man-city-35116645-a015e252e7b1",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-names-manchester-united-35120787-c0d55ff73ab7",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787",
+            "original_html": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире, 31 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787\">MEN Manchester United</a>",
+            "verification": "structured fact already rendered correctly",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_replacement",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
             "line_index": 19,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::исправление даты события на фактическую дату 10 мая.",
+        "actions": [
+          {
+            "line_index": 29,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Исправление даты события на фактическую дату 10 мая.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "weekend_activities-04",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
+            "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
+            "verification": "structured fact already rendered correctly",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 29,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::информация о закрытии и открытии услуг в болтоне устарела и не имеет актуальности на момент публикации.",
+        "actions": [
+          {
+            "line_index": 33,
+            "section": "Городской радар",
+            "requested_action": "strip",
+            "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+            "risk": "date",
+            "critical_error": true,
+            "critical_problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "city_watch-04",
+            "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
+            "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
+            "original_html": "• Объект снова открыт — Большинство некритичных услуг в Bolton будут закрыты24 декабря 2026 года и откроются 29 декабря 2026 года в 9:00. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "fact_lock_failed",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 33,
+            "passed": true,
+            "detail": "slot removed and source absent"
           }
         ],
         "known_factual_error": true
@@ -925,16 +496,16 @@
       "empty_or_not_better": 0,
       "skipped": 0
     },
-    "enrich_improved": 12,
-    "deterministic_rewrite_rejected": 2,
-    "no_eligible_backup": 3,
-    "false_positive_existing_fact": 4,
+    "enrich_improved": 5,
+    "deterministic_rewrite_rejected": 1,
+    "no_eligible_backup": 2,
+    "false_positive_existing_fact": 2,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 32,
-      "matched_lines": 32,
-      "applicable_lines": 6,
-      "unmatched_lines": 0,
+      "checked_lines": 39,
+      "matched_lines": 39,
+      "applicable_lines": 2,
+      "unmatched_lines": 2,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -945,206 +516,115 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 32,
-      "resolved_in_place": 32,
+      "checked_lines": 41,
+      "resolved_in_place": 41,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Строка соответствует требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует источнику и географическому охвату. Ошибок нет.; Ошибка в строке 10 требует исправления, чтобы избежать искажения фактов.; Проблема с датой в строке 15 требует уточнения актуальности предупреждения.; Время закр",
+  "notes": "Строка соответствует всем требованиям: география, факты и юридический статус корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и не соответствует текущей дате выпуска.; Исправление года в строке 17 необходимо для точности информации.; Строка соответствует требов",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 10,
+        "line_index": 11,
         "section": "Свежие новости",
-        "problem": "Текст вводит в заблуждение, утверждая, что мошенник убил свою наследницу, хотя суд признал его невиновным.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата события указана как 27 декабря 2026 года, но текущая дата 30 декабря 2026 года. Неясно, актуально ли предупреждение.",
+        "problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
         "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 16,
-        "section": "Что важно сегодня",
-        "problem": "Некорректное указание времени закрытия служб.",
-        "risk": "factual",
-        "suggested_action": "repair"
+        "suggested_action": "strip"
       },
       {
         "line_index": 17,
-        "section": "Футбол",
-        "problem": "Неправильное указание результата матча.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 27,
-        "section": "Городской радар",
-        "problem": "Событие происходит в Йоркшире, что не соответствует geo_scope GM.",
-        "risk": "geo",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 28,
-        "section": "IT и бизнес",
-        "problem": "Текст утверждает, что опрос был проведен в Дентоне, но источник не подтверждает это.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 29,
-        "section": "Business/tech события для тебя",
-        "problem": "Дата события указана как 6 января 2027 года, но в тексте также упоминается 'January Wednesday', что может ввести в заблуждение, так как 6 января 2027 года — это четверг.",
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
         "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 11,
-        "section": "Свежие новости",
-        "problem": "Дублирование информации о стрельбе в Кадисхеде.",
-        "risk": "factual",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 16,
-        "section": "Что важно сегодня",
-        "problem": "Неполная информация о закрытии служб в Bolton.",
-        "risk": "factual",
         "suggested_action": "repair"
       },
       {
         "line_index": 19,
         "section": "Футбол",
-        "problem": "Неполная информация о трансфере Амада.",
-        "risk": "factual",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 27,
-        "section": "Городской радар",
-        "problem": "Географическая ошибка: Йоркширский зоопарк не в GM.",
-        "risk": "geo",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 28,
-        "section": "IT и бизнес",
-        "problem": "Неполная информация о новых технологиях в Дентоне.",
-        "risk": "factual",
+        "problem": "Неправильное указание даты события.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
         "line_index": 29,
-        "section": "Business/tech события для тебя",
-        "problem": "Неполная информация о мероприятии.",
-        "risk": "factual",
+        "section": "Выходные в GM",
+        "problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+        "risk": "date",
         "suggested_action": "repair"
+      },
+      {
+        "line_index": 33,
+        "section": "Городской радар",
+        "problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+        "risk": "date",
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 37,
+        "section": "Дальние анонсы",
+        "problem": "Событие в разделе 'Дальние анонсы' имеет geo_scope 'gm', что противоречит контракту блока.",
+        "risk": "geo",
+        "suggested_action": "strip"
       }
     ],
     "actions": [
       {
-        "line_index": 10,
-        "section": "Свежие новости",
-        "action": "patch",
-        "replacement_text": "• Коронер выразил обеспокоенность по поводу возможности изменения имен преступниками после решения суда, что мошенник был признан невиновным в убийстве своей наследницы.",
-        "reason": "Уточнение фактов: суд признал мошенника невиновным в убийстве.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 15,
-        "section": "Общественный транспорт сегодня",
-        "action": "patch",
-        "replacement_text": "• National Rail: власти железных дорог предупредили о запрете на поездки из-за ожидаемых серьезных нарушений на маршрутах в северной Англии. Проверьте актуальность предупреждения на 30 декабря 2026 года.",
-        "reason": "Дата события в прошлом, необходимо уточнить актуальность предупреждения.",
-        "risk": "date"
-      },
-      {
-        "line_index": 16,
-        "section": "Что важно сегодня",
-        "action": "patch",
-        "replacement_text": "• Большинство некритических служб в Bolton будут закрыты с 16:00 24 декабря 2026 года до 9:00 29 декабря 2026 года. В это время жители могут продолжать подавать заявки и сообщать о проблемах онлайн, но эти запросы могут быть обработаны только после открытия служб. Рекомендуется заранее планировать доступность услуг в праздничный период.",
-        "reason": "Указано неверное время начала закрытия служб.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 17,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Херонимо Рулли сохранил свои ворота в неприкосновенности в матче Манчестер Сити против Эвертона, завершившемся победой Манчестер Сити.",
-        "reason": "Неправильное указание результата матча. Манчестер Сити выиграл матч, а не сыграл вничью.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 27,
-        "section": "Городской радар",
-        "action": "strip",
-        "reason": "Событие в Йоркшире не соответствует требованию geo_scope GM.",
-        "risk": "geo"
-      },
-      {
-        "line_index": 28,
-        "section": "IT и бизнес",
-        "action": "patch",
-        "replacement_text": "• Компании в Большом Манчестере сосредоточены на новых технологиях, таких как искусственный интеллект и автоматизация, для роста, согласно недавнему опросу Lloyds Business Barometer.",
-        "reason": "Уточнение источника опроса для соответствия фактам.",
-        "risk": "factual"
-      },
-      {
-        "line_index": 29,
-        "section": "Business/tech события для тебя",
-        "action": "patch",
-        "replacement_text": "• Chamber & The Wellbeing Workout on Tour Run Club - Thursday 6 Jan 2027 6:50am - 9am — 6 января, Manchester. Уровень: английский и нетворк; Доступ: бесплатно. Почему тебе: профессиональный сигнал по AI/product/fintech/digital transformation; спокойная практика профессионального английского. Действие: зарегистрируйтесь.",
-        "reason": "Исправление дня недели на четверг, чтобы соответствовать дате 6 января 2027 года.",
-        "risk": "date"
-      },
-      {
-        "line_index": 32,
-        "section": "Билеты / Ticket Radar",
-        "action": "patch",
-        "replacement_text": "• SHING02 — 29 января, Manchester Academy; цена £26.50 плюс сбор за бронирование. Билеты и время указаны на официальной странице.",
-        "reason": "Уточнение о сборе за бронирование для большей ясности.",
-        "risk": "product"
-      },
-      {
-        "line_index": 33,
-        "section": "Билеты / Ticket Radar",
-        "action": "patch",
-        "replacement_text": "• Thorn — 29 января, Manchester Academy; цена £1.60–6.50. Билеты и время указаны на официальной странице.",
-        "reason": "Добавление информации о цене билетов для полноты.",
-        "risk": "product"
-      },
-      {
         "line_index": 11,
         "section": "Свежие новости",
         "action": "strip",
-        "reason": "Дублирование информации о стрельбе в Кадисхеде.",
-        "risk": "factual"
+        "reason": "Событие не является актуальным, так как произошло почти год назад.",
+        "risk": "date"
       },
       {
-        "line_index": 27,
+        "line_index": 17,
+        "section": "Общественный транспорт сегодня",
+        "action": "patch",
+        "replacement_text": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2026 года.",
+        "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+        "risk": "date"
+      },
+      {
+        "line_index": 19,
+        "section": "Футбол",
+        "action": "patch",
+        "replacement_text": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире. Это заявление было сделано на фоне недавнего улучшения формы команды.",
+        "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+        "risk": "date"
+      },
+      {
+        "line_index": 29,
+        "section": "Выходные в GM",
+        "action": "patch",
+        "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
+        "reason": "Исправление даты события на фактическую дату 10 мая.",
+        "risk": "date"
+      },
+      {
+        "line_index": 33,
         "section": "Городской радар",
         "action": "strip",
-        "reason": "Географическая ошибка: Йоркширский зоопарк не в GM.",
+        "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+        "risk": "date"
+      },
+      {
+        "line_index": 37,
+        "section": "Дальние анонсы",
+        "action": "strip",
+        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
         "risk": "geo"
       }
     ],
     "warnings": [
-      "Добавлены уточнения о ценах и сборах для большей ясности и полноты информации.",
-      "Недостаточное количество новостей в разделе 'Что важно сегодня'.",
-      "Отсутствие блока 'Еда, открытия и рынки'."
+      "judge reduce failed: parse_failed no parseable JSON"
     ],
-    "notes": "Строка соответствует требованиям: событие в GM, информация точная и актуальная.; Прогноз погоды соответствует источнику и географическому охвату. Ошибок нет.; Ошибка в строке 10 требует исправления, чтобы избежать искажения фактов.; Проблема с датой в строке 15 требует уточнения актуальности предупреждения.; Время закр",
+    "notes": "Строка соответствует всем требованиям: география, факты и юридический статус корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и не соответствует текущей дате выпуска.; Исправление года в строке 17 необходимо для точности информации.; Строка соответствует требов",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "ok",
+      "status": "partial",
       "chunk_count": 12,
       "failed_chunk_count": 0,
       "chunks": [
@@ -1163,8 +643,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2743,
-          "duration_seconds": 1.513
+          "estimated_tokens": 2675,
+          "duration_seconds": 1.409
         },
         {
           "chunk_id": "chunk-02",
@@ -1181,8 +661,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2468,
-          "duration_seconds": 1.207
+          "estimated_tokens": 2488,
+          "duration_seconds": 1.302
         },
         {
           "chunk_id": "chunk-03",
@@ -1199,15 +679,15 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7020,
-          "duration_seconds": 2.618
+          "estimated_tokens": 7333,
+          "duration_seconds": 2.284
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            15
+            17
           ],
           "sections": [
             "Общественный транспорт сегодня"
@@ -1217,33 +697,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4080,
-          "duration_seconds": 2.359
+          "estimated_tokens": 4725,
+          "duration_seconds": 2.204
         },
         {
           "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            16,
-            16
+            18,
+            18
           ],
           "sections": [
             "Что важно сегодня"
           ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2704,
-          "duration_seconds": 2.222
+          "estimated_tokens": 2691,
+          "duration_seconds": 1.315
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            17,
-            19
+            19,
+            21
           ],
           "sections": [
             "Футбол"
@@ -1253,15 +733,33 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3664,
-          "duration_seconds": 2.07
+          "estimated_tokens": 3579,
+          "duration_seconds": 2.401
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            20,
-            27
+            22,
+            29
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 6059,
+          "duration_seconds": 45.93
+        },
+        {
+          "chunk_id": "chunk-08",
+          "status": "ok",
+          "line_range": [
+            30,
+            34
           ],
           "sections": [
             "Городской радар"
@@ -1271,87 +769,69 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6222,
-          "duration_seconds": 38.383
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            28,
-            28
-          ],
-          "sections": [
-            "IT и бизнес"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2681,
-          "duration_seconds": 2.198
+          "estimated_tokens": 4723,
+          "duration_seconds": 1.954
         },
         {
           "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            29,
-            29
+            35,
+            36
           ],
           "sections": [
-            "Business/tech события для тебя"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2892,
-          "duration_seconds": 2.337
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
-            30,
-            31
-          ],
-          "sections": [
-            "Дальние анонсы"
+            "IT и бизнес"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3372,
-          "duration_seconds": 5.447
+          "estimated_tokens": 3113,
+          "duration_seconds": 11.995
+        },
+        {
+          "chunk_id": "chunk-10",
+          "status": "ok",
+          "line_range": [
+            37,
+            37
+          ],
+          "sections": [
+            "Дальние анонсы"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2717,
+          "duration_seconds": 5.609
         },
         {
           "chunk_id": "chunk-11",
           "status": "ok",
           "line_range": [
-            32,
-            33
+            38,
+            42
           ],
           "sections": [
             "Билеты / Ticket Radar"
           ],
-          "decision": "warn",
+          "decision": "pass",
           "critical_error_count": 0,
-          "action_count": 2,
-          "warning_count": 1,
+          "action_count": 0,
+          "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3418,
-          "duration_seconds": 19.401
+          "estimated_tokens": 5183,
+          "duration_seconds": 23.36
         },
         {
           "chunk_id": "chunk-12",
           "status": "ok",
           "line_range": [
-            34,
-            34
+            43,
+            43
           ],
           "sections": [
             "Русскоязычные концерты и стендап UK"
@@ -1361,22 +841,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2728,
-          "duration_seconds": 6.38
+          "estimated_tokens": 2701,
+          "duration_seconds": 5.887
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "ok",
+        "status": "parse_failed",
         "line_range": [],
         "sections": [],
-        "decision": "repair_required",
-        "critical_error_count": 6,
-        "action_count": 2,
-        "warning_count": 2,
-        "error": "",
-        "estimated_tokens": 9969,
-        "duration_seconds": 21.734
+        "decision": "",
+        "critical_error_count": 0,
+        "action_count": 0,
+        "warning_count": 0,
+        "error": "no parseable JSON",
+        "estimated_tokens": 10239,
+        "duration_seconds": 26.745
       },
       "max_workers": 3,
       "chunk_line_target": 12,
