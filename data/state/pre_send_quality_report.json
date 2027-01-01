@@ -2,108 +2,130 @@
   "status": "partial",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 3 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 8 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2026-12-31",
-  "pipeline_run_id": "20261231T080151+0000",
-  "digest_sha256": "407aeb8400aa23346d792ed809d5287f5345ed48dacf93ac18451ced07251256",
-  "duration_seconds": 80.999,
+  "run_date_london": "2027-01-01",
+  "pipeline_run_id": "20270101T080146+0000",
+  "digest_sha256": "d32496fccc3f946ea52144a7d4d1072efcfead5523ab7b4643ce4d2fd1207b36",
+  "duration_seconds": 77.395,
   "confidence": 0.9,
   "critical_errors": [
     {
-      "line_index": 11,
-      "section": "Свежие новости",
-      "problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 17,
-      "section": "Общественный транспорт сегодня",
-      "problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
-      "risk": "date",
+      "line_index": 1,
+      "section": "Главная история дня",
+      "problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
+      "risk": "translation",
       "suggested_action": "repair"
     },
     {
-      "line_index": 19,
+      "line_index": 3,
+      "section": "Свежие новости",
+      "problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+      "risk": "factual",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 14,
       "section": "Футбол",
-      "problem": "Неправильное указание даты события.",
+      "problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 15,
+      "section": "Футбол",
+      "problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
+      "risk": "sensitive",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно.",
       "risk": "date",
       "suggested_action": "repair"
     },
     {
       "line_index": 29,
       "section": "Выходные в GM",
-      "problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+      "problem": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
       "risk": "date",
-      "suggested_action": "repair"
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 30,
+      "section": "Выходные в GM",
+      "problem": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
+      "risk": "date",
+      "suggested_action": "strip"
     },
     {
       "line_index": 33,
-      "section": "Городской радар",
-      "problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
-      "risk": "date",
-      "suggested_action": "strip"
-    },
-    {
-      "line_index": 37,
-      "section": "Дальние анонсы",
-      "problem": "Событие в разделе 'Дальние анонсы' имеет geo_scope 'gm', что противоречит контракту блока.",
-      "risk": "geo",
-      "suggested_action": "strip"
+      "section": "Еда, открытия и рынки",
+      "problem": "Текст не соответствует категории 'открытия'.",
+      "risk": "factual",
+      "suggested_action": "repair"
     }
   ],
   "actions": [
     {
-      "line_index": 11,
-      "section": "Свежие новости",
-      "action": "strip",
-      "reason": "Событие не является актуальным, так как произошло почти год назад.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 17,
-      "section": "Общественный транспорт сегодня",
+      "line_index": 1,
+      "section": "Главная история дня",
       "action": "patch",
-      "replacement_text": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2026 года.",
-      "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
-      "risk": "date"
+      "replacement_text": "• Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения. Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, жюри признало его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте.",
+      "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
+      "risk": "translation"
     },
     {
-      "line_index": 19,
+      "line_index": 3,
+      "section": "Свежие новости",
+      "action": "patch",
+      "replacement_text": "• Мэр Большого Манчестера Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года.",
+      "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+      "risk": "factual"
+    },
+    {
+      "line_index": 14,
       "section": "Футбол",
       "action": "patch",
-      "replacement_text": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире. Это заявление было сделано на фоне недавнего улучшения формы команды.",
-      "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+      "replacement_text": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход.",
+      "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 15,
+      "section": "Футбол",
+      "action": "patch",
+      "replacement_text": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску.",
+      "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
+      "risk": "sensitive"
+    },
+    {
+      "line_index": 18,
+      "section": "Выходные в GM",
+      "action": "patch",
+      "replacement_text": "• 6 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда.",
+      "reason": "Дата события должна быть 6 января, а не 2 января.",
       "risk": "date"
     },
     {
-      "line_index": 29,
+      "line_index": 31,
       "section": "Выходные в GM",
-      "action": "patch",
-      "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
-      "reason": "Исправление даты события на фактическую дату 10 мая.",
-      "risk": "date"
+      "action": "keep",
+      "reason": "Дата и информация о событии корректны.",
+      "risk": "none",
+      "replacement_text": ""
     },
     {
       "line_index": 33,
-      "section": "Городской радар",
-      "action": "strip",
-      "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
-      "risk": "date",
-      "replacement_text": ""
-    },
-    {
-      "line_index": 37,
-      "section": "Дальние анонсы",
-      "action": "strip",
-      "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
-      "risk": "geo",
-      "replacement_text": ""
+      "section": "Еда, открытия и рынки",
+      "action": "patch",
+      "replacement_text": "• Kabana, известное кафе карри в Манчестере, продолжает радовать посетителей с 1982 года, сохраняя традиции семейного бизнеса.",
+      "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+      "risk": "factual"
     }
   ],
   "warnings": [
@@ -116,82 +138,85 @@
       "Главная история дня": 1,
       "Погода": 1,
       "Свежие новости": 9,
-      "Общественный транспорт сегодня": 6,
-      "Что важно сегодня": 1,
+      "Общественный транспорт сегодня": 2,
       "Футбол": 3,
-      "Выходные в GM": 6,
-      "Городской радар": 5,
+      "Выходные в GM": 12,
+      "Городской радар": 1,
+      "Еда, открытия и рынки": 1,
       "IT и бизнес": 2,
-      "Дальние анонсы": 1,
-      "Билеты / Ticket Radar": 5,
-      "Русскоязычные концерты и стендап UK": 1
+      "Business/tech события для тебя": 1,
+      "Билеты / Ticket Radar": 4
     },
     "core_counts": {
       "Погода": 1,
-      "Что важно сегодня": 1,
+      "Что важно сегодня": 0,
       "Свежие новости": 9,
       "Главная история дня": 1,
-      "Городской радар": 5,
-      "Выходные в GM": 6,
-      "Билеты / Ticket Radar": 5,
-      "Русскоязычные концерты и стендап UK": 1,
-      "Еда, открытия и рынки": 0,
-      "Business/tech события для тебя": 0,
+      "Городской радар": 1,
+      "Выходные в GM": 12,
+      "Билеты / Ticket Radar": 4,
+      "Русскоязычные концерты и стендап UK": 0,
+      "Еда, открытия и рынки": 1,
+      "Business/tech события для тебя": 1,
       "Футбол": 3
     },
-    "ticket_items": 6,
-    "core_items": 26,
+    "ticket_items": 4,
+    "core_items": 29,
     "writer_quality_counts": {
-      "included_candidates": 43,
-      "rendered_candidates": 41,
+      "included_candidates": 37,
+      "rendered_candidates": 37,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
       "dropped_ticket_not_selected": 0,
       "dropped_english_passthrough": 0,
-      "dropped_low_quality": 2,
+      "dropped_low_quality": 0,
       "replaced_from_plan_backup": 0,
-      "removed_with_reason": 2
+      "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 90,
+      "ok": 96,
       "partial": 2,
-      "stale": 14,
-      "empty": 18,
-      "failed": 6,
-      "zero_yield": 70,
+      "stale": 6,
+      "empty": 17,
+      "failed": 8,
+      "zero_yield": 71,
       "no_contribution_breakdown": {
-        "fetch_failed": 6,
-        "all_rejected": 70,
-        "idle_no_items": 32
+        "fetch_failed": 8,
+        "all_rejected": 71,
+        "idle_no_items": 26
       },
       "zero_contribution_by_stage": {
-        "selected": 33,
+        "selected": 34,
         "written": 37,
-        "parsed": 32,
-        "fetched": 6
+        "parsed": 26,
+        "fetched": 8
       },
-      "weekend_source_coverage_incidents": 55
+      "weekend_source_coverage_incidents": 50
     },
     "input_alerts_before_judge": [
-      "Что важно сегодня: 1 item(s), emergency floor 3",
-      "Еда, открытия и рынки: 0 item(s), emergency floor 3",
-      "Business/tech события для тебя: 0 item(s), emergency floor 1",
-      "source failures: 6"
+      "Что важно сегодня: 0 item(s), emergency floor 3",
+      "Городской радар: 1 item(s), emergency floor 5",
+      "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
+      "Еда, открытия и рынки: 1 item(s), emergency floor 3",
+      "source failures: 8"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "patch for line 1 has unchecked number/date token(s): 16",
+      "patch for line 18 has unchecked number/date token(s): 6"
+    ],
     "can_apply_actions": true,
-    "action_count": 6
+    "action_count": 7
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 41,
-    "matched_lines": 41,
-    "applicable_lines": 2,
-    "unmatched_lines": 2,
+    "checked_lines": 37,
+    "matched_lines": 37,
+    "applicable_lines": 3,
+    "unmatched_lines": 3,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -203,154 +228,210 @@
     "enabled": true,
     "dry_run": false,
     "fact_lock_version": "v1",
-    "requested": 5,
-    "attempted": 3,
-    "applied": 3,
-    "model_patch_applied": 0,
+    "requested": 9,
+    "attempted": 8,
+    "applied": 8,
+    "model_patch_applied": 5,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 1,
-    "stripped": 2,
+    "reserve_replacement_used": 2,
+    "stripped": 1,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 5,
-    "resolved_in_place": 2,
-    "resolved_by_replacement": 1,
-    "resolved_by_removal": 2,
-    "fact_lock_rejected": 1,
-    "enrich_attempted": 5,
+    "resolved": 9,
+    "resolved_in_place": 6,
+    "resolved_by_replacement": 2,
+    "resolved_by_removal": 1,
+    "fact_lock_rejected": 0,
+    "enrich_attempted": 8,
     "post_check_errors": [],
-    "geo_contract_rejected": [
-      {
-        "line_index": 37,
-        "section": "Дальние анонсы",
-        "geo_scope": "gm",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
-        "gm_anchor_present": true
-      }
-    ],
+    "geo_contract_rejected": [],
     "source_link_metadata_rejected": [],
     "actions": [
       {
-        "line_index": 11,
-        "section": "Свежие новости",
-        "requested_action": "strip",
-        "reason": "Событие не является актуальным, так как произошло почти год назад.",
-        "risk": "date",
+        "line_index": 1,
+        "section": "Главная история дня",
+        "requested_action": "patch",
+        "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
+        "risk": "translation",
         "critical_error": true,
-        "critical_problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
+        "critical_problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "last_24h-09",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381",
-        "original_html": "• В результате лобового столкновения на дороге Wigan в Bolton 11 января 2026 года погибли три молодых человека и таксист. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381\">MEN</a>",
-        "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "lead",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-sex-offender-jailed-abuse-35123332-5abfe1045535",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332",
+        "original_html": "<b>Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения.</b> Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, jury признал его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332\">MEN</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 17,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 3,
+        "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+        "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prime-minister-andy-burnham-vows-35121652-3a545a6574d9",
+        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652",
+        "original_html": "• Премьер-министр Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652\">MEN Latest News</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 14,
+        "section": "Футбол",
+        "requested_action": "patch",
+        "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
+        "risk": "sensitive",
+        "critical_error": true,
+        "critical_problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "football-01",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-expect-man-city-january-35119554-ea95bac09d2d",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554",
+        "original_html": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход, несмотря на недавние юридические проблемы. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554\">MEN Manchester City</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 15,
+        "section": "Футбол",
+        "requested_action": "patch",
+        "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
+        "risk": "sensitive",
+        "critical_error": true,
+        "critical_problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "football-02",
+        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-donnarumma-115-appeal-maresca-pressure-35119040-5b29afd204ff",
+        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040",
+        "original_html": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску на фоне продолжающегося юридического контроля. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040\">MEN Manchester City</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "requested_action": "patch",
+        "reason": "Дата события должна быть 6 января, а не 2 января.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
+        "critical_problem": "Дата события указана неверно.",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "transport-06",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783",
-        "original_html": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783\">MEN</a>",
-        "model_replacement_rejected": "fact_lock: metrolink",
+        "plan_slot_id": "weekend_activities-01",
+        "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2027-01-06-great-northern-square-ebcc8f677c0e",
+        "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
+        "original_html": "• 2 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
+        "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
         "backup_outcome": "no_eligible_backup",
         "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       },
       {
-        "line_index": 19,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Неправильное указание даты события.",
+        "line_index": 31,
+        "section": "Выходные в GM",
+        "requested_action": "keep",
+        "reason": "Дата и информация о событии корректны.",
+        "risk": "none",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-names-manchester-united-35120787-c0d55ff73ab7",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787",
-        "original_html": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире, 31 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787\">MEN Manchester United</a>",
-        "verification": "structured fact already rendered correctly",
+        "method": "keep",
+        "plan_slot_id": "weekend_activities-08",
+        "candidate_fingerprint": "event-event-campfield-market-manchester-s-new-city-market-2027-01-02-847cc948b9d5",
+        "original_url_identity": "campfieldmarket.com/",
+        "original_html": "• 2 января — Campfield Market | Manchester's New City Market. На площадке: рынок, ремесленные товары, еда. <a href=\"https://campfieldmarket.com/\">Campfield Market</a>",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 33,
+        "section": "Еда, открытия и рынки",
+        "requested_action": "patch",
+        "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Текст не соответствует категории 'открытия'.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "model_patch",
+        "plan_slot_id": "openings-01",
+        "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics-b5bfc1f97cdf",
+        "original_url_identity": "manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics",
+        "original_html": "• Kabana, известное кафе карри в Манчестере, продолжает свою работу с 1982 года. <a href=\"https://manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics\">Manchester's Finest</a>",
         "post_check_passed": true
       },
       {
         "line_index": 29,
         "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Исправление даты события на фактическую дату 10 мая.",
+        "requested_action": "strip",
+        "reason": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "verified_existing_fact",
-        "plan_slot_id": "weekend_activities-04",
-        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "weekend_activities-06",
+        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
         "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
         "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-        "verification": "structured fact already rendered correctly",
+        "replacement_fingerprint": "event-event-flight-club-manchester-brunch-social-2027-01-02-892c91d3ff63",
         "post_check_passed": true
       },
       {
-        "line_index": 33,
-        "section": "Городской радар",
+        "line_index": 30,
+        "section": "Выходные в GM",
         "requested_action": "strip",
-        "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+        "reason": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
         "risk": "date",
         "critical_error": true,
-        "critical_problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+        "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_by_removal",
-        "method": "removed",
-        "plan_slot_id": "city_watch-04",
-        "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
-        "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
-        "original_html": "• Объект снова открыт — Большинство некритичных услуг в Bolton будут закрыты24 декабря 2026 года и откроются 29 декабря 2026 года в 9:00. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
-        "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "outcome": "resolved_by_replacement",
+        "method": "reserve_replacement",
+        "plan_slot_id": "weekend_activities-07",
+        "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
+        "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
+        "original_html": "• 2 января — автомобильная барахолка в Barton Aerodrome. Для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
+        "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2027-01-02-59ebafc952b8",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "свежие новости::событие не является актуальным, так как произошло почти год назад.",
+        "group_key": "главная история дня::исправление перевода английского слова 'jury' на 'жюри'.",
         "actions": [
           {
-            "line_index": 11,
-            "section": "Свежие новости",
-            "requested_action": "strip",
-            "reason": "Событие не является актуальным, так как произошло почти год назад.",
-            "risk": "date",
+            "line_index": 1,
+            "section": "Главная история дня",
+            "requested_action": "patch",
+            "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
+            "risk": "translation",
             "critical_error": true,
-            "critical_problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
+            "critical_problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
             "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "last_24h-09",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-biggest-breaking-news-stories-greater-35067381-438fb77f1276",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381",
-            "original_html": "• В результате лобового столкновения на дороге Wigan в Bolton 11 января 2026 года погибли три молодых человека и таксист. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/biggest-breaking-news-stories-greater-35067381\">MEN</a>",
-            "replacement_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-kings-new-year-honours-list-35117447-67cd19779ac3",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "lead",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-sex-offender-jailed-abuse-35123332-5abfe1045535",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332",
+            "original_html": "<b>Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения.</b> Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, jury признал его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332\">MEN</a>",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_replacement",
+        "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 11,
+            "line_index": 1,
             "passed": true,
             "detail": "post-check passed"
           }
@@ -358,24 +439,117 @@
         "known_factual_error": true
       },
       {
-        "group_key": "общественный транспорт сегодня::исправление года на текущий 2026, чтобы избежать путаницы.",
+        "group_key": "свежие новости::энди бёрнэм является мэром большого манчестера, а не премьер-министром.",
         "actions": [
           {
-            "line_index": 17,
-            "section": "Общественный транспорт сегодня",
+            "line_index": 3,
+            "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
+            "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prime-minister-andy-burnham-vows-35121652-3a545a6574d9",
+            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652",
+            "original_html": "• Премьер-министр Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652\">MEN Latest News</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 3,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::удаление упоминания о юридических проблемах для избежания чувствительности.",
+        "actions": [
+          {
+            "line_index": 14,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
+            "risk": "sensitive",
+            "critical_error": true,
+            "critical_problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-01",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-expect-man-city-january-35119554-ea95bac09d2d",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554",
+            "original_html": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход, несмотря на недавние юридические проблемы. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554\">MEN Manchester City</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 14,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "футбол::удаление упоминания о юридическом контроле для избежания чувствительности.",
+        "actions": [
+          {
+            "line_index": 15,
+            "section": "Футбол",
+            "requested_action": "patch",
+            "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
+            "risk": "sensitive",
+            "critical_error": true,
+            "critical_problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "football-02",
+            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-donnarumma-115-appeal-maresca-pressure-35119040-5b29afd204ff",
+            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040",
+            "original_html": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску на фоне продолжающегося юридического контроля. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040\">MEN Manchester City</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 15,
+            "passed": true,
+            "detail": "post-check passed"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "выходные в gm::дата события должна быть 6 января, а не 2 января.",
+        "actions": [
+          {
+            "line_index": 18,
+            "section": "Выходные в GM",
+            "requested_action": "patch",
+            "reason": "Дата события должна быть 6 января, а не 2 января.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
+            "critical_problem": "Дата события указана неверно.",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "transport-06",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-buses-trains-trams-running-new-35057783-d0ae0cb565af",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783",
-            "original_html": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/buses-trains-trams-running-new-35057783\">MEN</a>",
-            "model_replacement_rejected": "fact_lock: metrolink",
+            "plan_slot_id": "weekend_activities-01",
+            "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2027-01-06-great-northern-square-ebcc8f677c0e",
+            "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
+            "original_html": "• 2 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
+            "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -384,7 +558,7 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 17,
+            "line_index": 18,
             "passed": true,
             "detail": "slot removed and source absent"
           }
@@ -392,98 +566,127 @@
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::дата в тексте не соответствует контексту события. указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+        "group_key": "выходные в gm::дата и информация о событии корректны.",
         "actions": [
           {
-            "line_index": 19,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Неправильное указание даты события.",
+            "line_index": 31,
+            "section": "Выходные в GM",
+            "requested_action": "keep",
+            "reason": "Дата и информация о событии корректны.",
+            "risk": "none",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-mauricio-pochettino-names-manchester-united-35120787-c0d55ff73ab7",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787",
-            "original_html": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире, 31 декабря 2026 года. <a href=\"https://manchestereveningnews.co.uk/sport/football/mauricio-pochettino-names-manchester-united-35120787\">MEN Manchester United</a>",
-            "verification": "structured fact already rendered correctly",
+            "method": "keep",
+            "plan_slot_id": "weekend_activities-08",
+            "candidate_fingerprint": "event-event-campfield-market-manchester-s-new-city-market-2027-01-02-847cc948b9d5",
+            "original_url_identity": "campfieldmarket.com/",
+            "original_html": "• 2 января — Campfield Market | Manchester's New City Market. На площадке: рынок, ремесленные товары, еда. <a href=\"https://campfieldmarket.com/\">Campfield Market</a>",
             "post_check_passed": true
           }
         ],
         "outcome": "resolved_in_place",
         "post_checks": [
           {
-            "line_index": 19,
+            "line_index": 31,
             "passed": true,
-            "detail": "existing fact verified"
+            "detail": "no repair requested"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "еда, открытия и рынки::текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. уточнение о семейных традициях добавляет ценность и контекст.",
+        "actions": [
+          {
+            "line_index": 33,
+            "section": "Еда, открытия и рынки",
+            "requested_action": "patch",
+            "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Текст не соответствует категории 'открытия'.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "model_patch",
+            "plan_slot_id": "openings-01",
+            "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics-b5bfc1f97cdf",
+            "original_url_identity": "manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics",
+            "original_html": "• Kabana, известное кафе карри в Манчестере, продолжает свою работу с 1982 года. <a href=\"https://manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics\">Manchester's Finest</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 33,
+            "passed": true,
+            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "выходные в gm::исправление даты события на фактическую дату 10 мая.",
+        "group_key": "выходные в gm::дата события указана неверно. указана дата 3 января, но событие проводилось с мая по август 2026 года.",
         "actions": [
           {
             "line_index": 29,
             "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Исправление даты события на фактическую дату 10 мая.",
+            "requested_action": "strip",
+            "reason": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "verified_existing_fact",
-            "plan_slot_id": "weekend_activities-04",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2027-05-10-burnage-rfc-9a3e9cdf54f4",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "weekend_activities-06",
+            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
             "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
             "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-            "verification": "structured fact already rendered correctly",
+            "replacement_fingerprint": "event-event-flight-club-manchester-brunch-social-2027-01-02-892c91d3ff63",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_replacement",
         "post_checks": [
           {
             "line_index": 29,
             "passed": true,
-            "detail": "existing fact verified"
+            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "городской радар::информация о закрытии и открытии услуг в болтоне устарела и не имеет актуальности на момент публикации.",
+        "group_key": "выходные в gm::дата события указана неверно. указана дата 2 января, но событие проводилось в апреле 2026 года.",
         "actions": [
           {
-            "line_index": 33,
-            "section": "Городской радар",
+            "line_index": 30,
+            "section": "Выходные в GM",
             "requested_action": "strip",
-            "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
+            "reason": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
             "risk": "date",
             "critical_error": true,
-            "critical_problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_by_removal",
-            "method": "removed",
-            "plan_slot_id": "city_watch-04",
-            "candidate_fingerprint": "url-bolton-gov-uk-news-article-2175-christmas-and-new-year-2026-support-for-bolton-residents-b30aa77eec0b",
-            "original_url_identity": "bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents",
-            "original_html": "• Объект снова открыт — Большинство некритичных услуг в Bolton будут закрыты24 декабря 2026 года и откроются 29 декабря 2026 года в 9:00. <a href=\"https://bolton.gov.uk/news/article/2175/christmas-and-new-year-2026-support-for-bolton-residents\">Bolton Council</a>",
-            "backup_outcome": "no_eligible_backup",
-            "removal_reason": "fact_lock_failed",
+            "outcome": "resolved_by_replacement",
+            "method": "reserve_replacement",
+            "plan_slot_id": "weekend_activities-07",
+            "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
+            "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
+            "original_html": "• 2 января — автомобильная барахолка в Barton Aerodrome. Для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
+            "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2027-01-02-59ebafc952b8",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_by_removal",
+        "outcome": "resolved_by_replacement",
         "post_checks": [
           {
-            "line_index": 33,
+            "line_index": 30,
             "passed": true,
-            "detail": "slot removed and source absent"
+            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
@@ -496,16 +699,16 @@
       "empty_or_not_better": 0,
       "skipped": 0
     },
-    "enrich_improved": 5,
-    "deterministic_rewrite_rejected": 1,
-    "no_eligible_backup": 2,
-    "false_positive_existing_fact": 2,
+    "enrich_improved": 8,
+    "model_post_check_rejected": 1,
+    "deterministic_fact_lock_rejected": 1,
+    "no_eligible_backup": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 39,
-      "matched_lines": 39,
-      "applicable_lines": 2,
-      "unmatched_lines": 2,
+      "checked_lines": 36,
+      "matched_lines": 36,
+      "applicable_lines": 3,
+      "unmatched_lines": 3,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -516,112 +719,136 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 41,
-      "resolved_in_place": 41,
+      "checked_lines": 39,
+      "resolved_in_place": 39,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Строка соответствует всем требованиям: география, факты и юридический статус корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и не соответствует текущей дате выпуска.; Исправление года в строке 17 необходимо для точности информации.; Строка соответствует требов",
+  "notes": "Исправлен перевод слова 'jury' на 'жюри'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Ошибка в должности Энди Бёрнэма требует исправления.; Обе строки корректно описывают транспортные сбои в GM и соответствуют источникам.; Удалены упоминания о юридических проблемах для избежания чувствительности.; ",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
     "critical_errors": [
       {
-        "line_index": 11,
-        "section": "Свежие новости",
-        "problem": "Событие произошло в январе 2026 года, но представлено как актуальная новость.",
-        "risk": "date",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 17,
-        "section": "Общественный транспорт сегодня",
-        "problem": "Дата указана как 2027 год, что может ввести в заблуждение, так как текущий год 2026.",
-        "risk": "date",
+        "line_index": 1,
+        "section": "Главная история дня",
+        "problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
+        "risk": "translation",
         "suggested_action": "repair"
       },
       {
-        "line_index": 19,
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+        "risk": "factual",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 14,
         "section": "Футбол",
-        "problem": "Неправильное указание даты события.",
+        "problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 15,
+        "section": "Футбол",
+        "problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
+        "risk": "sensitive",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "problem": "Дата события указана неверно.",
         "risk": "date",
         "suggested_action": "repair"
       },
       {
         "line_index": 29,
         "section": "Выходные в GM",
-        "problem": "Дата события указана неверно. Указана дата 3 января, но фактическая дата события 10 мая.",
+        "problem": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
         "risk": "date",
-        "suggested_action": "repair"
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 30,
+        "section": "Выходные в GM",
+        "problem": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
+        "risk": "date",
+        "suggested_action": "strip"
       },
       {
         "line_index": 33,
-        "section": "Городской радар",
-        "problem": "Текст содержит устаревшую информацию о закрытии и открытии услуг, которая уже не актуальна.",
-        "risk": "date",
-        "suggested_action": "strip"
-      },
-      {
-        "line_index": 37,
-        "section": "Дальние анонсы",
-        "problem": "Событие в разделе 'Дальние анонсы' имеет geo_scope 'gm', что противоречит контракту блока.",
-        "risk": "geo",
-        "suggested_action": "strip"
+        "section": "Еда, открытия и рынки",
+        "problem": "Текст не соответствует категории 'открытия'.",
+        "risk": "factual",
+        "suggested_action": "repair"
       }
     ],
     "actions": [
       {
-        "line_index": 11,
-        "section": "Свежие новости",
-        "action": "strip",
-        "reason": "Событие не является актуальным, так как произошло почти год назад.",
-        "risk": "date"
-      },
-      {
-        "line_index": 17,
-        "section": "Общественный транспорт сегодня",
+        "line_index": 1,
+        "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• Metrolink: ожидаются изменения в расписании автобусов, поездов и трамваев в Greater Manchester в день Нового года 2026 года.",
-        "reason": "Исправление года на текущий 2026, чтобы избежать путаницы.",
-        "risk": "date"
+        "replacement_text": "• Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения. Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, жюри признало его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте.",
+        "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
+        "risk": "translation"
       },
       {
-        "line_index": 19,
+        "line_index": 3,
+        "section": "Свежие новости",
+        "action": "patch",
+        "replacement_text": "• Мэр Большого Манчестера Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года.",
+        "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 14,
         "section": "Футбол",
         "action": "patch",
-        "replacement_text": "• Маурисио Почеттино похвалил Кобби Мэйну, предполагая, что он может стать лучшим полузащитником в мире. Это заявление было сделано на фоне недавнего улучшения формы команды.",
-        "reason": "Дата в тексте не соответствует контексту события. Указание даты 31 декабря 2026 года не имеет смысла в данном контексте.",
+        "replacement_text": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход.",
+        "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
+        "risk": "sensitive"
+      },
+      {
+        "line_index": 15,
+        "section": "Футбол",
+        "action": "patch",
+        "replacement_text": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску.",
+        "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
+        "risk": "sensitive"
+      },
+      {
+        "line_index": 18,
+        "section": "Выходные в GM",
+        "action": "patch",
+        "replacement_text": "• 6 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда.",
+        "reason": "Дата события должна быть 6 января, а не 2 января.",
         "risk": "date"
       },
       {
-        "line_index": 29,
+        "line_index": 31,
         "section": "Выходные в GM",
-        "action": "patch",
-        "replacement_text": "• 10 мая — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи.",
-        "reason": "Исправление даты события на фактическую дату 10 мая.",
-        "risk": "date"
+        "action": "keep",
+        "reason": "Дата и информация о событии корректны.",
+        "risk": "none"
       },
       {
         "line_index": 33,
-        "section": "Городской радар",
-        "action": "strip",
-        "reason": "Информация о закрытии и открытии услуг в Болтоне устарела и не имеет актуальности на момент публикации.",
-        "risk": "date"
-      },
-      {
-        "line_index": 37,
-        "section": "Дальние анонсы",
-        "action": "strip",
-        "reason": "Событие в Манчестере не соответствует контракту блока 'Дальние анонсы', который требует события вне GM.",
-        "risk": "geo"
+        "section": "Еда, открытия и рынки",
+        "action": "patch",
+        "replacement_text": "• Kabana, известное кафе карри в Манчестере, продолжает радовать посетителей с 1982 года, сохраняя традиции семейного бизнеса.",
+        "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+        "risk": "factual"
       }
     ],
     "warnings": [
       "judge reduce failed: parse_failed no parseable JSON"
     ],
-    "notes": "Строка соответствует всем требованиям: география, факты и юридический статус корректны.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Строка о ДТП в Болтоне устарела и не соответствует текущей дате выпуска.; Исправление года в строке 17 необходимо для точности информации.; Строка соответствует требов",
+    "notes": "Исправлен перевод слова 'jury' на 'жюри'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Ошибка в должности Энди Бёрнэма требует исправления.; Обе строки корректно описывают транспортные сбои в GM и соответствуют источникам.; Удалены упоминания о юридических проблемах для избежания чувствительности.; ",
     "map_reduce": {
       "mode": "map_reduce",
       "status": "partial",
@@ -638,13 +865,13 @@
           "sections": [
             "Главная история дня"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2675,
-          "duration_seconds": 1.409
+          "estimated_tokens": 2737,
+          "duration_seconds": 3.637
         },
         {
           "chunk_id": "chunk-02",
@@ -661,8 +888,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2488,
-          "duration_seconds": 1.302
+          "estimated_tokens": 2464,
+          "duration_seconds": 1.349
         },
         {
           "chunk_id": "chunk-03",
@@ -679,69 +906,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 7333,
-          "duration_seconds": 2.284
+          "estimated_tokens": 6996,
+          "duration_seconds": 2.73
         },
         {
           "chunk_id": "chunk-04",
           "status": "ok",
           "line_range": [
             12,
-            17
+            13
           ],
           "sections": [
             "Общественный транспорт сегодня"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 4725,
-          "duration_seconds": 2.204
-        },
-        {
-          "chunk_id": "chunk-05",
-          "status": "ok",
-          "line_range": [
-            18,
-            18
-          ],
-          "sections": [
-            "Что важно сегодня"
           ],
           "decision": "pass",
           "critical_error_count": 0,
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2691,
-          "duration_seconds": 1.315
+          "estimated_tokens": 3152,
+          "duration_seconds": 1.349
         },
         {
-          "chunk_id": "chunk-06",
+          "chunk_id": "chunk-05",
           "status": "ok",
           "line_range": [
-            19,
-            21
+            14,
+            16
           ],
           "sections": [
             "Футбол"
           ],
           "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
+          "critical_error_count": 2,
+          "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3579,
-          "duration_seconds": 2.401
+          "estimated_tokens": 3561,
+          "duration_seconds": 3.293
         },
         {
-          "chunk_id": "chunk-07",
+          "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            22,
-            29
+            17,
+            28
           ],
           "sections": [
             "Выходные в GM"
@@ -751,33 +960,69 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 6059,
-          "duration_seconds": 45.93
+          "estimated_tokens": 8185,
+          "duration_seconds": 2.16
+        },
+        {
+          "chunk_id": "chunk-07",
+          "status": "ok",
+          "line_range": [
+            29,
+            31
+          ],
+          "sections": [
+            "Выходные в GM"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 2,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3956,
+          "duration_seconds": 33.065
         },
         {
           "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            30,
-            34
+            32,
+            32
           ],
           "sections": [
             "Городской радар"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2662,
+          "duration_seconds": 2.269
+        },
+        {
+          "chunk_id": "chunk-09",
+          "status": "ok",
+          "line_range": [
+            33,
+            33
+          ],
+          "sections": [
+            "Еда, открытия и рынки"
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4723,
-          "duration_seconds": 1.954
+          "estimated_tokens": 2775,
+          "duration_seconds": 8.97
         },
         {
-          "chunk_id": "chunk-09",
+          "chunk_id": "chunk-10",
           "status": "ok",
           "line_range": [
-            35,
-            36
+            34,
+            35
           ],
           "sections": [
             "IT и бизнес"
@@ -787,33 +1032,33 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3113,
-          "duration_seconds": 11.995
-        },
-        {
-          "chunk_id": "chunk-10",
-          "status": "ok",
-          "line_range": [
-            37,
-            37
-          ],
-          "sections": [
-            "Дальние анонсы"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2717,
-          "duration_seconds": 5.609
+          "estimated_tokens": 2995,
+          "duration_seconds": 19.118
         },
         {
           "chunk_id": "chunk-11",
           "status": "ok",
           "line_range": [
-            38,
-            42
+            36,
+            36
+          ],
+          "sections": [
+            "Business/tech события для тебя"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 2780,
+          "duration_seconds": 4.545
+        },
+        {
+          "chunk_id": "chunk-12",
+          "status": "ok",
+          "line_range": [
+            37,
+            40
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -823,26 +1068,8 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 5183,
-          "duration_seconds": 23.36
-        },
-        {
-          "chunk_id": "chunk-12",
-          "status": "ok",
-          "line_range": [
-            43,
-            43
-          ],
-          "sections": [
-            "Русскоязычные концерты и стендап UK"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2701,
-          "duration_seconds": 5.887
+          "estimated_tokens": 4426,
+          "duration_seconds": 25.832
         }
       ],
       "reduce": {
@@ -855,8 +1082,8 @@
         "action_count": 0,
         "warning_count": 0,
         "error": "no parseable JSON",
-        "estimated_tokens": 10239,
-        "duration_seconds": 26.745
+        "estimated_tokens": 9724,
+        "duration_seconds": 27.478
       },
       "max_workers": 3,
       "chunk_line_target": 12,
