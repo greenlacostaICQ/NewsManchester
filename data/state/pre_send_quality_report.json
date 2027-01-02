@@ -1,73 +1,80 @@
 {
-  "status": "partial",
+  "status": "ok",
   "decision": "warn",
   "can_send": true,
-  "reason": "pre-send repair executor applied 8 repair(s); every operation passed its post-check",
+  "reason": "pre-send repair executor applied 7 repair(s); every operation passed its post-check",
   "model": "gpt-4o",
   "provider": "openai",
   "prompt_version": "v4",
   "block_policy_version": "2026-08-10.p3",
-  "run_date_london": "2027-01-01",
-  "pipeline_run_id": "20270101T080146+0000",
-  "digest_sha256": "d32496fccc3f946ea52144a7d4d1072efcfead5523ab7b4643ce4d2fd1207b36",
-  "duration_seconds": 77.395,
+  "run_date_london": "2027-01-02",
+  "pipeline_run_id": "20270102T080150+0000",
+  "digest_sha256": "d8cf8bd8825674fb409fcfc54683898b02e810ab10c99c4d118cc4ca64247bf8",
+  "duration_seconds": 56.72,
   "confidence": 0.9,
   "critical_errors": [
     {
       "line_index": 1,
       "section": "Главная история дня",
-      "problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
-      "risk": "translation",
+      "problem": "Дата события указана как 30 декабря, но это не соответствует текущей дате выпуска.",
+      "risk": "date",
       "suggested_action": "repair"
     },
     {
       "line_index": 3,
       "section": "Свежие новости",
-      "problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+      "problem": "Дублирование информации о подозреваемом и аресте.",
       "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 14,
-      "section": "Футбол",
-      "problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
-      "risk": "sensitive",
+      "line_index": 4,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о подозреваемом и розыске.",
+      "risk": "factual",
       "suggested_action": "repair"
     },
     {
-      "line_index": 15,
-      "section": "Футбол",
-      "problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
-      "risk": "sensitive",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 18,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно.",
-      "risk": "date",
-      "suggested_action": "repair"
-    },
-    {
-      "line_index": 29,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
-      "risk": "date",
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "problem": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+      "risk": "factual",
       "suggested_action": "strip"
+    },
+    {
+      "line_index": 23,
+      "section": "Выходные в GM",
+      "problem": "Некорректное указание географического расположения.",
+      "risk": "geo",
+      "suggested_action": "repair"
+    },
+    {
+      "line_index": 27,
+      "section": "Городской радар",
+      "problem": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+      "risk": "factual",
+      "suggested_action": "repair"
     },
     {
       "line_index": 30,
-      "section": "Выходные в GM",
-      "problem": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
-      "risk": "date",
+      "section": "IT и бизнес",
+      "problem": "География события не соответствует контракту раздела.",
+      "risk": "geo",
       "suggested_action": "strip"
     },
     {
-      "line_index": 33,
-      "section": "Еда, открытия и рынки",
-      "problem": "Текст не соответствует категории 'открытия'.",
+      "line_index": 3,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о попытке изнасилования.",
       "risk": "factual",
-      "suggested_action": "repair"
+      "suggested_action": "strip"
+    },
+    {
+      "line_index": 4,
+      "section": "Свежие новости",
+      "problem": "Дублирование информации о попытке изнасилования.",
+      "risk": "factual",
+      "suggested_action": "strip"
     }
   ],
   "actions": [
@@ -75,61 +82,79 @@
       "line_index": 1,
       "section": "Главная история дня",
       "action": "patch",
-      "replacement_text": "• Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения. Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, жюри признало его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте.",
-      "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
-      "risk": "translation"
+      "replacement_text": "• В среду, 30 декабря, 40-летний Дэнни Гилберт из Oldham погиб в результате несчастного случая во время восхождения в шотландских Кернгормах. Спасательные команды были вызваны в район Коир ан т-Снеахда, где один из альпинистов оказался в бедственном положении на крутом склоне, но был успешно спасён. К сожалению, второй альпинист получил смертельные травмы после падения. Полиция Шотландии подтвердила, что обстоятельства происшествия не вызывают подозрений, и дело будет передано в прокуратуру.",
+      "reason": "Дата события не соответствует текущей дате выпуска.",
+      "risk": "date"
     },
     {
       "line_index": 3,
       "section": "Свежие новости",
       "action": "patch",
-      "replacement_text": "• Мэр Большого Манчестера Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года.",
-      "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+      "replacement_text": "• Мужчина в возрасте около 30 лет арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование.",
+      "reason": "Уточнение возраста подозреваемого и устранение дублирования информации.",
       "risk": "factual"
     },
     {
-      "line_index": 14,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход.",
-      "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
-      "risk": "sensitive"
-    },
-    {
-      "line_index": 15,
-      "section": "Футбол",
-      "action": "patch",
-      "replacement_text": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску.",
-      "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
-      "risk": "sensitive"
-    },
-    {
-      "line_index": 18,
-      "section": "Выходные в GM",
-      "action": "patch",
-      "replacement_text": "• 6 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда.",
-      "reason": "Дата события должна быть 6 января, а не 2 января.",
-      "risk": "date"
-    },
-    {
-      "line_index": 31,
-      "section": "Выходные в GM",
-      "action": "keep",
-      "reason": "Дата и информация о событии корректны.",
-      "risk": "none",
+      "line_index": 4,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Дублирование информации с предыдущей строкой.",
+      "risk": "factual",
       "replacement_text": ""
     },
     {
-      "line_index": 33,
-      "section": "Еда, открытия и рынки",
+      "line_index": 12,
+      "section": "Общественный транспорт сегодня",
+      "action": "strip",
+      "reason": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+      "risk": "factual",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 23,
+      "section": "Выходные в GM",
       "action": "patch",
-      "replacement_text": "• Kabana, известное кафе карри в Манчестере, продолжает радовать посетителей с 1982 года, сохраняя традиции семейного бизнеса.",
-      "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+      "replacement_text": "• 3 января в Waterside Farm, Otterspool Road, Stockport — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный.",
+      "reason": "Уточнение географического расположения для соответствия фактическим данным.",
+      "risk": "geo"
+    },
+    {
+      "line_index": 27,
+      "section": "Городской радар",
+      "action": "patch",
+      "replacement_text": "• Мужчина в возрасте около сорока лет был найден без сознания с огнестрельным ранением на улице Дадли в Кадисхеде. Он находится в тяжелом состоянии в больнице. Полиция арестовала мужчину в возрасте около пятидесяти лет по подозрению в нападении и хранении огнестрельного оружия.",
+      "reason": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
       "risk": "factual"
+    },
+    {
+      "line_index": 29,
+      "section": "IT и бизнес",
+      "action": "keep",
+      "reason": "Строка соответствует географическому контракту и содержит актуальную информацию.",
+      "risk": "geo",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 3,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Дублирование информации о попытке изнасилования.",
+      "risk": "factual",
+      "replacement_text": ""
+    },
+    {
+      "line_index": 4,
+      "section": "Свежие новости",
+      "action": "strip",
+      "reason": "Дублирование информации о попытке изнасилования.",
+      "risk": "factual",
+      "replacement_text": ""
     }
   ],
   "warnings": [
-    "judge reduce failed: parse_failed no parseable JSON"
+    "Строка 30 нарушает географический контракт раздела, так как событие не ограничено Greater Manchester.",
+    "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+    "Недостаточное количество элементов в 'Городской радар'."
   ],
   "product_completeness": {
     "block_policy_version": "2026-08-10.p3",
@@ -137,34 +162,32 @@
     "input_section_counts_before_judge": {
       "Главная история дня": 1,
       "Погода": 1,
-      "Свежие новости": 9,
-      "Общественный транспорт сегодня": 2,
+      "Свежие новости": 6,
+      "Общественный транспорт сегодня": 4,
       "Футбол": 3,
-      "Выходные в GM": 12,
-      "Городской радар": 1,
-      "Еда, открытия и рынки": 1,
+      "Выходные в GM": 8,
+      "Городской радар": 3,
       "IT и бизнес": 2,
-      "Business/tech события для тебя": 1,
-      "Билеты / Ticket Radar": 4
+      "Билеты / Ticket Radar": 7
     },
     "core_counts": {
       "Погода": 1,
       "Что важно сегодня": 0,
-      "Свежие новости": 9,
+      "Свежие новости": 6,
       "Главная история дня": 1,
-      "Городской радар": 1,
-      "Выходные в GM": 12,
-      "Билеты / Ticket Radar": 4,
+      "Городской радар": 3,
+      "Выходные в GM": 8,
+      "Билеты / Ticket Radar": 7,
       "Русскоязычные концерты и стендап UK": 0,
-      "Еда, открытия и рынки": 1,
-      "Business/tech события для тебя": 1,
+      "Еда, открытия и рынки": 0,
+      "Business/tech события для тебя": 0,
       "Футбол": 3
     },
-    "ticket_items": 4,
-    "core_items": 29,
+    "ticket_items": 7,
+    "core_items": 22,
     "writer_quality_counts": {
-      "included_candidates": 37,
-      "rendered_candidates": 37,
+      "included_candidates": 35,
+      "rendered_candidates": 35,
       "blocked_for_quality": 0,
       "held_for_editorial_quality": 0,
       "dropped_missing_draft_line": 0,
@@ -175,48 +198,49 @@
       "removed_with_reason": 0
     },
     "source_health_counts": {
-      "ok": 96,
+      "ok": 85,
       "partial": 2,
-      "stale": 6,
-      "empty": 17,
-      "failed": 8,
-      "zero_yield": 71,
+      "stale": 12,
+      "empty": 21,
+      "failed": 10,
+      "zero_yield": 64,
       "no_contribution_breakdown": {
-        "fetch_failed": 8,
-        "all_rejected": 71,
-        "idle_no_items": 26
+        "fetch_failed": 10,
+        "all_rejected": 64,
+        "idle_no_items": 34
       },
       "zero_contribution_by_stage": {
-        "selected": 34,
-        "written": 37,
-        "parsed": 26,
-        "fetched": 8
+        "selected": 31,
+        "written": 33,
+        "parsed": 34,
+        "fetched": 10
       },
-      "weekend_source_coverage_incidents": 50
+      "weekend_source_coverage_incidents": 54
     },
     "input_alerts_before_judge": [
       "Что важно сегодня: 0 item(s), emergency floor 3",
-      "Городской радар: 1 item(s), emergency floor 5",
+      "Городской радар: 3 item(s), emergency floor 5",
       "Русскоязычные концерты и стендап UK: 0 item(s), emergency floor 1",
-      "Еда, открытия и рынки: 1 item(s), emergency floor 3",
-      "source failures: 8"
+      "Еда, открытия и рынки: 0 item(s), emergency floor 3",
+      "Business/tech события для тебя: 0 item(s), emergency floor 1",
+      "source failures: 10"
     ]
   },
   "deterministic_post_check": {
     "errors": [],
     "warnings": [
-      "patch for line 1 has unchecked number/date token(s): 16",
-      "patch for line 18 has unchecked number/date token(s): 6"
+      "multiple actions target line 3",
+      "multiple actions target line 4"
     ],
     "can_apply_actions": true,
-    "action_count": 7
+    "action_count": 9
   },
   "translation_completeness": {
     "version": "v1",
-    "checked_lines": 37,
-    "matched_lines": 37,
-    "applicable_lines": 3,
-    "unmatched_lines": 3,
+    "checked_lines": 35,
+    "matched_lines": 35,
+    "applicable_lines": 4,
+    "unmatched_lines": 2,
     "critical_omission_count": 0,
     "critical_omissions": [],
     "noncritical_omissions": [],
@@ -230,201 +254,218 @@
     "fact_lock_version": "v1",
     "requested": 9,
     "attempted": 8,
-    "applied": 8,
-    "model_patch_applied": 5,
+    "applied": 7,
+    "model_patch_applied": 1,
     "deterministic_rewrite_used": 0,
-    "reserve_replacement_used": 2,
-    "stripped": 1,
+    "reserve_replacement_used": 0,
+    "stripped": 6,
     "unresolved": 0,
     "blocking_unresolved": 0,
-    "resolved": 9,
-    "resolved_in_place": 6,
-    "resolved_by_replacement": 2,
-    "resolved_by_removal": 1,
-    "fact_lock_rejected": 0,
+    "resolved": 8,
+    "resolved_in_place": 3,
+    "resolved_by_replacement": 0,
+    "resolved_by_removal": 5,
+    "fact_lock_rejected": 1,
     "enrich_attempted": 8,
     "post_check_errors": [],
-    "geo_contract_rejected": [],
+    "geo_contract_rejected": [
+      {
+        "line_index": 23,
+        "section": "Выходные в GM",
+        "geo_scope": "gm",
+        "reason": "Уточнение географического расположения для соответствия фактическим данным.",
+        "gm_anchor_present": true
+      }
+    ],
     "source_link_metadata_rejected": [],
     "actions": [
       {
         "line_index": 1,
         "section": "Главная история дня",
         "requested_action": "patch",
-        "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
-        "risk": "translation",
+        "reason": "Дата события не соответствует текущей дате выпуска.",
+        "risk": "date",
         "critical_error": true,
-        "critical_problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
+        "critical_problem": "Дата события указана как 30 декабря, но это не соответствует текущей дате выпуска.",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "model_patch",
         "plan_slot_id": "lead",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-sex-offender-jailed-abuse-35123332-5abfe1045535",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332",
-        "original_html": "<b>Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения.</b> Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, jury признал его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332\">MEN</a>",
+        "candidate_fingerprint": "url-aboutmanchester-co-uk-40-year-old-from-oldham-dies-in-cairngorms-accident-f1992a5b7243",
+        "original_url_identity": "aboutmanchester.co.uk/40-year-old-from-oldham-dies-in-cairngorms-accident",
+        "original_html": "<b>В среду, 30 декабря, 40-летний Дэнни Гилберт из Oldham погиб в результате несчастного случая во время восхождения в шотландских Кернгормах.</b> Спасательные команды были вызваны в район Коир ан т-Снеахда, где один из альпинистов оказался в бедственном положении на крутом склоне, но был успешно спасён. К сожалению, второй альпинист получил смертельные травмы после падения. Полиция Шотландии подтвердила, что обстоятельства происшествия не вызывают подозрений, и дело будет передано в прокуратуру. <a href=\"https://aboutmanchester.co.uk/40-year-old-from-oldham-dies-in-cairngorms-accident\">About Manchester News</a>",
         "post_check_passed": true
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
         "requested_action": "patch",
-        "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+        "reason": "Уточнение возраста подозреваемого и устранение дублирования информации.",
         "risk": "factual",
-        "critical_error": true,
-        "critical_problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "last_24h-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prime-minister-andy-burnham-vows-35121652-3a545a6574d9",
-        "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652",
-        "original_html": "• Премьер-министр Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652\">MEN Latest News</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 14,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
-        "risk": "sensitive",
-        "critical_error": true,
-        "critical_problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-01",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-expect-man-city-january-35119554-ea95bac09d2d",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554",
-        "original_html": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход, несмотря на недавние юридические проблемы. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554\">MEN Manchester City</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 15,
-        "section": "Футбол",
-        "requested_action": "patch",
-        "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
-        "risk": "sensitive",
-        "critical_error": true,
-        "critical_problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
-        "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "football-02",
-        "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-donnarumma-115-appeal-maresca-pressure-35119040-5b29afd204ff",
-        "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040",
-        "original_html": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску на фоне продолжающегося юридического контроля. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040\">MEN Manchester City</a>",
-        "post_check_passed": true
-      },
-      {
-        "line_index": 18,
-        "section": "Выходные в GM",
-        "requested_action": "patch",
-        "reason": "Дата события должна быть 6 января, а не 2 января.",
-        "risk": "date",
-        "critical_error": true,
-        "critical_problem": "Дата события указана неверно.",
+        "critical_error": false,
+        "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_by_removal",
         "method": "removed",
-        "plan_slot_id": "weekend_activities-01",
-        "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2027-01-06-great-northern-square-ebcc8f677c0e",
-        "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
-        "original_html": "• 2 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
-        "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cqdjj9d17wnlo-981f25a667ae",
+        "original_url_identity": "bbc.com/news/articles/cqdjj9d17wnlo",
+        "original_html": "• Мужчина арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование. • Арест стал результатом быстрой работы полиции после инцидента в канун Нового года. <a href=\"https://bbc.com/news/articles/cqdjj9d17wnlo\">BBC Manchester</a>",
+        "model_replacement_rejected": "fact_lock: 30",
         "backup_outcome": "no_eligible_backup",
-        "removal_reason": "fact_lock_failed",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
       },
       {
-        "line_index": 31,
-        "section": "Выходные в GM",
+        "line_index": 4,
+        "section": "Свежие новости",
+        "requested_action": "strip",
+        "reason": "Дублирование информации с предыдущей строкой.",
+        "risk": "factual",
+        "critical_error": false,
+        "critical_problem": "",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-02",
+        "candidate_fingerprint": "url-aboutmanchester-co-uk-police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington-f04814c2174c",
+        "original_url_identity": "aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington",
+        "original_html": "• Полиция разыскивает мужчину в связи с попыткой изнасилования 14-летней девушки на Бриннингтоне. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд в Стокпорте. • Пострадавшая сообщила, что её преследовал и атаковал мужчина после того, как она вышла из автобуса. • Подозреваемый, вероятно, скрылся в сторону Беруик Параде после того, как его испугал прохожий. • Полиция призывает всех, кто обладает информацией, обратиться к ним. <a href=\"https://aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington\">About Manchester News</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+        "completeness_concept": "",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "transport-04",
+        "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp-ea1103ee4a9b",
+        "original_url_identity": "nationalrail.co.uk/status-and-disruptions/east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp",
+        "original_html": "• National Rail: на Восточно-Мидлендской железной дороге наблюдаются сбои в движении между Манчестер Пикадилли и Шеффилдом, ожидаемые до 09:45. Пассажирам рекомендуется проверять обновления по своим маршрутам. <a href=\"https://nationalrail.co.uk/status-and-disruptions/east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp\">National Rail Enquiries</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 27,
+        "section": "Городской радар",
+        "requested_action": "patch",
+        "reason": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+        "risk": "factual",
+        "critical_error": true,
+        "critical_problem": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+        "completeness_concept": "",
+        "outcome": "resolved_in_place",
+        "method": "verified_existing_fact",
+        "plan_slot_id": "city_watch-02",
+        "candidate_fingerprint": "url-itv-com-news-granada-2026-12-29-arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street-c63d9cd3dfc2",
+        "original_url_identity": "itv.com/news/granada/2026-12-29/arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street",
+        "original_html": "• Мужчина в возрасте около сорока лет был найден без сознания с огнестрельным ранением на улице Дадли в Кадисхеде. Он находится в тяжелом состоянии в больнице. Полиция арестовала мужчину в возрасте около пятидесяти лет по подозрению в нападении и хранении огнестрельного оружия. <a href=\"https://itv.com/news/granada/2026-12-29/arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street\">ITV Granada Greater Manchester</a>",
+        "verification": "judge correction matches the existing visible facts",
+        "post_check_passed": true
+      },
+      {
+        "line_index": 29,
+        "section": "IT и бизнес",
         "requested_action": "keep",
-        "reason": "Дата и информация о событии корректны.",
-        "risk": "none",
+        "reason": "Строка соответствует географическому контракту и содержит актуальную информацию.",
+        "risk": "geo",
         "critical_error": false,
         "critical_problem": "",
         "completeness_concept": "",
         "outcome": "resolved_in_place",
         "method": "keep",
-        "plan_slot_id": "weekend_activities-08",
-        "candidate_fingerprint": "event-event-campfield-market-manchester-s-new-city-market-2027-01-02-847cc948b9d5",
-        "original_url_identity": "campfieldmarket.com/",
-        "original_html": "• 2 января — Campfield Market | Manchester's New City Market. На площадке: рынок, ремесленные товары, еда. <a href=\"https://campfieldmarket.com/\">Campfield Market</a>",
+        "plan_slot_id": "tech_business-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cqevrknjen3no-096e9ed33f21",
+        "original_url_identity": "bbc.com/news/articles/cqevrknjen3no",
+        "original_html": "• Жители Каррингтона обеспокоены планами строительства гигантского дата-центра на территории бывшего нефтехимического завода. Проект был представлен 1 января 2027 года, и местные жители выражают опасения по поводу шума и индустриализации. <a href=\"https://bbc.co.uk/news/articles/cqevrknjen3no\">BBC Manchester</a>",
         "post_check_passed": true
       },
       {
-        "line_index": 33,
-        "section": "Еда, открытия и рынки",
-        "requested_action": "patch",
-        "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+        "line_index": 3,
+        "section": "Свежие новости",
+        "requested_action": "strip",
+        "reason": "Дублирование информации о попытке изнасилования.",
         "risk": "factual",
         "critical_error": true,
-        "critical_problem": "Текст не соответствует категории 'открытия'.",
+        "critical_problem": "Дублирование информации о подозреваемом и аресте.",
         "completeness_concept": "",
-        "outcome": "resolved_in_place",
-        "method": "model_patch",
-        "plan_slot_id": "openings-01",
-        "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics-b5bfc1f97cdf",
-        "original_url_identity": "manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics",
-        "original_html": "• Kabana, известное кафе карри в Манчестере, продолжает свою работу с 1982 года. <a href=\"https://manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics\">Manchester's Finest</a>",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-01",
+        "candidate_fingerprint": "url-bbc-com-news-articles-cqdjj9d17wnlo-981f25a667ae",
+        "original_url_identity": "bbc.com/news/articles/cqdjj9d17wnlo",
+        "original_html": "• Мужчина арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование. • Арест стал результатом быстрой работы полиции после инцидента в канун Нового года. <a href=\"https://bbc.com/news/articles/cqdjj9d17wnlo\">BBC Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
       },
       {
-        "line_index": 29,
-        "section": "Выходные в GM",
+        "line_index": 4,
+        "section": "Свежие новости",
         "requested_action": "strip",
-        "reason": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
-        "risk": "date",
+        "reason": "Дублирование информации о попытке изнасилования.",
+        "risk": "factual",
         "critical_error": true,
-        "critical_problem": "",
+        "critical_problem": "Дублирование информации о подозреваемом и розыске.",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "weekend_activities-06",
-        "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-        "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-        "replacement_fingerprint": "event-event-flight-club-manchester-brunch-social-2027-01-02-892c91d3ff63",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "last_24h-02",
+        "candidate_fingerprint": "url-aboutmanchester-co-uk-police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington-f04814c2174c",
+        "original_url_identity": "aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington",
+        "original_html": "• Полиция разыскивает мужчину в связи с попыткой изнасилования 14-летней девушки на Бриннингтоне. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд в Стокпорте. • Пострадавшая сообщила, что её преследовал и атаковал мужчина после того, как она вышла из автобуса. • Подозреваемый, вероятно, скрылся в сторону Беруик Параде после того, как его испугал прохожий. • Полиция призывает всех, кто обладает информацией, обратиться к ним. <a href=\"https://aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington\">About Manchester News</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "duplicate_after_plan",
         "post_check_passed": true
       },
       {
         "line_index": 30,
-        "section": "Выходные в GM",
+        "section": "IT и бизнес",
         "requested_action": "strip",
-        "reason": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
-        "risk": "date",
+        "reason": "География события не соответствует контракту раздела.",
+        "risk": "geo",
         "critical_error": true,
         "critical_problem": "",
         "completeness_concept": "",
-        "outcome": "resolved_by_replacement",
-        "method": "reserve_replacement",
-        "plan_slot_id": "weekend_activities-07",
-        "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
-        "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
-        "original_html": "• 2 января — автомобильная барахолка в Barton Aerodrome. Для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
-        "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2027-01-02-59ebafc952b8",
+        "outcome": "resolved_by_removal",
+        "method": "removed",
+        "plan_slot_id": "tech_business-02",
+        "candidate_fingerprint": "url-prolificnorth-co-uk-news-autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge-da1089e1bc6a",
+        "original_url_identity": "prolificnorth.co.uk/news/autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge",
+        "original_html": "• 30 декабря 2026 года Autotrader запустил общенациональную маркетинговую кампанию, нацеленную на 76% взрослых в Великобритании в возрасте от 25 до 44 лет, чтобы стимулировать потребительский спрос в первом квартале 2027 года. <a href=\"https://prolificnorth.co.uk/news/autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge\">Prolific North Manchester</a>",
+        "backup_outcome": "no_eligible_backup",
+        "removal_reason": "fact_lock_failed",
         "post_check_passed": true
       }
     ],
     "operations": [
       {
-        "group_key": "главная история дня::исправление перевода английского слова 'jury' на 'жюри'.",
+        "group_key": "главная история дня::дата события не соответствует текущей дате выпуска.",
         "actions": [
           {
             "line_index": 1,
             "section": "Главная история дня",
             "requested_action": "patch",
-            "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
-            "risk": "translation",
+            "reason": "Дата события не соответствует текущей дате выпуска.",
+            "risk": "date",
             "critical_error": true,
-            "critical_problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
+            "critical_problem": "Дата события указана как 30 декабря, но это не соответствует текущей дате выпуска.",
             "completeness_concept": "",
             "outcome": "resolved_in_place",
             "method": "model_patch",
             "plan_slot_id": "lead",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-vile-sex-offender-jailed-abuse-35123332-5abfe1045535",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332",
-            "original_html": "<b>Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения.</b> Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, jury признал его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/vile-sex-offender-jailed-abuse-35123332\">MEN</a>",
+            "candidate_fingerprint": "url-aboutmanchester-co-uk-40-year-old-from-oldham-dies-in-cairngorms-accident-f1992a5b7243",
+            "original_url_identity": "aboutmanchester.co.uk/40-year-old-from-oldham-dies-in-cairngorms-accident",
+            "original_html": "<b>В среду, 30 декабря, 40-летний Дэнни Гилберт из Oldham погиб в результате несчастного случая во время восхождения в шотландских Кернгормах.</b> Спасательные команды были вызваны в район Коир ан т-Снеахда, где один из альпинистов оказался в бедственном положении на крутом склоне, но был успешно спасён. К сожалению, второй альпинист получил смертельные травмы после падения. Полиция Шотландии подтвердила, что обстоятельства происшествия не вызывают подозрений, и дело будет передано в прокуратуру. <a href=\"https://aboutmanchester.co.uk/40-year-old-from-oldham-dies-in-cairngorms-accident\">About Manchester News</a>",
             "post_check_passed": true
           }
         ],
@@ -439,117 +480,273 @@
         "known_factual_error": true
       },
       {
-        "group_key": "свежие новости::энди бёрнэм является мэром большого манчестера, а не премьер-министром.",
+        "group_key": "свежие новости::уточнение возраста подозреваемого и устранение дублирования информации",
         "actions": [
           {
             "line_index": 3,
             "section": "Свежие новости",
             "requested_action": "patch",
-            "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+            "reason": "Уточнение возраста подозреваемого и устранение дублирования информации.",
             "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
             "plan_slot_id": "last_24h-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-news-greater-manchester-news-prime-minister-andy-burnham-vows-35121652-3a545a6574d9",
-            "original_url_identity": "manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652",
-            "original_html": "• Премьер-министр Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года. <a href=\"https://manchestereveningnews.co.uk/news/greater-manchester-news/prime-minister-andy-burnham-vows-35121652\">MEN Latest News</a>",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cqdjj9d17wnlo-981f25a667ae",
+            "original_url_identity": "bbc.com/news/articles/cqdjj9d17wnlo",
+            "original_html": "• Мужчина арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование. • Арест стал результатом быстрой работы полиции после инцидента в канун Нового года. <a href=\"https://bbc.com/news/articles/cqdjj9d17wnlo\">BBC Manchester</a>",
+            "model_replacement_rejected": "fact_lock: 30",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
             "post_check_passed": true
           }
         ],
-        "outcome": "resolved_in_place",
+        "outcome": "resolved_by_removal",
         "post_checks": [
           {
             "line_index": 3,
             "passed": true,
-            "detail": "post-check passed"
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:stockport man arrested over attempted rape of girl 14 in stockport|same story rehash|2027 01 01",
+            "visible_count": 0,
+            "passed": true
           }
         ],
         "known_factual_error": true
       },
       {
-        "group_key": "футбол::удаление упоминания о юридических проблемах для избежания чувствительности.",
+        "group_key": "свежие новости::дублирование информации с предыдущей строкой",
         "actions": [
           {
-            "line_index": 14,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
-            "risk": "sensitive",
-            "critical_error": true,
-            "critical_problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-01",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-what-expect-man-city-january-35119554-ea95bac09d2d",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554",
-            "original_html": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход, несмотря на недавние юридические проблемы. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/what-expect-man-city-january-35119554\">MEN Manchester City</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 14,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "футбол::удаление упоминания о юридическом контроле для избежания чувствительности.",
-        "actions": [
-          {
-            "line_index": 15,
-            "section": "Футбол",
-            "requested_action": "patch",
-            "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
-            "risk": "sensitive",
-            "critical_error": true,
-            "critical_problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "football-02",
-            "candidate_fingerprint": "url-manchestereveningnews-co-uk-sport-football-football-news-donnarumma-115-appeal-maresca-pressure-35119040-5b29afd204ff",
-            "original_url_identity": "manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040",
-            "original_html": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску на фоне продолжающегося юридического контроля. <a href=\"https://manchestereveningnews.co.uk/sport/football/football-news/donnarumma-115-appeal-maresca-pressure-35119040\">MEN Manchester City</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 15,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события должна быть 6 января, а не 2 января.",
-        "actions": [
-          {
-            "line_index": 18,
-            "section": "Выходные в GM",
-            "requested_action": "patch",
-            "reason": "Дата события должна быть 6 января, а не 2 января.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "Дата события указана неверно.",
+            "line_index": 4,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации с предыдущей строкой.",
+            "risk": "factual",
+            "critical_error": false,
+            "critical_problem": "",
             "completeness_concept": "",
             "outcome": "resolved_by_removal",
             "method": "removed",
-            "plan_slot_id": "weekend_activities-01",
-            "candidate_fingerprint": "event-event-makers-market-in-great-northern-square-great-northern-manchester-2027-01-06-great-northern-square-ebcc8f677c0e",
-            "original_url_identity": "thegreatnorthern.com/event/makers-market-in-great-northern-square",
-            "original_html": "• 2 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда. <a href=\"https://thegreatnorthern.com/event/makers-market-in-great-northern-square\">Great Northern Makers Market</a>",
-            "model_replacement_rejected": "post_check: structured event date is not rendered correctly",
+            "plan_slot_id": "last_24h-02",
+            "candidate_fingerprint": "url-aboutmanchester-co-uk-police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington-f04814c2174c",
+            "original_url_identity": "aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington",
+            "original_html": "• Полиция разыскивает мужчину в связи с попыткой изнасилования 14-летней девушки на Бриннингтоне. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд в Стокпорте. • Пострадавшая сообщила, что её преследовал и атаковал мужчина после того, как она вышла из автобуса. • Подозреваемый, вероятно, скрылся в сторону Беруик Параде после того, как его испугал прохожий. • Полиция призывает всех, кто обладает информацией, обратиться к ним. <a href=\"https://aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington\">About Manchester News</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 4,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:stockport police looking for this man after attempted rape of 14 year old in brinnington|same story new facts|2027 01 01",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "общественный транспорт сегодня::дублирование информации о сбоях между манчестер пикадилли и шеффилдом",
+        "actions": [
+          {
+            "line_index": 12,
+            "section": "Общественный транспорт сегодня",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "transport-04",
+            "candidate_fingerprint": "url-nationalrail-co-uk-status-and-disruptions-east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp-ea1103ee4a9b",
+            "original_url_identity": "nationalrail.co.uk/status-and-disruptions/east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp",
+            "original_html": "• National Rail: на Восточно-Мидлендской железной дороге наблюдаются сбои в движении между Манчестер Пикадилли и Шеффилдом, ожидаемые до 09:45. Пассажирам рекомендуется проверять обновления по своим маршрутам. <a href=\"https://nationalrail.co.uk/status-and-disruptions/east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp\">National Rail Enquiries</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 12,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "story:northern|transpennine express|transport|manchester|new story|2027 01 02",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "городской радар::возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+        "actions": [
+          {
+            "line_index": 27,
+            "section": "Городской радар",
+            "requested_action": "patch",
+            "reason": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "verified_existing_fact",
+            "plan_slot_id": "city_watch-02",
+            "candidate_fingerprint": "url-itv-com-news-granada-2026-12-29-arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street-c63d9cd3dfc2",
+            "original_url_identity": "itv.com/news/granada/2026-12-29/arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street",
+            "original_html": "• Мужчина в возрасте около сорока лет был найден без сознания с огнестрельным ранением на улице Дадли в Кадисхеде. Он находится в тяжелом состоянии в больнице. Полиция арестовала мужчину в возрасте около пятидесяти лет по подозрению в нападении и хранении огнестрельного оружия. <a href=\"https://itv.com/news/granada/2026-12-29/arrest-made-after-man-found-unconscious-with-gunshot-wound-on-street\">ITV Granada Greater Manchester</a>",
+            "verification": "judge correction matches the existing visible facts",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 27,
+            "passed": true,
+            "detail": "existing fact verified"
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "it и бизнес::строка соответствует географическому контракту и содержит актуальную информацию.",
+        "actions": [
+          {
+            "line_index": 29,
+            "section": "IT и бизнес",
+            "requested_action": "keep",
+            "reason": "Строка соответствует географическому контракту и содержит актуальную информацию.",
+            "risk": "geo",
+            "critical_error": false,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_in_place",
+            "method": "keep",
+            "plan_slot_id": "tech_business-01",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cqevrknjen3no-096e9ed33f21",
+            "original_url_identity": "bbc.com/news/articles/cqevrknjen3no",
+            "original_html": "• Жители Каррингтона обеспокоены планами строительства гигантского дата-центра на территории бывшего нефтехимического завода. Проект был представлен 1 января 2027 года, и местные жители выражают опасения по поводу шума и индустриализации. <a href=\"https://bbc.co.uk/news/articles/cqevrknjen3no\">BBC Manchester</a>",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_in_place",
+        "post_checks": [
+          {
+            "line_index": 29,
+            "passed": true,
+            "detail": "no repair requested"
+          }
+        ],
+        "known_factual_error": false
+      },
+      {
+        "group_key": "свежие новости::дублирование информации о попытке изнасилования",
+        "actions": [
+          {
+            "line_index": 3,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о попытке изнасилования.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о подозреваемом и аресте.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "last_24h-01",
+            "candidate_fingerprint": "url-bbc-com-news-articles-cqdjj9d17wnlo-981f25a667ae",
+            "original_url_identity": "bbc.com/news/articles/cqdjj9d17wnlo",
+            "original_html": "• Мужчина арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование. • Арест стал результатом быстрой работы полиции после инцидента в канун Нового года. <a href=\"https://bbc.com/news/articles/cqdjj9d17wnlo\">BBC Manchester</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          },
+          {
+            "line_index": 4,
+            "section": "Свежие новости",
+            "requested_action": "strip",
+            "reason": "Дублирование информации о попытке изнасилования.",
+            "risk": "factual",
+            "critical_error": true,
+            "critical_problem": "Дублирование информации о подозреваемом и розыске.",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "last_24h-02",
+            "candidate_fingerprint": "url-aboutmanchester-co-uk-police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington-f04814c2174c",
+            "original_url_identity": "aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington",
+            "original_html": "• Полиция разыскивает мужчину в связи с попыткой изнасилования 14-летней девушки на Бриннингтоне. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд в Стокпорте. • Пострадавшая сообщила, что её преследовал и атаковал мужчина после того, как она вышла из автобуса. • Подозреваемый, вероятно, скрылся в сторону Беруик Параде после того, как его испугал прохожий. • Полиция призывает всех, кто обладает информацией, обратиться к ним. <a href=\"https://aboutmanchester.co.uk/police-looking-for-this-man-after-attempted-rape-of-14-year-old-in-brinnington\">About Manchester News</a>",
+            "backup_outcome": "no_eligible_backup",
+            "removal_reason": "duplicate_after_plan",
+            "post_check_passed": true
+          }
+        ],
+        "outcome": "resolved_by_removal",
+        "post_checks": [
+          {
+            "line_index": 3,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "line_index": 4,
+            "passed": true,
+            "detail": "slot removed and source absent"
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:stockport police looking for this man after attempted rape of 14 year old in brinnington|same story new facts|2027 01 01",
+            "visible_count": 0,
+            "passed": true
+          },
+          {
+            "check": "duplicate_identity",
+            "identity": "topic:incident:stockport man arrested over attempted rape of girl 14 in stockport|same story rehash|2027 01 01",
+            "visible_count": 0,
+            "passed": true
+          }
+        ],
+        "known_factual_error": true
+      },
+      {
+        "group_key": "it и бизнес::география события не соответствует контракту раздела.",
+        "actions": [
+          {
+            "line_index": 30,
+            "section": "IT и бизнес",
+            "requested_action": "strip",
+            "reason": "География события не соответствует контракту раздела.",
+            "risk": "geo",
+            "critical_error": true,
+            "critical_problem": "",
+            "completeness_concept": "",
+            "outcome": "resolved_by_removal",
+            "method": "removed",
+            "plan_slot_id": "tech_business-02",
+            "candidate_fingerprint": "url-prolificnorth-co-uk-news-autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge-da1089e1bc6a",
+            "original_url_identity": "prolificnorth.co.uk/news/autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge",
+            "original_html": "• 30 декабря 2026 года Autotrader запустил общенациональную маркетинговую кампанию, нацеленную на 76% взрослых в Великобритании в возрасте от 25 до 44 лет, чтобы стимулировать потребительский спрос в первом квартале 2027 года. <a href=\"https://prolificnorth.co.uk/news/autotrader-launches-nationwide-marketing-campaign-as-app-installs-surge\">Prolific North Manchester</a>",
             "backup_outcome": "no_eligible_backup",
             "removal_reason": "fact_lock_failed",
             "post_check_passed": true
@@ -558,157 +755,40 @@
         "outcome": "resolved_by_removal",
         "post_checks": [
           {
-            "line_index": 18,
+            "line_index": 30,
             "passed": true,
             "detail": "slot removed and source absent"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата и информация о событии корректны.",
-        "actions": [
-          {
-            "line_index": 31,
-            "section": "Выходные в GM",
-            "requested_action": "keep",
-            "reason": "Дата и информация о событии корректны.",
-            "risk": "none",
-            "critical_error": false,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "keep",
-            "plan_slot_id": "weekend_activities-08",
-            "candidate_fingerprint": "event-event-campfield-market-manchester-s-new-city-market-2027-01-02-847cc948b9d5",
-            "original_url_identity": "campfieldmarket.com/",
-            "original_html": "• 2 января — Campfield Market | Manchester's New City Market. На площадке: рынок, ремесленные товары, еда. <a href=\"https://campfieldmarket.com/\">Campfield Market</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 31,
-            "passed": true,
-            "detail": "no repair requested"
-          }
-        ],
-        "known_factual_error": false
-      },
-      {
-        "group_key": "еда, открытия и рынки::текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. уточнение о семейных традициях добавляет ценность и контекст.",
-        "actions": [
-          {
-            "line_index": 33,
-            "section": "Еда, открытия и рынки",
-            "requested_action": "patch",
-            "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
-            "risk": "factual",
-            "critical_error": true,
-            "critical_problem": "Текст не соответствует категории 'открытия'.",
-            "completeness_concept": "",
-            "outcome": "resolved_in_place",
-            "method": "model_patch",
-            "plan_slot_id": "openings-01",
-            "candidate_fingerprint": "url-manchestersfinest-com-eating-and-drinking-the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics-b5bfc1f97cdf",
-            "original_url_identity": "manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics",
-            "original_html": "• Kabana, известное кафе карри в Манчестере, продолжает свою работу с 1982 года. <a href=\"https://manchestersfinest.com/eating-and-drinking/the-legendary-manchester-curry-cafe-thats-been-feeding-the-city-since-1982-classics\">Manchester's Finest</a>",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_in_place",
-        "post_checks": [
-          {
-            "line_index": 33,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события указана неверно. указана дата 3 января, но событие проводилось с мая по август 2026 года.",
-        "actions": [
-          {
-            "line_index": 29,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "weekend_activities-06",
-            "candidate_fingerprint": "event-event-burnage-rfc-car-boot-sale-2026-05-10-burnage-rfc-cb0f71e57f9b",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale",
-            "original_html": "• 3 января — Burnage RFC car boot sale. На площадке: автомобильная барахолка, вход свободный, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/burnage-rfc-car-boot-sale\">Burnage RFC Car Boot Sale</a>",
-            "replacement_fingerprint": "event-event-flight-club-manchester-brunch-social-2027-01-02-892c91d3ff63",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_replacement",
-        "post_checks": [
-          {
-            "line_index": 29,
-            "passed": true,
-            "detail": "post-check passed"
-          }
-        ],
-        "known_factual_error": true
-      },
-      {
-        "group_key": "выходные в gm::дата события указана неверно. указана дата 2 января, но событие проводилось в апреле 2026 года.",
-        "actions": [
-          {
-            "line_index": 30,
-            "section": "Выходные в GM",
-            "requested_action": "strip",
-            "reason": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
-            "risk": "date",
-            "critical_error": true,
-            "critical_problem": "",
-            "completeness_concept": "",
-            "outcome": "resolved_by_replacement",
-            "method": "reserve_replacement",
-            "plan_slot_id": "weekend_activities-07",
-            "candidate_fingerprint": "event-event-barton-aerodrome-car-boot-sale-2026-04-04-6ea5bfa2c8ed",
-            "original_url_identity": "manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale",
-            "original_html": "• 2 января — автомобильная барахолка в Barton Aerodrome. Для покупателей с 9:00, вход свободный, можно с собакой, подходит для семьи. <a href=\"https://manchester-rocks.co.uk/things-to-do/barton-aerodrome-car-boot-sale\">Barton Aerodrome Car Boot</a>",
-            "replacement_fingerprint": "event-event-electric-shuffle-manchester-brunch-2027-01-02-59ebafc952b8",
-            "post_check_passed": true
-          }
-        ],
-        "outcome": "resolved_by_replacement",
-        "post_checks": [
-          {
-            "line_index": 30,
-            "passed": true,
-            "detail": "post-check passed"
           }
         ],
         "known_factual_error": true
       }
     ],
     "refetch": {
-      "attempted": 0,
+      "attempted": 1,
       "improved": 0,
-      "failed": 0,
+      "failed": 1,
       "empty_or_not_better": 0,
-      "skipped": 0
+      "skipped": 0,
+      "reports": [
+        {
+          "fingerprint": "url-nationalrail-co-uk-status-and-disruptions-east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp-ea1103ee4a9b",
+          "title": "East Midlands Railway: Disruption between Manchester Piccadilly and Sheffield expected until 09:45",
+          "status": "failed",
+          "url": "https://nationalrail.co.uk/status-and-disruptions/east-midlands-railway-disruption-between-manchester-piccadilly-and-sheffield-exp",
+          "error": "RuntimeError: HTTP 404"
+        }
+      ]
     },
     "enrich_improved": 8,
-    "model_post_check_rejected": 1,
-    "deterministic_fact_lock_rejected": 1,
-    "no_eligible_backup": 1,
+    "deterministic_rewrite_rejected": 1,
+    "no_eligible_backup": 6,
+    "false_positive_existing_fact": 1,
     "final_fact_completeness": {
       "version": "v1",
-      "checked_lines": 36,
-      "matched_lines": 36,
-      "applicable_lines": 3,
-      "unmatched_lines": 3,
+      "checked_lines": 31,
+      "matched_lines": 31,
+      "applicable_lines": 2,
+      "unmatched_lines": 2,
       "critical_omission_count": 0,
       "critical_omissions": [],
       "noncritical_omissions": [],
@@ -719,14 +799,14 @@
       "still_missing": 0
     },
     "final_prose_policy": {
-      "checked_lines": 39,
-      "resolved_in_place": 39,
+      "checked_lines": 33,
+      "resolved_in_place": 33,
       "unresolved": 0,
       "findings": []
     },
     "status": "resolved"
   },
-  "notes": "Исправлен перевод слова 'jury' на 'жюри'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Ошибка в должности Энди Бёрнэма требует исправления.; Обе строки корректно описывают транспортные сбои в GM и соответствуют источникам.; Удалены упоминания о юридических проблемах для избежания чувствительности.; ",
+  "notes": "Дата события не соответствует текущей дате выпуска, что может вызвать путаницу.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Дублирование информации о подозреваемом в строках 3 и 4. Уточнён возраст подозреваемого в строке 3.; Строка 12 дублирует информацию из строки 9, что может вызвать путаницу у ч",
   "raw": {
     "decision": "repair_required",
     "confidence": 0.9,
@@ -734,58 +814,65 @@
       {
         "line_index": 1,
         "section": "Главная история дня",
-        "problem": "Текст содержит английское слово 'jury', которое должно быть переведено на русский язык.",
-        "risk": "translation",
+        "problem": "Дата события указана как 30 декабря, но это не соответствует текущей дате выпуска.",
+        "risk": "date",
         "suggested_action": "repair"
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
-        "problem": "Энди Бёрнэм не является премьер-министром Великобритании.",
+        "problem": "Дублирование информации о подозреваемом и аресте.",
         "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 14,
-        "section": "Футбол",
-        "problem": "Упоминание 'недавние юридические проблемы' требует уточнения, так как это может быть чувствительной информацией.",
-        "risk": "sensitive",
+        "line_index": 4,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о подозреваемом и розыске.",
+        "risk": "factual",
         "suggested_action": "repair"
       },
       {
-        "line_index": 15,
-        "section": "Футбол",
-        "problem": "Упоминание 'продолжающегося юридического контроля' требует уточнения, так как это может быть чувствительной информацией.",
-        "risk": "sensitive",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 18,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно.",
-        "risk": "date",
-        "suggested_action": "repair"
-      },
-      {
-        "line_index": 29,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно. Указана дата 3 января, но событие проводилось с мая по август 2026 года.",
-        "risk": "date",
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "problem": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+        "risk": "factual",
         "suggested_action": "strip"
+      },
+      {
+        "line_index": 23,
+        "section": "Выходные в GM",
+        "problem": "Некорректное указание географического расположения.",
+        "risk": "geo",
+        "suggested_action": "repair"
+      },
+      {
+        "line_index": 27,
+        "section": "Городской радар",
+        "problem": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+        "risk": "factual",
+        "suggested_action": "repair"
       },
       {
         "line_index": 30,
-        "section": "Выходные в GM",
-        "problem": "Дата события указана неверно. Указана дата 2 января, но событие проводилось в апреле 2026 года.",
-        "risk": "date",
+        "section": "IT и бизнес",
+        "problem": "География события не соответствует контракту раздела.",
+        "risk": "geo",
         "suggested_action": "strip"
       },
       {
-        "line_index": 33,
-        "section": "Еда, открытия и рынки",
-        "problem": "Текст не соответствует категории 'открытия'.",
+        "line_index": 3,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о попытке изнасилования.",
         "risk": "factual",
-        "suggested_action": "repair"
+        "suggested_action": "strip"
+      },
+      {
+        "line_index": 4,
+        "section": "Свежие новости",
+        "problem": "Дублирование информации о попытке изнасилования.",
+        "risk": "factual",
+        "suggested_action": "strip"
       }
     ],
     "actions": [
@@ -793,66 +880,80 @@
         "line_index": 1,
         "section": "Главная история дня",
         "action": "patch",
-        "replacement_text": "• Вынесен приговор — 41-летний Эндрю Скаллион был осуждён за сексуальные преступления против двух девочек младше 16 лет и приговорён к восьми годам и шести месяцам тюремного заключения. Судебный процесс длился 12 дней, и, несмотря на отрицание обвинений, жюри признало его виновным по восьми статьям, включая сексуальные домогательства и общение с детьми в сексуальном контексте.",
-        "reason": "Исправление перевода английского слова 'jury' на 'жюри'.",
-        "risk": "translation"
+        "replacement_text": "• В среду, 30 декабря, 40-летний Дэнни Гилберт из Oldham погиб в результате несчастного случая во время восхождения в шотландских Кернгормах. Спасательные команды были вызваны в район Коир ан т-Снеахда, где один из альпинистов оказался в бедственном положении на крутом склоне, но был успешно спасён. К сожалению, второй альпинист получил смертельные травмы после падения. Полиция Шотландии подтвердила, что обстоятельства происшествия не вызывают подозрений, и дело будет передано в прокуратуру.",
+        "reason": "Дата события не соответствует текущей дате выпуска.",
+        "risk": "date"
       },
       {
         "line_index": 3,
         "section": "Свежие новости",
         "action": "patch",
-        "replacement_text": "• Мэр Большого Манчестера Энди Бёрнэм пообещал вернуть Британию 'на правильный путь' в своем новогоднем обращении 1 января 2027 года.",
-        "reason": "Энди Бёрнэм является мэром Большого Манчестера, а не премьер-министром.",
+        "replacement_text": "• Мужчина в возрасте около 30 лет арестован по подозрению в попытке изнасилования 14-летней девушки в Стокпорте. • Инцидент произошел 1 января 2027 года около 00:35 на Бриннингтон Роуд. • Подозреваемый находится под стражей, а полиция продолжает расследование.",
+        "reason": "Уточнение возраста подозреваемого и устранение дублирования информации.",
         "risk": "factual"
       },
       {
-        "line_index": 14,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Манчестер Сити готовится к январскому трансферному окну, сохраняя стабильный подход.",
-        "reason": "Удаление упоминания о юридических проблемах для избежания чувствительности.",
-        "risk": "sensitive"
+        "line_index": 4,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Дублирование информации с предыдущей строкой.",
+        "risk": "factual"
       },
       {
-        "line_index": 15,
-        "section": "Футбол",
-        "action": "patch",
-        "replacement_text": "• Вопросы и ответы показали давление на менеджера Манчестер Сити Энцо Мареску.",
-        "reason": "Удаление упоминания о юридическом контроле для избежания чувствительности.",
-        "risk": "sensitive"
+        "line_index": 12,
+        "section": "Общественный транспорт сегодня",
+        "action": "strip",
+        "reason": "Дублирование информации о сбоях между Манчестер Пикадилли и Шеффилдом.",
+        "risk": "factual"
       },
       {
-        "line_index": 18,
+        "line_index": 23,
         "section": "Выходные в GM",
         "action": "patch",
-        "replacement_text": "• 6 января — Makers Market in Great Northern Square - Great Northern, Manchester. На площадке: рынок, вход £10, ремесленные товары, еда.",
-        "reason": "Дата события должна быть 6 января, а не 2 января.",
-        "risk": "date"
+        "replacement_text": "• 3 января в Waterside Farm, Otterspool Road, Stockport — The BIG Stockport Car Boot, Romiley. На площадке: автомобильная барахолка, вход свободный.",
+        "reason": "Уточнение географического расположения для соответствия фактическим данным.",
+        "risk": "geo"
       },
       {
-        "line_index": 31,
-        "section": "Выходные в GM",
+        "line_index": 27,
+        "section": "Городской радар",
+        "action": "patch",
+        "replacement_text": "• Мужчина в возрасте около сорока лет был найден без сознания с огнестрельным ранением на улице Дадли в Кадисхеде. Он находится в тяжелом состоянии в больнице. Полиция арестовала мужчину в возрасте около пятидесяти лет по подозрению в нападении и хранении огнестрельного оружия.",
+        "reason": "Возраст мужчины, найденного с огнестрельным ранением, не соответствует источнику.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 29,
+        "section": "IT и бизнес",
         "action": "keep",
-        "reason": "Дата и информация о событии корректны.",
-        "risk": "none"
+        "reason": "Строка соответствует географическому контракту и содержит актуальную информацию.",
+        "risk": "geo"
       },
       {
-        "line_index": 33,
-        "section": "Еда, открытия и рынки",
-        "action": "patch",
-        "replacement_text": "• Kabana, известное кафе карри в Манчестере, продолжает радовать посетителей с 1982 года, сохраняя традиции семейного бизнеса.",
-        "reason": "Текущая формулировка не соответствует категории 'открытия', так как кафе работает с 1982 года. Уточнение о семейных традициях добавляет ценность и контекст.",
+        "line_index": 3,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Дублирование информации о попытке изнасилования.",
+        "risk": "factual"
+      },
+      {
+        "line_index": 4,
+        "section": "Свежие новости",
+        "action": "strip",
+        "reason": "Дублирование информации о попытке изнасилования.",
         "risk": "factual"
       }
     ],
     "warnings": [
-      "judge reduce failed: parse_failed no parseable JSON"
+      "Строка 30 нарушает географический контракт раздела, так как событие не ограничено Greater Manchester.",
+      "Отсутствие блока 'Что важно сегодня' снижает полноту выпуска.",
+      "Недостаточное количество элементов в 'Городской радар'."
     ],
-    "notes": "Исправлен перевод слова 'jury' на 'жюри'.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Ошибка в должности Энди Бёрнэма требует исправления.; Обе строки корректно описывают транспортные сбои в GM и соответствуют источникам.; Удалены упоминания о юридических проблемах для избежания чувствительности.; ",
+    "notes": "Дата события не соответствует текущей дате выпуска, что может вызвать путаницу.; Прогноз погоды соответствует требованиям и не содержит ошибок.; Дублирование информации о подозреваемом в строках 3 и 4. Уточнён возраст подозреваемого в строке 3.; Строка 12 дублирует информацию из строки 9, что может вызвать путаницу у ч",
     "map_reduce": {
       "mode": "map_reduce",
-      "status": "partial",
-      "chunk_count": 12,
+      "status": "ok",
+      "chunk_count": 9,
       "failed_chunk_count": 0,
       "chunks": [
         {
@@ -870,8 +971,8 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2737,
-          "duration_seconds": 3.637
+          "estimated_tokens": 2754,
+          "duration_seconds": 2.992
         },
         {
           "chunk_id": "chunk-02",
@@ -888,69 +989,69 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2464,
-          "duration_seconds": 1.349
+          "estimated_tokens": 2444,
+          "duration_seconds": 1.227
         },
         {
           "chunk_id": "chunk-03",
           "status": "ok",
           "line_range": [
             3,
-            11
+            8
           ],
           "sections": [
             "Свежие новости"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 1,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 6996,
-          "duration_seconds": 2.73
-        },
-        {
-          "chunk_id": "chunk-04",
-          "status": "ok",
-          "line_range": [
-            12,
-            13
-          ],
-          "sections": [
-            "Общественный транспорт сегодня"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3152,
-          "duration_seconds": 1.349
-        },
-        {
-          "chunk_id": "chunk-05",
-          "status": "ok",
-          "line_range": [
-            14,
-            16
-          ],
-          "sections": [
-            "Футбол"
           ],
           "decision": "repair_required",
           "critical_error_count": 2,
           "action_count": 2,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 3561,
-          "duration_seconds": 3.293
+          "estimated_tokens": 5659,
+          "duration_seconds": 3.31
+        },
+        {
+          "chunk_id": "chunk-04",
+          "status": "ok",
+          "line_range": [
+            9,
+            12
+          ],
+          "sections": [
+            "Общественный транспорт сегодня"
+          ],
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3976,
+          "duration_seconds": 2.034
+        },
+        {
+          "chunk_id": "chunk-05",
+          "status": "ok",
+          "line_range": [
+            13,
+            15
+          ],
+          "sections": [
+            "Футбол"
+          ],
+          "decision": "pass",
+          "critical_error_count": 0,
+          "action_count": 0,
+          "warning_count": 0,
+          "error": "",
+          "estimated_tokens": 3640,
+          "duration_seconds": 1.427
         },
         {
           "chunk_id": "chunk-06",
           "status": "ok",
           "line_range": [
-            17,
-            28
+            16,
+            25
           ],
           "sections": [
             "Выходные в GM"
@@ -960,105 +1061,51 @@
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 8185,
-          "duration_seconds": 2.16
+          "estimated_tokens": 7399,
+          "duration_seconds": 2.309
         },
         {
           "chunk_id": "chunk-07",
           "status": "ok",
           "line_range": [
-            29,
-            31
-          ],
-          "sections": [
-            "Выходные в GM"
-          ],
-          "decision": "repair_required",
-          "critical_error_count": 2,
-          "action_count": 1,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 3956,
-          "duration_seconds": 33.065
-        },
-        {
-          "chunk_id": "chunk-08",
-          "status": "ok",
-          "line_range": [
-            32,
-            32
+            26,
+            28
           ],
           "sections": [
             "Городской радар"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2662,
-          "duration_seconds": 2.269
-        },
-        {
-          "chunk_id": "chunk-09",
-          "status": "ok",
-          "line_range": [
-            33,
-            33
-          ],
-          "sections": [
-            "Еда, открытия и рынки"
           ],
           "decision": "repair_required",
           "critical_error_count": 1,
           "action_count": 1,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 2775,
-          "duration_seconds": 8.97
+          "estimated_tokens": 3792,
+          "duration_seconds": 11.994
         },
         {
-          "chunk_id": "chunk-10",
+          "chunk_id": "chunk-08",
           "status": "ok",
           "line_range": [
-            34,
-            35
+            29,
+            30
           ],
           "sections": [
             "IT и бизнес"
           ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
+          "decision": "repair_required",
+          "critical_error_count": 1,
+          "action_count": 1,
+          "warning_count": 1,
           "error": "",
-          "estimated_tokens": 2995,
-          "duration_seconds": 19.118
+          "estimated_tokens": 3097,
+          "duration_seconds": 1.858
         },
         {
-          "chunk_id": "chunk-11",
+          "chunk_id": "chunk-09",
           "status": "ok",
           "line_range": [
-            36,
-            36
-          ],
-          "sections": [
-            "Business/tech события для тебя"
-          ],
-          "decision": "pass",
-          "critical_error_count": 0,
-          "action_count": 0,
-          "warning_count": 0,
-          "error": "",
-          "estimated_tokens": 2780,
-          "duration_seconds": 4.545
-        },
-        {
-          "chunk_id": "chunk-12",
-          "status": "ok",
-          "line_range": [
-            37,
-            40
+            31,
+            37
           ],
           "sections": [
             "Билеты / Ticket Radar"
@@ -1068,22 +1115,22 @@
           "action_count": 0,
           "warning_count": 0,
           "error": "",
-          "estimated_tokens": 4426,
-          "duration_seconds": 25.832
+          "estimated_tokens": 5975,
+          "duration_seconds": 21.942
         }
       ],
       "reduce": {
         "chunk_id": "reduce",
-        "status": "parse_failed",
+        "status": "ok",
         "line_range": [],
         "sections": [],
-        "decision": "",
-        "critical_error_count": 0,
-        "action_count": 0,
-        "warning_count": 0,
-        "error": "no parseable JSON",
-        "estimated_tokens": 9724,
-        "duration_seconds": 27.478
+        "decision": "repair_required",
+        "critical_error_count": 2,
+        "action_count": 2,
+        "warning_count": 2,
+        "error": "",
+        "estimated_tokens": 9513,
+        "duration_seconds": 22.755
       },
       "max_workers": 3,
       "chunk_line_target": 12,
